@@ -10,19 +10,9 @@ import org.icpclive.Config
 import org.icpclive.cds.api.OptimismLevel
 import org.icpclive.cds.api.toTeamId
 import org.icpclive.data.DataBus
+import org.icpclive.server.flowEndpoint
 import org.icpclive.util.sendJsonFlow
 import kotlin.time.Duration.Companion.milliseconds
-
-inline fun <reified T : Any> Route.flowEndpoint(name: String, crossinline dataProvider: suspend (ApplicationCall) -> Flow<T>?) {
-    webSocket(name) {
-        val flow = dataProvider(call) ?: return@webSocket
-        sendJsonFlow(flow)
-    }
-    get(name) {
-        val result = dataProvider(call)?.first() ?: return@get
-        call.respond(result)
-    }
-}
 
 context(dataBus: DataBus)
 private inline fun <reified T : Any> Route.setUpScoreboard(crossinline getter: suspend DataBus.(OptimismLevel) -> Flow<T>) {
