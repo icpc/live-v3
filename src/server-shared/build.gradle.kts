@@ -8,6 +8,7 @@ plugins {
 
 dependencies {
     api(libs.cli)
+    implementation("io.ktor:ktor-server-content-negotiation:3.6.1")
     implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.ktor.server.autoHeadResponse)
     implementation(libs.ktor.server.callLogging)

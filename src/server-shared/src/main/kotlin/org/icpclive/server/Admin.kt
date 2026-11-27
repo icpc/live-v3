@@ -64,7 +64,7 @@ private class WhoAmIResponse(
     val authEnabled: Boolean,
 )
 
-public fun Route.configureWhoAmIRouting(authEnabled: () -> Boolean) {
+public fun Route.configureWhoAmIRouting(authEnabled: suspend () -> Boolean) {
     get("/whoAmI") {
         val principal = call.principal<AdminPrincipal>()
         call.respond(

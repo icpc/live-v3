@@ -1,18 +1,24 @@
 package org.icpclive.server
 
 import io.ktor.http.*
+import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.*
 import io.ktor.server.http.content.*
+import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.websocket.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import org.icpclive.cds.api.ContestInfo
 import org.icpclive.cds.tunning.TuningRule
+import org.icpclive.cds.tunning.toFilteredJsonObject
+import org.icpclive.cds.tunning.toRulesList
 import org.icpclive.cds.util.loadConfigFile
 import org.icpclive.cds.util.writeContentAtomically
 import org.icpclive.util.sendFlow
@@ -73,8 +79,19 @@ public fun Route.configureDefaultConfigRouting(
     contestInfoFlowProvider: suspend ApplicationCall.() -> Flow<ContestInfo>,
     sanitizeSettings: (String) -> String,
     onSettingsReload: (Job) -> Unit,
-    authEnabled: () -> Boolean,
+    authEnabled: suspend () -> Boolean,
 ) {
+    route("/") {
+        install(ContentNegotiation) {
+            json(Json(serverResponseJsonSettings()) {
+                prettyPrint = true
+            })
+        }
+        flowEndpoint("/advancedJsonPreview") { call ->
+            val fields = call.request.queryParameters["fields"]?.split(",")?.map { it.lowercase() }?.toSet() ?: setOf("all")
+            call.contestInfoFlowProvider().map { info -> info.toRulesList().mapNotNull { it.toFilteredJsonObject(fields) } }
+        }
+    }
     route("/settings") {
         // settings.json holds credentials, and advanced.json can rewrite the whole contest,
         // so both are admin-only to read as well as to write.
@@ -152,7 +169,7 @@ public fun Route.configureDefaultConfigRouting(
         }
     }
     configureWhoAmIRouting(authEnabled)
-    flowEndpoint("contestInfo", contestInfoFlowProvider)
+    flowEndpoint("/contestInfo", contestInfoFlowProvider)
     webSocket("/backendLog") { sendFlow(AdminDataBus.loggerFlow) }
     webSocket("/adminActions") { sendFlow(AdminDataBus.adminActionsFlow) }
 }

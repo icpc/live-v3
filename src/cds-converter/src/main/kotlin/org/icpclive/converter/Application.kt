@@ -96,9 +96,24 @@ fun Application.module() {
     val routers = mutableListOf<Router>()
 
     val scope = this + handler
-    val adminContestInfoFlow: Flow<ContestInfo>
-    val nonAdminContestInfoFlow: Flow<ContestInfo>
-    val accounts: StateFlow<Map<String, AccountInfo>>
+    val adminContestInfoFlow = DeferredFlow<ContestInfo>()
+    val nonAdminContestInfoFlow = DeferredFlow<ContestInfo>()
+    val accounts = DeferredFlow<Map<String, AccountInfo>>()
+
+    class ContestInfoTracker : Exporter {
+        private fun Flow<ContestStateWithScoreboard>.toContestInfos() = filter { it.state.lastEvent is InfoUpdate }
+                .map { it.state.infoAfterEvent }
+                .stateIn(scope, SharingStarted.Eagerly, null)
+                .filterNotNull()
+        override fun CoroutineScope.runOn(contestUpdates: Flow<ContestStateWithScoreboard>, adminContestUpdates: Flow<ContestStateWithScoreboard>): Router {
+            adminContestInfoFlow.complete(adminContestUpdates.toContestInfos())
+            nonAdminContestInfoFlow.complete(contestUpdates.toContestInfos())
+            accounts.complete(adminContestInfoFlow
+                .map { it.accounts.values.associateBy { it.username } }
+                .stateIn(scope, SharingStarted.Eagerly, emptyMap()))
+            return Router {  }
+        }
+    }
 
     fun Exporter.run(
         nonAdminScope: SharedFlowSubscriptionScope<ContestStateWithScoreboard>,
@@ -129,11 +144,12 @@ fun Application.module() {
 
     ServerCommand.cdsOptions.toFlow().shareWith(scope) {
         withSubscription(2) { rootFlow ->
-            val nonAdminFlow = rootFlow.addComputedData {
-                submissionResultsAfterFreeze = false
-                submissionsAfterEnd = false
-                autoFinalize = ServerCommand.cdsOptions.autoFinalize
-            }.calculateScoreboard(OptimismLevel.NORMAL)
+            val nonAdminFlow = rootFlow
+                .addComputedData {
+                    submissionResultsAfterFreeze = false
+                    submissionsAfterEnd = false
+                    autoFinalize = ServerCommand.cdsOptions.autoFinalize
+                }.calculateScoreboard(OptimismLevel.NORMAL)
             val adminFlow = rootFlow.addComputedData {
                 submissionResultsAfterFreeze = !ServerCommand.cdsOptions.freeze
                 submissionsAfterEnd = ServerCommand.cdsOptions.upsolving
@@ -141,31 +157,16 @@ fun Application.module() {
             }.calculateScoreboard(OptimismLevel.NORMAL)
 
             nonAdminFlow.shareWith(scope) nonAdmin@{
-                withSubscription { naFlow ->
-                    nonAdminContestInfoFlow = naFlow
-                        .filter { it.state.lastEvent is InfoUpdate }
-                        .map { it.state.infoAfterEvent }
-                        .stateIn(scope, SharingStarted.Eagerly, null)
-                        .filterNotNull()
-                }
                 adminFlow.shareWith(scope) admin@{
-                    withSubscription { aFlow ->
-                        adminContestInfoFlow = aFlow
-                            .filter { it.state.lastEvent is InfoUpdate }
-                            .map { it.state.infoAfterEvent }
-                            .stateIn(scope, SharingStarted.Eagerly, null)
-                            .filterNotNull()
-                    }
-                    PCMSXmlExporter().run(this@nonAdmin, this@admin)
-                    PCMSHtmlExporter().run(this@nonAdmin, this@admin)
-                    IcpcCsvExporter().run(this@nonAdmin, this@admin)
-                    ClicsExporter(ServerCommand.mediaDirectory).run(this@nonAdmin, this@admin)
-                    ReactionsExporter().run(this@nonAdmin, this@admin)
+                    fun Exporter.start() = run(this@nonAdmin, this@admin)
+                    ContestInfoTracker().start()
+                    PCMSXmlExporter().start()
+                    PCMSHtmlExporter().start()
+                    IcpcCsvExporter().start()
+                    ClicsExporter(ServerCommand.mediaDirectory).start()
+                    ReactionsExporter().start()
                 }
             }
-            accounts = adminContestInfoFlow
-                .map { it.accounts.values.associateBy { it.username } }
-                .stateIn(scope, SharingStarted.Eagerly, emptyMap())
         }
     }
 
@@ -175,7 +176,7 @@ fun Application.module() {
             basic("auth") {
                 realm = "Access to cds-converter"
                 validate {
-                    val account = accounts.value[it.name] ?: return@validate null
+                    val account = accounts.first()[it.name] ?: return@validate null
                     if (it.password == account.password?.value) {
                         ConverterAdminPrincipal(account, loggedIn = true)
                     } else {
@@ -188,7 +189,7 @@ fun Application.module() {
             val guestConfig = object: AuthenticationProvider.Config("guest") {}
             register(object : AuthenticationProvider(guestConfig) {
                 override suspend fun onAuthenticate(context: AuthenticationContext) {
-                    if (accounts.value.none { it.value.isAdminAccount() }) {
+                    if (accounts.first().none { it.value.isAdminAccount() }) {
                         context.principal(guestConfig.name, ConverterAdminPrincipal(unknownAdmin, loggedIn = false))
                     } else {
                         context.principal(guestConfig.name, ConverterAdminPrincipal(unknownUser, loggedIn = false))
@@ -214,7 +215,7 @@ fun Application.module() {
                     },
                     sanitizeSettings = ServerCommand.cdsOptions::validateAndSanitizeSettingsCredentials,
                     onSettingsReload = ServerCommand.serverOptions::requestReload,
-                    authEnabled = { accounts.value.values.any { it.isAdminAccount() } },
+                    authEnabled = { accounts.first().values.any { it.isAdminAccount() } },
                 )
             }
         }
@@ -235,6 +236,7 @@ fun Application.module() {
                 UsefulLink(name = "PCMS HTML", url = "/pcms/standings.html"),
                 UsefulLink(name = "PCMS XML", url = "/pcms/standings.xml"),
                 UsefulLink(name = "Reactions API", url = "/reactions"),
+                UsefulLink(name = "Advanced json from current data", url = "/api/admin/advancedJsonPreview?fields=all"),
             )
         )
 

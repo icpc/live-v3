@@ -99,10 +99,10 @@ fun Application.module() {
         }
         configureMainPageRouting(
             listOf(
-                UsefulLink("/admin/controls", "/admin/controls"),
-                UsefulLink("/overlay?noStatus", "/overlay?noStatus"),
-                UsefulLink("/api/admin/advancedJsonPreview?fields=all", "/api/admin/advancedJsonPreview?fields=all"),
-                UsefulLink("https://github.com/icpc/live-v3", "https://github.com/icpc/live-v3")
+                UsefulLink("Overlay admin", "/admin/controls"),
+                UsefulLink("Overlay", "/overlay?noStatus"),
+                UsefulLink("Advanced json from current data", "/api/admin/advancedJsonPreview?fields=all"),
+                UsefulLink("GitHub", "https://github.com/icpc/live-v3")
             )
         )
     }
