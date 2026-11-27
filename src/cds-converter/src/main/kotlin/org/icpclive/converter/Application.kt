@@ -19,9 +19,8 @@ import io.ktor.server.plugins.contentnegotiation.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import kotlinx.coroutines.*
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
-import kotlinx.html.*
-import kotlinx.serialization.Serializable
 import org.icpclive.cds.InfoUpdate
 import org.icpclive.cds.adapters.addComputedData
 import org.icpclive.cds.api.*
@@ -95,7 +94,7 @@ fun Application.module() {
 
     val routers = mutableListOf<Router>()
 
-    val scope = this + handler
+    val scope = this + handler + Dispatchers.Default
     val adminContestInfoFlow = DeferredFlow<ContestInfo>()
     val nonAdminContestInfoFlow = DeferredFlow<ContestInfo>()
     val accounts = DeferredFlow<Map<String, AccountInfo>>()
@@ -121,9 +120,9 @@ fun Application.module() {
     )  {
         fun Flow<ContestStateWithScoreboard>.wrap(name: String): Flow<ContestStateWithScoreboard> {
             return flow {
-                var previousStatus: String? = null
+                var previousStatus: ContestStatus? = null
                 collect {
-                    val nextStatus = it.state.infoAfterEvent?.status?.let { it::class.simpleName }
+                    val nextStatus = it.state.infoAfterEvent?.status
                     if (previousStatus != nextStatus) {
                         logger.info { "Exporter ${this@run::class.simpleName} reached contest status $nextStatus on $name cds data" }
                     }
@@ -156,8 +155,8 @@ fun Application.module() {
                 autoFinalize = ServerCommand.cdsOptions.autoFinalize
             }.calculateScoreboard(OptimismLevel.NORMAL)
 
-            nonAdminFlow.shareWith(scope) nonAdmin@{
-                adminFlow.shareWith(scope) admin@{
+            nonAdminFlow.buffer(Channel.UNLIMITED).shareWith(scope) nonAdmin@{
+                adminFlow.buffer(Channel.UNLIMITED).shareWith(scope) admin@{
                     fun Exporter.start() = run(this@nonAdmin, this@admin)
                     ContestInfoTracker().start()
                     PCMSXmlExporter().start()
