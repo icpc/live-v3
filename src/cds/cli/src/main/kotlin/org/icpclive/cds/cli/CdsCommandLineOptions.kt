@@ -65,7 +65,7 @@ public open class CdsCommandLineOptions : OptionGroup("CDS options") {
     public val advancedJsonPath: Path by configFileWithDefault(
         optionName = "--advanced-json",
         help = "Path to advanced settings file",
-        defaultName = "advanced-json"
+        defaultName = "advanced.json"
     )
 
     public val customFieldsCsvPath: Path by configFileWithDefault(
