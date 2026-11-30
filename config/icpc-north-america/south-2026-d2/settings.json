@@ -1,0 +1,14 @@
+{
+  "type":"clics",
+  "feeds": [
+    {
+      "source": {
+        "url": "https://nasouth26.kattis.com/api/clics/",
+        "login": "$creds.kattis_lperovskaya",
+        "password": "$creds.kattis_nasouth26"
+      },
+      "contestId": "nasouth26d2",
+      "feedVersion": "DRAFT"
+    }
+  ]
+}

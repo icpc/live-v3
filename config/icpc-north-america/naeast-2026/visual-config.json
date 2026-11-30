@@ -1,0 +1,15 @@
+{
+    "EFFECT_RANK_BACKGROUND_COLOR": {
+        "q-EC": "#4c83c3",
+        "q-GNY": "#fdba12",
+        "q-NE": "#b22c1b",
+        "q-global": "#004275"
+    },
+
+    "AWARD_EFFECTS": {
+        "q-EC": "q-EC",
+        "q-GNY": "q-GNY",
+        "q-NE": "q-NE",
+        "q-global": "q-global"
+    }
+}

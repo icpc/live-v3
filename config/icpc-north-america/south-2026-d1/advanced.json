@@ -1,0 +1,75 @@
+[
+    {
+        "type": "overrideTeamTemplate",
+        "displayName": "{org.displayName}: {clicsTeamDisplayName}"
+    },
+   {
+        "type": "overrideQueue",
+        "maxQueueSize": 15
+    },
+    {
+        "type": "overrideScoreboardSettings",
+        "problemColorPolicy": {
+            "type": "whenSolved",
+            "colorBeforeSolved": "#808080ff"
+        }
+    },
+    {
+        "type": "overrideProblems",
+        "rules": {
+            "recursivepattern": {"color": "#e6194B"},
+            "castlepult": {"color": "#3cb44b"},
+            "crystallineconundrum": {"color": "#ffe119"},
+            "daisychain": {"color": "#4363d8"},
+            "mallescape": {"color": "#f58231"},
+            "ciphertextcount": {"color": "#42d4f4"},
+            "uncertaintopography": {"color": "#f032e6"},
+            "officesoundproofing": {"color": "#fabed4"},
+            "proteinshake": {"color": "#469990"},
+            "snowmanyways": {"color": "#dcbeff"},
+            "2satqueries": {"color": "#9A6324"},
+            "volleyballscoring": {"color": "#fffac8"},
+            "mushroomisland": {"color": "#800000"}
+        }
+    },
+  {
+        "type": "overrideGroups",
+        "rules": {
+            "region-mid-atlantic-usa": {"displayName": "Mid-Atlantic"},
+            "region-scusa": {"displayName": "South Central"},
+            "region-southeast-usa": {"displayName": "Southeast"}
+        }
+  },
+  {
+    "type": "addAwardChain",
+    "awards": [
+      {
+        "id": "q-MA",
+        "groups": ["site-mid-atlantic-usa-christopher-newport","site-mid-atlantic-usa-jmu","site-mid-atlantic-usa-johns-hopkins","site-mid-atlantic-usa-millersville","site-mid-atlantic-usa-ncsu","site-mid-atlantic-usa-swarthmore","site-mid-atlantic-usa-virginia-tech"],
+        "citation": "Qualified to NAC",
+        "chainOrganizationLimit": 1,
+        "limit": 3
+      },
+      {
+        "id": "q-SC",
+        "groups": ["site-scusa-rice-university","site-scusa-southeastern-louisiana-university","site-scusa-the-university-of-texas-at-el-paso","site-scusa-university-of-houston","site-scusa-university-of-texas-at-austin","site-scusa-university-of-texas-at-dallas","site-scusa-university-of-tulsa"],
+        "citation": "Qualified to NAC",
+        "chainOrganizationLimit": 1,
+        "limit": 3
+      },
+      {
+        "id": "q-SE",
+        "groups": ["site-southeast-usa-cofc","site-southeast-usa-fiu","site-southeast-usa-fsu","site-southeast-usa-gatech","site-southeast-usa-samford"],
+        "citation": "Qualified to NAC",
+        "chainOrganizationLimit": 1,
+        "limit": 3
+      },
+      {
+        "id": "q-global",
+        "citation": "Qualified to NAC",
+        "chainOrganizationLimit": 1,
+        "limit": 2
+      }
+    ]
+  }
+]

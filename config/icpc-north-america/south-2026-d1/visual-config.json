@@ -1,0 +1,14 @@
+{
+    "EFFECT_RANK_BACKGROUND_COLOR": {
+        "RM": "#FDBA12",
+        "MC": "#B22C1B"
+    },
+
+    "AWARD_EFFECTS": {
+      "medal-qualified-RM-gold-medal": "RM",
+      "medal-qualified-MC-gold-medal": "MC"
+    },
+
+    "QUEUE_TITLE": "Queue_",
+    "CONTEST_CAPTION": " Div 1"
+}

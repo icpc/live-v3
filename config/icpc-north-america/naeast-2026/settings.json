@@ -1,0 +1,14 @@
+{
+      "type": "clics",
+      "network": { "allowUnsecureConnections": true },
+      "feeds": [
+      {
+        "source": {
+          "url": "https://pc2eastsvr.icpc-vcss.org:50444",
+          "login": "icpclive",
+          "password": "password"
+        },
+        "contestId": "ediv"
+      }
+      ]
+}

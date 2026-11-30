@@ -1,0 +1,51 @@
+[
+        {
+        "type": "overrideTeamTemplate",
+        "displayName": "{org.displayName}: {clicsTeamDisplayName}"
+    },
+    {
+        "type": "overrideScoreboardSettings",
+        "problemColorPolicy": {
+            "type": "whenSolved",
+            "colorBeforeSolved": "#808080ff"
+        }
+    },
+  {
+    "type": "addAwardChain",
+    "awards": [
+      {
+        "id": "q-EC",
+        "groups": ["1202"],
+        "citation": "Qualified to NAC",
+        "chainOrganizationLimit": 1,
+        "limit": 3
+      },
+      {
+        "id": "q-GNY",
+        "groups": ["1201"],
+        "citation": "Qualified to NAC",
+        "chainOrganizationLimit": 1,
+        "limit": 3
+      },
+      {
+        "id": "q-NE",
+        "groups": ["1203"],
+        "citation": "Qualified to NAC",
+        "chainOrganizationLimit": 1,
+        "limit": 3
+      },
+      {
+        "id": "q-global",
+        "citation": "Qualified to NAC",
+        "chainOrganizationLimit": 1,
+        "limit": 2
+      }
+    ]
+  },
+    {
+        "type": "overrideScoreboardSettings",
+        "showTeamsWithoutSubmissions": false
+    }
+
+
+]

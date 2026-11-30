@@ -1,0 +1,47 @@
+[
+    {
+        "type": "overrideTeamTemplate",
+        "displayName": "{org.displayName}: {clicsTeamDisplayName}"
+    },
+   {
+        "type": "overrideQueue",
+        "maxQueueSize": 15
+    },
+    {
+        "type": "overrideScoreboardSettings",
+        "problemColorPolicy": {
+            "type": "whenSolved",
+            "colorBeforeSolved": "#808080ff"
+        }
+    },
+    {
+        "type": "overrideProblems",
+        "rules": {
+            "wheelchairmaze": {"color": "#e6194B"},
+            "totaleclipse": {"color": "#3cb44b"},
+            "topdigit": {"color": "#ffe119"},
+            "swatthatfly": {"color": "#4363d8"},
+            "rubikstowersofhanoi": {"color": "#f58231"},
+            "outoforder": {"color": "#42d4f4"},
+            "loosechange": {"color": "#f032e6"},
+            "greedyminer": {"color": "#fabed4"},
+            "commondescent": {"color": "#469990"},
+            "antsort": {"color": "#dcbeff"},
+            "trainwait": {"color": "#9A6324"},
+            "vacuumaround": {"color": "#fffac8"},
+            "xorsharing": {"color": "#800000"}
+        }
+    },
+    {
+        "type": "addAwardChain",
+        "organizationLimit": 1,
+        "awards": [
+            {
+                "id": "q-NC",
+                "citation": "Qualified to NAC",
+                "limit": 4
+            }
+        ]
+    }
+    
+]

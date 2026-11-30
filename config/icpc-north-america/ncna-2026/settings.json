@@ -1,0 +1,14 @@
+{
+  "type":"clics",
+  "feeds": [
+    {
+      "source": {
+        "url": "https://ncna26.kattis.com/api/clics/",
+        "login": "$creds.kattis_lperovskaya",
+        "password": "$creds.kattis_ncna26"
+      },
+      "contestId": "ncna26",
+      "feedVersion": "DRAFT"
+    }
+  ]
+}

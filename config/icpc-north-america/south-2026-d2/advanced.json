@@ -1,0 +1,43 @@
+[
+    {
+        "type": "overrideTeamTemplate",
+        "displayName": "{org.displayName}: {clicsTeamDisplayName}"
+    },
+   {
+        "type": "overrideQueue",
+        "maxQueueSize": 15
+    },
+    {
+        "type": "overrideScoreboardSettings",
+        "problemColorPolicy": {
+            "type": "whenSolved",
+            "colorBeforeSolved": "#808080ff"
+        }
+    },
+    {
+        "type": "overrideProblems",
+        "rules": {
+            "whatisicpc": {"color": "#e6194B"},
+            "castlepult": {"color": "#3cb44b"},
+            "crystallinecreation": {"color": "#ffe119"},
+            "splitthebill": {"color": "#4363d8"},
+            "paintedmaze": {"color": "#f58231"},
+            "forkitover": {"color": "#42d4f4"},
+            "guaranteeddrop": {"color": "#f032e6"},
+            "officesoundproofing": {"color": "#fabed4"},
+            "feelinlucky": {"color": "#469990"},
+            "snowmanyways": {"color": "#dcbeff"},
+            "2satqueries": {"color": "#9A6324"},
+            "volleyballscoring": {"color": "#fffac8"},
+            "mushroomisland": {"color": "#800000"}
+        }
+    },
+  {
+        "type": "overrideGroups",
+        "rules": {
+            "region-mid-atlantic-usa": {"displayName": "Mid-Atlantic"},
+            "region-scusa": {"displayName": "South Central"},
+            "region-southeast-usa": {"displayName": "Southeast"}
+        }
+  }
+]
