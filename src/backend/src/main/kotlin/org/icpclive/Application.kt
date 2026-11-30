@@ -3,6 +3,7 @@ package org.icpclive
 import com.github.ajalt.clikt.core.main
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*
+import io.ktor.server.application.install
 import io.ktor.server.auth.*
 import io.ktor.server.http.content.*
 import io.ktor.server.plugins.conditionalheaders.*
@@ -36,7 +37,6 @@ fun main(args: Array<String>): Unit = Config.main(args)
 
 private fun Application.setupKtorPlugins(userController: UsersController) {
     setupDefaultKtorPlugins()
-    install(ContentNegotiation) { json(serverResponseJsonSettings()) }
     install(Authentication) {
         if (Config.authDisabled) {
             val config = object : AuthenticationProvider.Config("admin-api-auth") {}
@@ -66,6 +66,7 @@ fun Application.module() {
     setupKtorPlugins(controllers.userController)
 
     routing {
+        install(ContentNegotiation) { json(serverResponseJsonSettings()) }
         staticFiles("/media", Config.mediaDirectory.toFile())
         route("/") {
             install(ConditionalHeaders)
