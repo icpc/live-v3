@@ -940,9 +940,9 @@ public final class org/icpclive/clics/objects/Team : org/icpclive/clics/objects/
 }
 
 public final class org/icpclive/clics/objects/TeamLocation {
-	public fun <init> (DDD)V
-	public final fun getRotation ()D
-	public final fun getX ()D
-	public final fun getY ()D
+	public fun <init> (Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;)V
+	public final fun getRotation ()Ljava/lang/Double;
+	public final fun getX ()Ljava/lang/Double;
+	public final fun getY ()Ljava/lang/Double;
 }
 
