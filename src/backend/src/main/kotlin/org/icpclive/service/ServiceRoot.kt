@@ -3,12 +3,12 @@ package org.icpclive.service
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import org.icpclive.Config
-import org.icpclive.api.CurrentTeamState
 import org.icpclive.cds.ContestUpdate
 import org.icpclive.cds.adapters.generateCommentary
 import org.icpclive.cds.api.OptimismLevel
 import org.icpclive.cds.scoreboard.calculateScoreboard
-import org.icpclive.cds.util.*
+import org.icpclive.cds.util.getLogger
+import org.icpclive.cds.util.shareWith
 import org.icpclive.data.Controllers
 import org.icpclive.data.DataBus
 import org.icpclive.service.analytics.AnalyticsGenerator
@@ -18,6 +18,7 @@ private val log by getLogger()
 fun CoroutineScope.launchServices(
     loader: Flow<ContestUpdate>,
     controllers: Controllers,
+    dataBus: DataBus,
 ) {
     val commentaryGenerator = AnalyticsGenerator(Config.analyticsTemplatesFile)
     loader
@@ -36,16 +37,29 @@ fun CoroutineScope.launchServices(
                 }
             }
 
-            val teamInterestingFlow = MutableStateFlow(emptyList<CurrentTeamState>())
-            DataBus.teamInterestingFlow.completeOrThrow(teamInterestingFlow)
-
-            launchService(ContestStateService())
-            launchService(QueueService())
-            launchService(ScoreboardService())
-            launchService(StatisticsService())
-            launchService(AnalyticsService(controllers.advertisement, controllers.tickerMessage))
-            launchService(TeamSpotlightService(teamInteresting = teamInterestingFlow))
+            launchService(ContestStateService(dataBus.contestStateFlow, dataBus.contestInfoFlow))
+            launchService(QueueService(dataBus.queueFeaturedRunsFlow, dataBus.queueFlow))
+            launchService(ScoreboardService(dataBus::setScoreboardDiffs))
+            launchService(StatisticsService(dataBus.statisticFlow))
+            launchService(
+                AnalyticsService(
+                    controllers.advertisement,
+                    controllers.tickerMessage,
+                    externalActionsFlow = dataBus.analyticsActionsFlow,
+                    queueFeaturedRunsFlow = dataBus.queueFeaturedRunsFlow,
+                    analyticsFlow = dataBus.analyticsFlow,
+                )
+            )
+            launchService(
+                TeamSpotlightService(
+                    contestInfoFlow = dataBus.contestInfoFlow,
+                    scoreRequestFlow = dataBus.teamInterestingScoreRequestFlow,
+                    socialEventsFlow = dataBus.socialEvents,
+                    teamSpotlightFlow = dataBus.teamSpotlightFlow,
+                    teamInterestingFlow = dataBus.teamInterestingFlow,
+                )
+            )
             launchService(RegularLoggingService())
-            launchService(TimelineService())
+            launchService(TimelineService(dataBus.timelineFlow))
         }
 }

@@ -1,15 +1,21 @@
 package org.icpclive.cds.tunning
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.elementDescriptors
 import kotlinx.serialization.descriptors.elementNames
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.JsonTransformingSerializer
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.decodeFromStream
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.serializer
 import org.icpclive.cds.api.*
 import org.icpclive.cds.util.jsonForConfigs
@@ -322,4 +328,47 @@ public fun ContestInfo.toRulesList(): List<TuningRule> {
             maxUntestedRun = queueSettings.maxUntestedRun,
         ),
     )
+}
+
+public fun TuningRule.toFilteredJsonObject(fields: Set<String>) : JsonObject? {
+    val formatter = Json {
+        encodeDefaults = true
+        explicitNulls = true
+    }
+
+    val serializer = object : JsonTransformingSerializer<TuningRule>(TuningRule.serializer()) {
+        override fun transformSerialize(element: JsonElement): JsonElement {
+            if (element !is JsonObject) return element
+            if ("all" in fields) return element
+            val prefix = element["type"]?.jsonPrimitive?.content?.removePrefix("override")?.lowercase() ?: return element
+            if (fields.none { it.startsWith(prefix) }) return JsonNull
+            if ("$prefix.all" in fields || prefix in fields) return element
+            val filtered = if ("rules" !in element) {
+                JsonObject(element.filterKeys { it == "type" || "$prefix.${it.lowercase()}" in fields })
+            } else {
+                JsonObject(element.mapValues { (k, v) ->
+                    if (k == "rules" && v is JsonObject) {
+                        val filteredRules = v.mapValues { (_, value) ->
+                            if (value is JsonObject) {
+                                val sub = value.filterKeys { "$prefix.${it.lowercase()}" in fields }
+                                if (sub.isNotEmpty()) JsonObject(sub) else JsonNull
+                            } else {
+                                value
+                            }
+                        }.filterValues { it !is JsonNull }
+                        if (filteredRules.isNotEmpty()) {
+                            JsonObject(filteredRules)
+                        } else {
+                            JsonNull
+                        }
+                    } else {
+                        v
+                    }
+                }.filterValues { it !is JsonNull })
+            }
+            if (filtered.keys.any { it != "type" }) return filtered
+            return JsonNull
+        }
+    }
+    return formatter.encodeToJsonElement(serializer, this) as? JsonObject
 }

@@ -6,21 +6,27 @@ import org.icpclive.cds.util.jsonForConfigs
 import java.nio.file.Path
 
 public fun interface CredentialProvider {
-    public operator fun get(s: String): String?
+    public operator fun invoke(s: String): Credential
+}
+
+private fun jsonFormat(
+    credentialProvider: CredentialProvider,
+    path: Path,
+): Json = Json(jsonForConfigs) {
+    serializersModule = CDSSettings.serializersModule(credentialProvider, path)
 }
 
 public fun CDSSettings.Companion.fromFile(path: Path, credentialProvider: CredentialProvider): CDSSettings {
     val file = path.toFile()
-    return when {
-        !file.exists() -> throw IllegalArgumentException("File ${file.absolutePath} does not exist")
-        file.name.endsWith(".properties") -> throw IllegalStateException("Properties format is not supported anymore, use settings.json instead")
-        file.name.endsWith(".json5") -> throw IllegalStateException("Json5 format is not supported anymore, use settings.json instead")
-        file.name.endsWith(".json") -> {
-            val format = Json(jsonForConfigs) {
-                serializersModule = serializersModule(credentialProvider, path)
-            }
-            file.inputStream().use { format.decodeFromStream(it) }
-        }
-        else -> throw IllegalArgumentException("Unknown settings file extension: ${file.path}")
+    return if (!file.exists()) {
+        throw IllegalArgumentException("File ${file.absolutePath} does not exist")
+    } else {
+        file.inputStream().use { jsonFormat(credentialProvider, path).decodeFromStream(it) }
     }
+}
+
+
+public fun CDSSettings.Companion.fromContent(content: String, relativePathRoot: Path, credentialProvider: CredentialProvider): CDSSettings {
+    // use stream parsing to workaorund https://github.com/Kotlin/kotlinx.serialization/issues/3326
+    return jsonFormat(credentialProvider, relativePathRoot).decodeFromStream(content.byteInputStream())
 }

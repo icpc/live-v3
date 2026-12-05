@@ -3,6 +3,7 @@ package org.icpclive
 import com.github.ajalt.clikt.core.main
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*
+import io.ktor.server.application.install
 import io.ktor.server.auth.*
 import io.ktor.server.http.content.*
 import io.ktor.server.plugins.conditionalheaders.*
@@ -12,10 +13,10 @@ import io.ktor.server.routing.*
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import org.icpclive.admin.UsersController
 import org.icpclive.admin.configureAdminApiRouting
+import org.icpclive.server.configureLoginRouting
 import org.icpclive.cds.adapters.addComputedData
 import org.icpclive.cds.ktor.KtorNetworkSettingsProvider
 import org.icpclive.cds.ktor.NetworkSettings
@@ -36,7 +37,6 @@ fun main(args: Array<String>): Unit = Config.main(args)
 
 private fun Application.setupKtorPlugins(userController: UsersController) {
     setupDefaultKtorPlugins()
-    install(ContentNegotiation) { json(serverResponseJsonSettings()) }
     install(Authentication) {
         if (Config.authDisabled) {
             val config = object : AuthenticationProvider.Config("admin-api-auth") {}
@@ -61,10 +61,12 @@ private fun Application.setupKtorPlugins(userController: UsersController) {
 
 @Suppress("unused") // application.yaml references the main function. This annotation prevents the IDE from marking it as unused.
 fun Application.module() {
-    val controllers = Controllers(this)
+    val dataBus = DataBus()
+    val controllers = Controllers(this, dataBus)
     setupKtorPlugins(controllers.userController)
 
     routing {
+        install(ContentNegotiation) { json(serverResponseJsonSettings()) }
         staticFiles("/media", Config.mediaDirectory.toFile())
         route("/") {
             install(ConditionalHeaders)
@@ -83,20 +85,25 @@ fun Application.module() {
                 call.respondRedirect("/admin")
             }
         }
+        configureLoginRouting("admin-api-auth")
         route("/api") {
             route("/admin") {
-                context(controllers) {
+                context(controllers, dataBus) {
                     configureAdminApiRouting()
                 }
             }
-            route("/overlay") { configureOverlayRouting() }
+            route("/overlay") {
+                context(dataBus) {
+                    configureOverlayRouting()
+                }
+            }
         }
         configureMainPageRouting(
             listOf(
-                UsefulLink("/admin/controls", "/admin/controls"),
-                UsefulLink("/overlay?noStatus", "/overlay?noStatus"),
-                UsefulLink("/api/admin/advancedJsonPreview?fields=all", "/api/admin/advancedJsonPreview?fields=all"),
-                UsefulLink("https://github.com/icpc/live-v3", "https://github.com/icpc/live-v3")
+                UsefulLink("Overlay admin", "/admin/controls"),
+                UsefulLink("Overlay", "/overlay?noStatus"),
+                UsefulLink("Advanced json from current data", "/api/admin/advancedJsonPreview?fields=all"),
+                UsefulLink("GitHub", "https://github.com/icpc/live-v3")
             )
         )
     }
@@ -112,7 +119,7 @@ fun Application.module() {
 
         fun registerKeylogService(config: CDSSettings) {
             val networkSettings = (config as? KtorNetworkSettingsProvider)?.network ?: NetworkSettings()
-            DataBus.keylogService.completeOrThrow(KeylogService(networkSettings))
+            dataBus.keylogService.completeOrThrow(KeylogService(networkSettings, dataBus.contestInfoFlow))
         }
         val loader = config.cdsSettings
             .toFlow(configObserver = { registerKeylogService(it) })
@@ -124,7 +131,7 @@ fun Application.module() {
             json = jsonForConfigs
         ).stateIn(this)
 
-        DataBus.visualConfigFlow.completeOrThrow(visualConfigFlow)
-        launchServices(loader, controllers)
+        dataBus.visualConfigFlow.complete(visualConfigFlow)
+        launchServices(loader, controllers, dataBus)
     }
 }

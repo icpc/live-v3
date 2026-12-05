@@ -1,28 +1,26 @@
 package org.icpclive.server
 
-import io.ktor.http.ContentType
-import io.ktor.http.HttpStatusCode
-import io.ktor.server.application.ApplicationCall
-import io.ktor.server.http.content.LocalPathContent
-import io.ktor.server.http.content.staticResources
-import io.ktor.server.request.receiveText
-import io.ktor.server.response.respond
-import io.ktor.server.response.respondRedirect
-import io.ktor.server.response.respondText
-import io.ktor.server.routing.Route
-import io.ktor.server.routing.contentType
-import io.ktor.server.routing.get
-import io.ktor.server.routing.post
-import io.ktor.server.routing.route
-import io.ktor.server.websocket.webSocket
-import kotlinx.coroutines.Dispatchers
+import io.ktor.http.*
+import io.ktor.serialization.kotlinx.json.json
+import io.ktor.server.application.*
+import io.ktor.server.http.content.*
+import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.server.request.*
+import io.ktor.server.response.*
+import io.ktor.server.routing.*
+import io.ktor.server.websocket.*
+import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.map
 import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import org.icpclive.cds.api.ContestInfo
 import org.icpclive.cds.tunning.TuningRule
+import org.icpclive.cds.tunning.toFilteredJsonObject
+import org.icpclive.cds.tunning.toRulesList
 import org.icpclive.cds.util.loadConfigFile
+import org.icpclive.cds.util.writeContentAtomically
 import org.icpclive.util.sendFlow
 import java.nio.file.Path
 import kotlin.io.path.notExists
@@ -31,9 +29,10 @@ public fun Route.configureConfigFileRouting(
     path: Path,
     emptyResponse: String,
     contentType: ContentType,
-    validate: (String) -> Unit,
+    sanitize: (String) -> String,
     schemaLocation: String?,
-    examplesPackage: String?
+    examplesPackage: String?,
+    onSave: ((Job) -> Unit)? = null,
 ) {
     get {
         if (path.notExists()) {
@@ -42,22 +41,16 @@ public fun Route.configureConfigFileRouting(
             call.respond(LocalPathContent(path, contentType = contentType))
         }
     }
-    if (contentType == ContentType.Application.Json) {
-        get("/json") {
-            if (path.notExists()) {
-                call.respondText(emptyResponse, contentType)
-            } else {
-                withContext(Dispatchers.IO) {
-                    call.respond(loadConfigFile<JsonElement>(path.toFile()))
-                }
-            }
-        }
-    }
     post {
         call.adminApiAction {
             val text = call.receiveText()
-            validate(text)
-            path.toFile().writeText(text)
+            val sanitizedText = try {
+                sanitize(text)
+            } catch (e: SerializationException) {
+                throw ApiActionException("New text validation failed: ${e.message}", e)
+            }
+            path.writeContentAtomically(sanitizedText)
+            onSave?.invoke(call.coroutineContext.job)
         }
     }
     get("/schema") {
@@ -83,30 +76,45 @@ public fun Route.configureDefaultConfigRouting(
     visualConfigFile: Path,
     customFieldsCsvPath: Path,
     orgCustomFieldsCsvPath: Path,
-    contestInfoFlowProvider: suspend ApplicationCall.() -> Flow<ContestInfo>
+    contestInfoFlowProvider: suspend ApplicationCall.() -> Flow<ContestInfo>,
+    sanitizeSettings: (String) -> String,
+    onSettingsReload: (Job) -> Unit,
+    authEnabled: suspend () -> Boolean,
 ) {
+    route("/") {
+        install(ContentNegotiation) {
+            json(Json(serverResponseJsonSettings()) {
+                prettyPrint = true
+            })
+        }
+        flowEndpoint("/advancedJsonPreview") { call ->
+            val fields = call.request.queryParameters["fields"]?.split(",")?.map { it.lowercase() }?.toSet() ?: setOf("all")
+            call.contestInfoFlowProvider().map { info -> info.toRulesList().mapNotNull { it.toFilteredJsonObject(fields) } }
+        }
+    }
     route("/settings") {
+        // settings.json holds credentials, and advanced.json can rewrite the whole contest,
+        // so both are admin-only to read as well as to write.
+        requireConfirmedAdmin()
         configureConfigFileRouting(
             settingsJonsPath,
             emptyResponse = "{}",
             contentType = ContentType.Application.Json,
-            validate = { throw ApiActionException("Settings file can't be modified") },
+            sanitize = sanitizeSettings,
             schemaLocation = "/schemas/settings.schema.json",
-            examplesPackage = null
+            examplesPackage = "examples.settings",
+            onSave = onSettingsReload,
         )
     }
     route("/advancedJson") {
+        requireConfirmedAdmin()
         configureConfigFileRouting(
             advancedJsonPath,
             emptyResponse = "[]",
             contentType = ContentType.Application.Json,
-            validate = {
-                try {
-                    // check if parsable
-                    val _ = TuningRule.listFromString(it)
-                } catch (e: SerializationException) {
-                    throw ApiActionException("Failed to deserialize advanced.json: ${e.message}", e)
-                }
+            sanitize = {
+                val _ = TuningRule.listFromString(it)
+                it
             },
             schemaLocation = "/schemas/advanced.schema.json",
             examplesPackage = "examples.advanced"
@@ -114,37 +122,54 @@ public fun Route.configureDefaultConfigRouting(
     }
 
     route("/visualConfig") {
+        requireConfirmedAdmin()
         configureConfigFileRouting(
             visualConfigFile,
             emptyResponse = "{}",
             contentType = ContentType.Application.Json,
-            validate = { },
+            sanitize = { it },
             schemaLocation = "/schemas/visual-config.schema.json",
             examplesPackage = "examples.visual"
         )
     }
 
     route("/customFields") {
+        requireConfirmedAdmin()
         configureConfigFileRouting(
             customFieldsCsvPath,
             emptyResponse = "",
             contentType = ContentType.Text.CSV,
-            validate = { },
+            sanitize = { it },
             schemaLocation = null,
             examplesPackage = null
         )
     }
     route("/orgCustomFields") {
+        requireConfirmedAdmin()
         configureConfigFileRouting(
             orgCustomFieldsCsvPath,
             emptyResponse = "",
             contentType = ContentType.Text.CSV,
-            validate = { },
+            sanitize = { it },
             schemaLocation = null,
             examplesPackage = null
         )
     }
-    flowEndpoint("contestInfo", contestInfoFlowProvider)
+    // The admin ui itself needs parts of the visual config for every authorized user, not just
+    // admins: the branding, and which menu entries and controls to hide. Those hide lists must
+    // not be admin-only - failing to read them shows more ui rather than less - so this read is
+    // separate from the admin-only /visualConfig editor route.
+    get("/uiConfig") {
+        if (visualConfigFile.notExists()) {
+            call.respondText("{}", ContentType.Application.Json)
+        } else {
+            withContext(Dispatchers.IO) {
+                call.respond(loadConfigFile<JsonElement>(visualConfigFile))
+            }
+        }
+    }
+    configureWhoAmIRouting(authEnabled)
+    flowEndpoint("/contestInfo", contestInfoFlowProvider)
     webSocket("/backendLog") { sendFlow(AdminDataBus.loggerFlow) }
     webSocket("/adminActions") { sendFlow(AdminDataBus.adminActionsFlow) }
 }

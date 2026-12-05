@@ -1,6 +1,7 @@
 import { createTheme } from "@mui/material";
 import { useEffect, useState } from "react";
 import { createApiGet } from "shared-code/utils";
+import { AdminSession, parseAdminSession, UNKNOWN_SESSION } from "./session";
 import faviconTemplate from "./assets/admin-favicon.svg?raw";
 
 const BACKEND_PROTO =
@@ -80,9 +81,18 @@ export const createAdminTheme = (contestColor: string | null) => {
 export const useAdminBranding = (apiRoot: string, titleSuffix: string) => {
     const [contestColor, setContestColor] = useState<string | null>(null);
     const [hiddenPageNames, setHiddenPageNames] = useState<string[]>([]);
+    // Null until loaded, so that neither admin-only pages nor an auth button are offered
+    // before we know what this session is.
+    const [session, setSession] = useState<AdminSession | null>(null);
 
     useEffect(() => {
-        createApiGet(apiRoot)("/visualConfig/json").then((config) => {
+        createApiGet(apiRoot)("/whoAmI")
+            .then((response) => setSession(parseAdminSession(response)))
+            .catch(() => setSession(UNKNOWN_SESSION));
+    }, [apiRoot]);
+
+    useEffect(() => {
+        createApiGet(apiRoot)("/uiConfig").then((config) => {
             setHiddenPageNames(config["ADMIN_HIDE_MENU"] ?? []);
 
             if (config["CONTEST_COLOR"]) {
@@ -108,5 +118,5 @@ export const useAdminBranding = (apiRoot: string, titleSuffix: string) => {
         });
     }, [apiRoot, titleSuffix]);
 
-    return { contestColor, hiddenPageNames };
+    return { contestColor, hiddenPageNames, session };
 };
