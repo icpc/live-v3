@@ -1,0 +1,7 @@
+{
+    "type": "cf",
+    "contestId": 699999,
+    "asManager": true,
+    "apiKey": "$creds.codeforces_key",
+    "apiSecret": "$creds.codeforces_secret"
+}
