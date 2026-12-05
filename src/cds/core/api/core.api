@@ -3222,6 +3222,7 @@ public final class org/icpclive/cds/tunning/RegexSet$Companion {
 }
 
 public final class org/icpclive/cds/tunning/RulesKt {
+	public static final fun toFilteredJsonObject (Lorg/icpclive/cds/tunning/TuningRule;Ljava/util/Set;)Lkotlinx/serialization/json/JsonObject;
 	public static final fun toRulesList (Lorg/icpclive/cds/api/ContestInfo;)Ljava/util/List;
 }
 
