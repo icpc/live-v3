@@ -25,6 +25,8 @@ public fun CDSSettings.Companion.fromFile(path: Path, credentialProvider: Creden
     }
 }
 
+
 public fun CDSSettings.Companion.fromContent(content: String, relativePathRoot: Path, credentialProvider: CredentialProvider): CDSSettings {
-    return jsonFormat(credentialProvider, relativePathRoot).decodeFromString(content)
+    // use stream parsing to workaorund https://github.com/Kotlin/kotlinx.serialization/issues/3326
+    return jsonFormat(credentialProvider, relativePathRoot).decodeFromStream(content.byteInputStream())
 }
