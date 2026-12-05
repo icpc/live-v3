@@ -1,6 +1,6 @@
 [versions]
 
-kotlin = "2.5.0"
+kotlin = "2.5.20-dev-7312"
 
 ktor = "3.6.2"                     # https://ktor.io/
 datetime = "0.8.0"                 # https://github.com/Kotlin/kotlinx-datetime
