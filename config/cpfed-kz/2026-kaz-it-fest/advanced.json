@@ -1,5 +1,9 @@
 [
     {
+        "type": "overrideContestSettings",
+        "freezeTimeSeconds": 10800
+    },
+    {
         "type": "addMedals",
         "gold": 1,
         "silver": 1,
