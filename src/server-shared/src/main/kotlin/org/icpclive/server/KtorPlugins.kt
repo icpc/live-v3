@@ -1,5 +1,6 @@
 package org.icpclive.server
 
+import io.ktor.http.ContentType
 import io.ktor.server.application.*
 import io.ktor.server.plugins.autohead.*
 import io.ktor.server.plugins.calllogging.*
@@ -29,6 +30,26 @@ public fun Application.setupDefaultKtorPlugins() {
     }
     install(Compression) {
         minimumSize(1024)
+        // don't coompress streams - chuncks are typically small and need to be flushed.
+        excludeContentType(
+            ContentType("application", "x-ndjson"),
+            ContentType.Text.EventStream,
+        )
+        // don't compress already compressed formats.
+        excludeContentType(
+            ContentType.Application.Zip,
+            ContentType.Application.GZip,
+            ContentType.Video.Any,
+            ContentType.Audio.Any,
+            ContentType.Image.JPEG,
+            ContentType.Image.PNG,
+            ContentType.Image.GIF,
+            ContentType.Image.WEBP,
+            ContentType.Image.AVIF,
+            ContentType.Font.Woff,
+            ContentType.Font.Woff2,
+            ContentType.MultiPart.Any,
+        )
     }
     install(WebSockets) {
         pingPeriod = 15.seconds
