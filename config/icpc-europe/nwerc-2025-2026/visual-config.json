@@ -1,0 +1,22 @@
+{
+    "QUEUE_SCORE_LABEL_WIDTH": "17px",
+    "AWARD_EFFECTS": {
+        "qualified-tue": "passed",
+        "qualified-non-tue": "passed",
+
+        "qualified-tue-gold": "passed-gold",
+        "qualified-non-tue-gold": "passed-gold",
+
+        "qualified-tue-silver": "passed-silver",
+        "qualified-non-tue-silver": "passed-silver",
+
+        "qualified-tue-bronze": "passed-bronze",
+        "qualified-non-tue-bronze": "passed-bronze"
+    },
+    "EFFECT_RANK_BACKGROUND_COLOR": {
+        "passed": "transparent; background: linear-gradient(135deg, rgb(59, 186, 107) 30%, transparent 30%);",
+        "passed-gold": "#F9A80D; background: linear-gradient(135deg, rgb(59, 186, 107) 30%, #F9A80D 30%); color:#000;",
+        "passed-silver": "#ACACAC; background: linear-gradient(135deg, rgb(59, 186, 107) 30%, #ACACAC 30%); color:#000;",
+        "passed-bronze": "#E27B5A; background: linear-gradient(135deg, rgb(59, 186, 107) 30%, #E27B5A 30%); color:#000;"
+    },
+}
