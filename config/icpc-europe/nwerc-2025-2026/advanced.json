@@ -1,0 +1,118 @@
+[
+    {
+        "type": "overrideOrganizations",
+        "rules": {
+            "2267": {
+                "displayName": "Saarland U"
+            },
+            "26395": {
+                "displayName": "U of Cologne"
+            }
+        }
+    },
+    {
+        "type": "overrideTeamTemplate",
+        "medias": {
+            "achievement": {
+                "type": "Object",
+                "url": "/api/overlay/svgAchievement/ach-smart-with-logo.svg?teamId={team.id}"
+            }
+        },
+        "displayName": "{org.displayName}: {clicsTeamDisplayName}"
+    },
+    {
+        "type": "overrideTeams",
+        "rules": {
+            "1179486": {
+                "displayName": "NTNU: In group therapy due to Booking.com"
+            },
+            "1184311": {
+                "displayName": "UiOslo: In therapy due to «NTNU:...»"
+            }
+        }
+    },
+    {
+        "type": "overrideGroups",
+        "rules": {
+            "companies": {
+                "isOutOfContest": true
+            }
+        }
+    },
+  {
+    "type": "overrideOrganizations",
+    "rules": {
+      "452": {
+        "customFields": {
+          "tue": "1"
+        }
+      }
+    }
+  },
+  {
+    "type": "addAwardChain",
+    "awards": [
+      {
+        "id": "qualified-non-tue-gold",
+        "citation": "Qualified to EUC + Gold medal",
+        "maxRank": 4,
+        "chainLimit": 13,
+        "chainOrganizationLimit": 1
+      },
+      {
+        "id": "qualified-non-tue-silver",
+        "citation": "Qualified to EUC + Silver medal",
+        "maxRank": 8,
+        "chainLimit": 13,
+        "chainOrganizationLimit": 1
+      },
+      {
+        "id": "qualified-non-tue-bronze",
+        "citation": "Qualified to EUC + Bronze medal",
+        "maxRank": 12,
+        "chainLimit": 13,
+        "chainOrganizationLimit": 1
+      },
+      {
+        "id": "qualified-non-tue",
+        "citation": "Qualified to EUC",
+        "chainLimit": 13,
+        "chainOrganizationLimit": 1
+      },
+      {
+        "id": "qualified-tue-gold",
+        "citation": "Qualified as EUC host + Gold medal",
+        "maxRank": 4,
+        "chainOrganizationLimit": 0,
+        "chainOrganizationLimitCustomField": "tue"
+      },
+      {
+        "id": "qualified-tue-silver",
+        "citation": "Qualified as EUC host + Silver medal",
+        "maxRank": 8,
+        "chainOrganizationLimit": 0,
+        "chainOrganizationLimitCustomField": "tue"
+      },
+      {
+        "id": "qualified-tue-bronze",
+        "citation": "Qualified as EUC host + Bronze medal",
+        "maxRank": 12,
+        "chainOrganizationLimit": 0,
+        "chainOrganizationLimitCustomField": "tue"
+      },
+      {
+        "id": "qualified-tue",
+        "citation": "Qualified as EUC host",
+        "chainOrganizationLimit": 0,
+        "chainOrganizationLimitCustomField": "tue"
+      },
+    ]
+  },
+  {
+    "type": "addMedals",
+    "gold": 4,
+    "silver": 4,
+    "bronze": 4
+  }
+]
+
