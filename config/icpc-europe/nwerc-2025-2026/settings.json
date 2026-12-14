@@ -1,0 +1,16 @@
+{
+    "type": "clics",
+    "network": { "allowUnsecureConnections": true },
+    "feeds": [
+        {
+            "source": {
+                "url": "https://cds.2025.nwerc.eu/api",
+                "login": "$creds.login",
+                "password": "$creds.password"
+            },
+            "contestId": "nwerc2026",
+            "feedVersion": "2026_01"
+        }
+    ]
+}
+
