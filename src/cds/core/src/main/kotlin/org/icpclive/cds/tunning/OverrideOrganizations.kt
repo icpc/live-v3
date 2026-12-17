@@ -36,6 +36,9 @@ public data class OverrideOrganizations(
                     countrySubdivision = override.countrySubdivision ?: org.countrySubdivision,
                     countrySubdivisionFlag = (override.countrySubdivisionFlag ?: org.countrySubdivisionFlag) + override.extraCountrySubdivisionFlags.orEmpty(),
                     customFields = mergeMaps(org.customFields, override.customFields),
+                    url = override.url ?: org.url,
+                    location = override.location ?: org.location,
+                    icpcId = override.icpcId ?: org.icpcId,
                 )
             }
         )
@@ -57,6 +60,9 @@ public data class OverrideOrganizations(
      * @param countrySubdivisionFlag Subdivision flags. Replace data from cds
      * @param extraCountrySubdivisionFlags Subdivision flags. Adds to data from cds
      * @param customFields Map of custom values. They can be used in substitutions in templates.
+     * @param url University or other organization home page url
+     * @param location Location of the organization
+     * @param icpcId External identifier of the organization from ICPC CMS
      */
     @Serializable
     public class Override(
@@ -71,6 +77,9 @@ public data class OverrideOrganizations(
         @Serializable(with = ListOrSingleElementSerializer::class) public val countrySubdivisionFlag: List<MediaType>? = null,
         @Serializable(with = ListOrSingleElementSerializer::class) public val extraCountrySubdivisionFlags: List<MediaType>? = null,
         public val customFields: Map<String, String>? = null,
+        public val url: String? = null,
+        public val location: Location? = null,
+        public val icpcId: String? = null,
     )
 
     public companion object {

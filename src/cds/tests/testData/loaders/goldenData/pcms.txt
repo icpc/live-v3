@@ -4174,7 +4174,11 @@
         },
         "customFields": {},
         "persons": [],
-        "accounts": []
+        "accounts": [],
+        "id": "contest",
+        "formalName": "ICPC 2022—2023, NERC — Northern Eurasia Finals",
+        "logo": [],
+        "banner": []
     },
     "runs": [
         {

@@ -47,3 +47,13 @@ annotation class EventSerialName(vararg val names: String)
 @Retention(AnnotationRetention.SOURCE)
 @Target(AnnotationTarget.PROPERTY)
 annotation class JsonName(val name: String)
+
+/**
+ * Extra names accepted when parsing this property, in addition to its regular name.
+ *
+ * Only affects deserialization; serialization always uses the regular name. Useful for
+ * spec-incompliant feeds, and for names we used to emit ourselves.
+ */
+@Retention(AnnotationRetention.SOURCE)
+@Target(AnnotationTarget.PROPERTY)
+annotation class AlternativeJsonNames(vararg val names: String)

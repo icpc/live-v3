@@ -158,10 +158,14 @@ class FeedVersionsProcessor(private val generator: CodeGenerator, val logger: KS
             val name: String,
             val type: KSType,
             val jsonName: Map<FeedVersion, String>,
+            val alternativeJsonNames: List<String>,
             val accessName: String,
             val mandatory: Boolean,
             val annotated: KSAnnotated
         )
+
+        fun KSPropertyDeclaration.getAlternativeJsonNames() : List<String> =
+            getAnnotationsByType(AlternativeJsonNames::class).flatMap { it.names.toList() }.toList()
 
         fun KSPropertyDeclaration.getJsonName(version: FeedVersion) : String {
             getAnnotationsByType(SingleBefore::class).singleOrNull()?.takeIf { version < it.feedVersion }?.let { return it.oldName }
@@ -185,6 +189,7 @@ class FeedVersionsProcessor(private val generator: CodeGenerator, val logger: KS
                                 name = it.name,
                                 type = it.type.run { if (isNullable && !isList()) makeNullable() else this },
                                 jsonName = it.jsonName.mapValues { (_, v) -> ann.prefix + v },
+                                alternativeJsonNames = it.alternativeJsonNames.map { name -> ann.prefix + name },
                                 accessName = property.simpleName.asString() + (if (isNullable) "?." else ".") + it.accessName,
                                 mandatory = it.mandatory,
                                 annotated = property,
@@ -198,6 +203,7 @@ class FeedVersionsProcessor(private val generator: CodeGenerator, val logger: KS
                         property.simpleName.asString(),
                         property.type.resolve(),
                         FeedVersion.entries.associateWith { property.getJsonName(it) },
+                        property.getAlternativeJsonNames(),
                         property.simpleName.asString(),
                         property.isAnnotationPresent(Required::class),
                         property
@@ -257,6 +263,7 @@ class FeedVersionsProcessor(private val generator: CodeGenerator, val logger: KS
                 }
             }
 
+            +"@OptIn(ExperimentalSerializationApi::class)"
             withCodeBlock(
                 "internal object ${obj.simpleName}Serializer : KSerializer<org.icpclive.clics.objects.${obj.simpleName}>"
             ) {
@@ -265,7 +272,12 @@ class FeedVersionsProcessor(private val generator: CodeGenerator, val logger: KS
                 }
                 withCodeBlock("override val descriptor: SerialDescriptor = buildClassSerialDescriptor(\"${feedVersion}.${obj.simpleName}\")") {
                     for (i in serialProperties) {
-                        +"element(\"${i.jsonName[feedVersion]}\", ${i.name}SerializerCache.descriptor${if (!i.mandatory) ".nullable" else ""}, emptyList(), isOptional = ${!i.mandatory})"
+                        val elementAnnotations = if (i.alternativeJsonNames.isEmpty()) {
+                            "emptyList()"
+                        } else {
+                            i.alternativeJsonNames.joinToString(", ", "listOf(kotlinx.serialization.json.JsonNames(", "))") { "\"$it\"" }
+                        }
+                        +"element(\"${i.jsonName[feedVersion]}\", ${i.name}SerializerCache.descriptor${if (!i.mandatory) ".nullable" else ""}, $elementAnnotations, isOptional = ${!i.mandatory})"
                     }
                 }
                 withCodeBlock("override fun serialize(encoder: Encoder, value: org.icpclive.clics.objects.${obj.simpleName})") {

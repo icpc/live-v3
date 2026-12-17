@@ -11,7 +11,7 @@
             },
             "achievement": {
                 "type": "Image",
-                "url": "/media/ach/{icpc_id}.svg"
+                "url": "/media/ach/{team.icpcId}.svg"
             },
             "photo": {
                 "type": "Image",

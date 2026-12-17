@@ -27,5 +27,7 @@ public data class CommentaryMessage(
     val teamIds: List<TeamId>,
     val runIds: List<RunId>,
     @Required val priority: Int = 0,
-    @Required val tags: List<String> = emptyList(), // todo: support tage in CLICS parser
+    @Required val tags: List<String> = emptyList(),
+    @Required val problemIds: List<ProblemId> = emptyList(),
+    val sourceId: PersonId? = null,
 )

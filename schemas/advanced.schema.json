@@ -958,6 +958,45 @@
                 "persons"
             ]
         },
+        "ListOrSingleElement?(kotlin.collections.ArrayList(org.icpclive.cds.api.MediaType),org.icpclive.cds.api.MediaType)": {
+            "oneOf": [
+                {
+                    "$ref": "#/$defs/kotlin.collections.ArrayList(org.icpclive.cds.api.MediaType)"
+                },
+                {
+                    "$ref": "#/$defs/org.icpclive.cds.api.MediaType"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "org.icpclive.cds.api.Location?": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "latitude": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "longitude": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        }
+                    },
+                    "additionalProperties": false,
+                    "required": []
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
         "kotlin.collections.LinkedHashMap?(kotlin.String,kotlin.String?)": {
             "oneOf": [
                 {
@@ -981,11 +1020,32 @@
                     "const": "overrideContestSettings",
                     "default": "overrideContestSettings"
                 },
+                "id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "name": {
                     "type": [
                         "string",
                         "null"
                     ]
+                },
+                "formalName": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "logo": {
+                    "$ref": "#/$defs/ListOrSingleElement?(kotlin.collections.ArrayList(org.icpclive.cds.api.MediaType),org.icpclive.cds.api.MediaType)"
+                },
+                "banner": {
+                    "$ref": "#/$defs/ListOrSingleElement?(kotlin.collections.ArrayList(org.icpclive.cds.api.MediaType),org.icpclive.cds.api.MediaType)"
+                },
+                "location": {
+                    "$ref": "#/$defs/org.icpclive.cds.api.Location?"
                 },
                 "startTime": {
                     "type": [
@@ -1040,6 +1100,21 @@
                         "boolean",
                         "null"
                     ]
+                },
+                "icpcId": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "location": {
+                    "$ref": "#/$defs/org.icpclive.cds.api.Location?"
                 }
             },
             "additionalProperties": false,
@@ -1066,19 +1141,6 @@
             "required": [
                 "type",
                 "rules"
-            ]
-        },
-        "ListOrSingleElement?(kotlin.collections.ArrayList(org.icpclive.cds.api.MediaType),org.icpclive.cds.api.MediaType)": {
-            "oneOf": [
-                {
-                    "$ref": "#/$defs/kotlin.collections.ArrayList(org.icpclive.cds.api.MediaType)"
-                },
-                {
-                    "$ref": "#/$defs/org.icpclive.cds.api.MediaType"
-                },
-                {
-                    "type": "null"
-                }
             ]
         },
         "kotlin.collections.LinkedHashMap?(kotlin.String,kotlin.String)": {
@@ -1202,6 +1264,21 @@
                 },
                 "customFields": {
                     "$ref": "#/$defs/kotlin.collections.LinkedHashMap?(kotlin.String,kotlin.String)"
+                },
+                "url": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "location": {
+                    "$ref": "#/$defs/org.icpclive.cds.api.Location?"
+                },
+                "icpcId": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 }
             },
             "additionalProperties": false,
@@ -1806,6 +1883,38 @@
                 }
             ]
         },
+        "org.icpclive.cds.api.TeamLocation?": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "x": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "y": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "rotation": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        }
+                    },
+                    "additionalProperties": false,
+                    "required": []
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
         "org.icpclive.cds.tunning.OverrideTeams.Override": {
             "type": "object",
             "properties": {
@@ -1871,6 +1980,15 @@
                 },
                 "sourceTemplate": {
                     "$ref": "#/$defs/kotlin.collections.ArrayList?(org.icpclive.cds.api.MediaType)"
+                },
+                "location": {
+                    "$ref": "#/$defs/org.icpclive.cds.api.TeamLocation?"
+                },
+                "icpcId": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 }
             },
             "additionalProperties": false,

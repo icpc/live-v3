@@ -28,6 +28,9 @@ public data class OverrideGroups(public val rules: Map<GroupId, Override>): Tuni
                     displayName = override.displayName ?: group.displayName,
                     isHidden = override.isHidden ?: group.isHidden,
                     isOutOfContest = override.isOutOfContest ?: group.isOutOfContest,
+                    icpcId = override.icpcId ?: group.icpcId,
+                    type = override.type ?: group.type,
+                    location = override.location ?: group.location,
                 )
             }
         )
@@ -41,11 +44,17 @@ public data class OverrideGroups(public val rules: Map<GroupId, Override>): Tuni
      * @param displayName Name of the group to be displayed in admin and export
      * @param isHidden Totally hide all teams from this group
      * @param isOutOfContest Teams from this group will be visible everywhere, but will not have any rank assigned to them in the leaderboard
+     * @param icpcId External identifier of the group from ICPC CMS
+     * @param type Type of the group, only used in export
+     * @param location A center location of this group
      */
     @Serializable
     public class Override(
         public val displayName: String? = null,
         public val isHidden: Boolean? = null,
         public val isOutOfContest: Boolean? = null,
+        public val icpcId: String? = null,
+        public val type: String? = null,
+        public val location: Location? = null,
     )
 }

@@ -24,5 +24,8 @@ public data class OrganizationInfo(
     val countryFlag: List<MediaType> = emptyList(),
     val countrySubdivision: String? = null,
     val countrySubdivisionFlag: List<MediaType> = emptyList(),
-    @Required val customFields: Map<String, String> = emptyMap()
+    @Required val customFields: Map<String, String> = emptyMap(),
+    val url: String? = null,
+    val location: Location? = null,
+    val icpcId: String? = null,
 )

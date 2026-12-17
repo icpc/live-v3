@@ -61,4 +61,6 @@ public data class TeamInfo(
     @Required val customFields: Map<String, String> = emptyMap(),
     @Required val reactionVideoTemplate: List<MediaType>? = null,
     @Required val sourceTemplate: List<MediaType>? = null,
+    val location: TeamLocation? = null,
+    val icpcId: String? = null,
 )

@@ -1497,7 +1497,11 @@
         },
         "customFields": {},
         "persons": [],
-        "accounts": []
+        "accounts": [],
+        "id": "contest",
+        "formalName": "ACM ICPC 2015-2016, NEERC, Northern Subregional Contest",
+        "logo": [],
+        "banner": []
     },
     "runs": [
         {

@@ -19,4 +19,7 @@ public data class GroupInfo(
     val displayName: String,
     val isHidden: Boolean,
     val isOutOfContest: Boolean,
+    val icpcId: String? = null,
+    val type: String? = null,
+    val location: Location? = null,
 )

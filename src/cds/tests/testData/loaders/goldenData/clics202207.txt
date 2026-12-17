@@ -220,11 +220,16 @@
                 "organizationId": "451",
                 "customFields": {
                     "clicsTeamFullName": "gETHyped",
-                    "clicsTeamDisplayName": "gETHyped",
-                    "icpc_id": "731947"
+                    "clicsTeamDisplayName": "gETHyped"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 5.56,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "731947"
             },
             {
                 "id": "2",
@@ -252,11 +257,16 @@
                 "organizationId": "2079",
                 "customFields": {
                     "clicsTeamFullName": "The Fan Team",
-                    "clicsTeamDisplayName": "The Fan Team",
-                    "icpc_id": "794450"
+                    "clicsTeamDisplayName": "The Fan Team"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 5.56,
+                    "y": 46.3,
+                    "rotation": 180.0
+                },
+                "icpcId": "794450"
             },
             {
                 "id": "3",
@@ -284,11 +294,16 @@
                 "organizationId": "7083",
                 "customFields": {
                     "clicsTeamFullName": "Fallback Solutions",
-                    "clicsTeamDisplayName": "Fallback Solutions",
-                    "icpc_id": "777529"
+                    "clicsTeamDisplayName": "Fallback Solutions"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 5.56,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "777529"
             },
             {
                 "id": "4",
@@ -316,11 +331,16 @@
                 "organizationId": "8483",
                 "customFields": {
                     "clicsTeamFullName": "Top Of The Mountain",
-                    "clicsTeamDisplayName": "Top Of The Mountain",
-                    "icpc_id": "795517"
+                    "clicsTeamDisplayName": "Top Of The Mountain"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 9.69,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "795517"
             },
             {
                 "id": "5",
@@ -348,11 +368,16 @@
                 "organizationId": "8886",
                 "customFields": {
                     "clicsTeamFullName": "J'en perds deux",
-                    "clicsTeamDisplayName": "J'en perds deux",
-                    "icpc_id": "745993"
+                    "clicsTeamDisplayName": "J'en perds deux"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 9.69,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "745993"
             },
             {
                 "id": "6",
@@ -380,11 +405,16 @@
                 "organizationId": "8450",
                 "customFields": {
                     "clicsTeamFullName": "WalkLike3Egyptians",
-                    "clicsTeamDisplayName": "WalkLike3Egyptians",
-                    "icpc_id": "763538"
+                    "clicsTeamDisplayName": "WalkLike3Egyptians"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 13.81,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "763538"
             },
             {
                 "id": "7",
@@ -412,11 +442,16 @@
                 "organizationId": "10678",
                 "customFields": {
                     "clicsTeamFullName": "dQw4w9WgXcQ",
-                    "clicsTeamDisplayName": "dQw4w9WgXcQ",
-                    "icpc_id": "737600"
+                    "clicsTeamDisplayName": "dQw4w9WgXcQ"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 13.81,
+                    "y": 46.3,
+                    "rotation": 180.0
+                },
+                "icpcId": "737600"
             },
             {
                 "id": "8",
@@ -444,11 +479,16 @@
                 "organizationId": "2122",
                 "customFields": {
                     "clicsTeamFullName": "Greedy2SAES",
-                    "clicsTeamDisplayName": "Greedy2SAES",
-                    "icpc_id": "767293"
+                    "clicsTeamDisplayName": "Greedy2SAES"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 13.81,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "767293"
             },
             {
                 "id": "9",
@@ -476,11 +516,16 @@
                 "organizationId": "5282",
                 "customFields": {
                     "clicsTeamFullName": "UBIdé",
-                    "clicsTeamDisplayName": "UBIdé",
-                    "icpc_id": "781062"
+                    "clicsTeamDisplayName": "UBIdé"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 17.94,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "781062"
             },
             {
                 "id": "10",
@@ -508,11 +553,16 @@
                 "organizationId": "3409",
                 "customFields": {
                     "clicsTeamFullName": "ENSLip",
-                    "clicsTeamDisplayName": "ENSLip",
-                    "icpc_id": "750196"
+                    "clicsTeamDisplayName": "ENSLip"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 17.94,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "750196"
             },
             {
                 "id": "11",
@@ -540,11 +590,16 @@
                 "organizationId": "11111",
                 "customFields": {
                     "clicsTeamFullName": "Jokers",
-                    "clicsTeamDisplayName": "Jokers",
-                    "icpc_id": "796904"
+                    "clicsTeamDisplayName": "Jokers"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 22.06,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "796904"
             },
             {
                 "id": "13",
@@ -572,11 +627,16 @@
                 "organizationId": "16191",
                 "customFields": {
                     "clicsTeamFullName": "CPU",
-                    "clicsTeamDisplayName": "CPU",
-                    "icpc_id": "792386"
+                    "clicsTeamDisplayName": "CPU"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 22.06,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "792386"
             },
             {
                 "id": "14",
@@ -604,11 +664,16 @@
                 "organizationId": "443",
                 "customFields": {
                     "clicsTeamFullName": "X Gonna Code It to Ya",
-                    "clicsTeamDisplayName": "X Gonna Code It to Ya",
-                    "icpc_id": "789250"
+                    "clicsTeamDisplayName": "X Gonna Code It to Ya"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 26.19,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "789250"
             },
             {
                 "id": "15",
@@ -636,11 +701,16 @@
                 "organizationId": "20085",
                 "customFields": {
                     "clicsTeamFullName": "CUNEF-1",
-                    "clicsTeamDisplayName": "CUNEF-1",
-                    "icpc_id": "779718"
+                    "clicsTeamDisplayName": "CUNEF-1"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 26.19,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "779718"
             },
             {
                 "id": "16",
@@ -668,11 +738,16 @@
                 "organizationId": "2257",
                 "customFields": {
                     "clicsTeamFullName": "Genova 1",
-                    "clicsTeamDisplayName": "Genova 1",
-                    "icpc_id": "795880"
+                    "clicsTeamDisplayName": "Genova 1"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 30.31,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "795880"
             },
             {
                 "id": "17",
@@ -700,11 +775,16 @@
                 "organizationId": "11205",
                 "customFields": {
                     "clicsTeamFullName": "JIS",
-                    "clicsTeamDisplayName": "JIS",
-                    "icpc_id": "768620"
+                    "clicsTeamDisplayName": "JIS"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 30.31,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "768620"
             },
             {
                 "id": "18",
@@ -732,11 +812,16 @@
                 "organizationId": "5282",
                 "customFields": {
                     "clicsTeamFullName": "UBIk",
-                    "clicsTeamDisplayName": "UBIk",
-                    "icpc_id": "781063"
+                    "clicsTeamDisplayName": "UBIk"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 30.31,
+                    "y": 46.3,
+                    "rotation": 180.0
+                },
+                "icpcId": "781063"
             },
             {
                 "id": "19",
@@ -764,11 +849,16 @@
                 "organizationId": "3236",
                 "customFields": {
                     "clicsTeamFullName": "SIGKILL",
-                    "clicsTeamDisplayName": "SIGKILL",
-                    "icpc_id": "772776"
+                    "clicsTeamDisplayName": "SIGKILL"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 34.44,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "772776"
             },
             {
                 "id": "20",
@@ -796,11 +886,16 @@
                 "organizationId": "5687",
                 "customFields": {
                     "clicsTeamFullName": "ECL 1",
-                    "clicsTeamDisplayName": "ECL 1",
-                    "icpc_id": "780113"
+                    "clicsTeamDisplayName": "ECL 1"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 38.56,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "780113"
             },
             {
                 "id": "21",
@@ -828,11 +923,16 @@
                 "organizationId": "8869",
                 "customFields": {
                     "clicsTeamFullName": "flag[11]",
-                    "clicsTeamDisplayName": "flag[11]",
-                    "icpc_id": "774411"
+                    "clicsTeamDisplayName": "flag[11]"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 38.56,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "774411"
             },
             {
                 "id": "22",
@@ -860,11 +960,16 @@
                 "organizationId": "478",
                 "customFields": {
                     "clicsTeamFullName": "Rated C++",
-                    "clicsTeamDisplayName": "Rated C++",
-                    "icpc_id": "777725"
+                    "clicsTeamDisplayName": "Rated C++"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 42.69,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "777725"
             },
             {
                 "id": "23",
@@ -892,11 +997,16 @@
                 "organizationId": "742",
                 "customFields": {
                     "clicsTeamFullName": "INSA 1",
-                    "clicsTeamDisplayName": "INSA 1",
-                    "icpc_id": "777241"
+                    "clicsTeamDisplayName": "INSA 1"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 42.69,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "777241"
             },
             {
                 "id": "24",
@@ -924,11 +1034,16 @@
                 "organizationId": "2273",
                 "customFields": {
                     "clicsTeamFullName": "UPC-3",
-                    "clicsTeamDisplayName": "UPC-3",
-                    "icpc_id": "776734"
+                    "clicsTeamDisplayName": "UPC-3"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 50.94,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "776734"
             },
             {
                 "id": "25",
@@ -956,11 +1071,16 @@
                 "organizationId": "8869",
                 "customFields": {
                     "clicsTeamFullName": "flag[10]",
-                    "clicsTeamDisplayName": "flag[10]",
-                    "icpc_id": "754602"
+                    "clicsTeamDisplayName": "flag[10]"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 50.94,
+                    "y": 46.3,
+                    "rotation": 180.0
+                },
+                "icpcId": "754602"
             },
             {
                 "id": "26",
@@ -988,11 +1108,16 @@
                 "organizationId": "10640",
                 "customFields": {
                     "clicsTeamFullName": "DROP TABLE",
-                    "clicsTeamDisplayName": "DROP TABLE",
-                    "icpc_id": "766731"
+                    "clicsTeamDisplayName": "DROP TABLE"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 50.94,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "766731"
             },
             {
                 "id": "27",
@@ -1020,11 +1145,16 @@
                 "organizationId": "11538",
                 "customFields": {
                     "clicsTeamFullName": "Polychotomy",
-                    "clicsTeamDisplayName": "Polychotomy",
-                    "icpc_id": "746211"
+                    "clicsTeamDisplayName": "Polychotomy"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 55.06,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "746211"
             },
             {
                 "id": "28",
@@ -1052,11 +1182,16 @@
                 "organizationId": "11111",
                 "customFields": {
                     "clicsTeamFullName": "Bestagons",
-                    "clicsTeamDisplayName": "Bestagons",
-                    "icpc_id": "789252"
+                    "clicsTeamDisplayName": "Bestagons"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 55.06,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "789252"
             },
             {
                 "id": "29",
@@ -1084,11 +1219,16 @@
                 "organizationId": "10678",
                 "customFields": {
                     "clicsTeamFullName": "CoffeLimitExceeded",
-                    "clicsTeamDisplayName": "CoffeLimitExceeded",
-                    "icpc_id": "738477"
+                    "clicsTeamDisplayName": "CoffeLimitExceeded"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 59.19,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "738477"
             },
             {
                 "id": "30",
@@ -1116,11 +1256,16 @@
                 "organizationId": "6379",
                 "customFields": {
                     "clicsTeamFullName": "Un CE más",
-                    "clicsTeamDisplayName": "Un CE más",
-                    "icpc_id": "780116"
+                    "clicsTeamDisplayName": "Un CE más"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 59.19,
+                    "y": 46.3,
+                    "rotation": 180.0
+                },
+                "icpcId": "780116"
             },
             {
                 "id": "31",
@@ -1148,11 +1293,16 @@
                 "organizationId": "10689",
                 "customFields": {
                     "clicsTeamFullName": "Sorbonne Rouge",
-                    "clicsTeamDisplayName": "Sorbonne Rouge",
-                    "icpc_id": "780334"
+                    "clicsTeamDisplayName": "Sorbonne Rouge"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 59.19,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "780334"
             },
             {
                 "id": "32",
@@ -1180,11 +1330,16 @@
                 "organizationId": "742",
                 "customFields": {
                     "clicsTeamFullName": "INSA 3",
-                    "clicsTeamDisplayName": "INSA 3",
-                    "icpc_id": "777243"
+                    "clicsTeamDisplayName": "INSA 3"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 63.31,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "777243"
             },
             {
                 "id": "33",
@@ -1212,11 +1367,16 @@
                 "organizationId": "8246",
                 "customFields": {
                     "clicsTeamFullName": "team name goes here",
-                    "clicsTeamDisplayName": "team name goes here",
-                    "icpc_id": "796540"
+                    "clicsTeamDisplayName": "team name goes here"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 63.31,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "796540"
             },
             {
                 "id": "34",
@@ -1244,11 +1404,16 @@
                 "organizationId": "20085",
                 "customFields": {
                     "clicsTeamFullName": "CUNEF-A",
-                    "clicsTeamDisplayName": "CUNEF-A",
-                    "icpc_id": "779719"
+                    "clicsTeamDisplayName": "CUNEF-A"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 67.44,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "779719"
             },
             {
                 "id": "35",
@@ -1276,11 +1441,16 @@
                 "organizationId": "3236",
                 "customFields": {
                     "clicsTeamFullName": "Pr3s3nTati0n_3Rr0r",
-                    "clicsTeamDisplayName": "Pr3s3nTati0n_3Rr0r",
-                    "icpc_id": "767388"
+                    "clicsTeamDisplayName": "Pr3s3nTati0n_3Rr0r"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 67.44,
+                    "y": 46.3,
+                    "rotation": 180.0
+                },
+                "icpcId": "767388"
             },
             {
                 "id": "36",
@@ -1308,11 +1478,16 @@
                 "organizationId": "7083",
                 "customFields": {
                     "clicsTeamFullName": "Toroidal Polihedrons",
-                    "clicsTeamDisplayName": "Toroidal Polihedrons",
-                    "icpc_id": "777528"
+                    "clicsTeamDisplayName": "Toroidal Polihedrons"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 71.56,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "777528"
             },
             {
                 "id": "37",
@@ -1340,11 +1515,16 @@
                 "organizationId": "10689",
                 "customFields": {
                     "clicsTeamFullName": "Sorbonne Blanc",
-                    "clicsTeamDisplayName": "Sorbonne Blanc",
-                    "icpc_id": "780333"
+                    "clicsTeamDisplayName": "Sorbonne Blanc"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 71.56,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "780333"
             },
             {
                 "id": "38",
@@ -1372,11 +1552,16 @@
                 "organizationId": "443",
                 "customFields": {
                     "clicsTeamFullName": "In eXtremis",
-                    "clicsTeamDisplayName": "In eXtremis",
-                    "icpc_id": "789251"
+                    "clicsTeamDisplayName": "In eXtremis"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 75.69,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "789251"
             },
             {
                 "id": "39",
@@ -1404,11 +1589,16 @@
                 "organizationId": "9745",
                 "customFields": {
                     "clicsTeamFullName": "x^3",
-                    "clicsTeamDisplayName": "x^3",
-                    "icpc_id": "791224"
+                    "clicsTeamDisplayName": "x^3"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 71.56,
+                    "y": 46.3,
+                    "rotation": 180.0
+                },
+                "icpcId": "791224"
             },
             {
                 "id": "40",
@@ -1436,11 +1626,16 @@
                 "organizationId": "2261",
                 "customFields": {
                     "clicsTeamFullName": "UniTN MindsHub",
-                    "clicsTeamDisplayName": "UniTN MindsHub",
-                    "icpc_id": "794434"
+                    "clicsTeamDisplayName": "UniTN MindsHub"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 83.94,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "794434"
             },
             {
                 "id": "41",
@@ -1468,11 +1663,16 @@
                 "organizationId": "2170",
                 "customFields": {
                     "clicsTeamFullName": "Hackbulla",
-                    "clicsTeamDisplayName": "Hackbulla",
-                    "icpc_id": "759152"
+                    "clicsTeamDisplayName": "Hackbulla"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 83.94,
+                    "y": 46.3,
+                    "rotation": 180.0
+                },
+                "icpcId": "759152"
             },
             {
                 "id": "42",
@@ -1500,11 +1700,16 @@
                 "organizationId": "8460",
                 "customFields": {
                     "clicsTeamFullName": "Slippin' Jimmies",
-                    "clicsTeamDisplayName": "Slippin' Jimmies",
-                    "icpc_id": "761016"
+                    "clicsTeamDisplayName": "Slippin' Jimmies"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 83.94,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "761016"
             },
             {
                 "id": "43",
@@ -1532,11 +1737,16 @@
                 "organizationId": "9635",
                 "customFields": {
                     "clicsTeamFullName": "7uring_net7",
-                    "clicsTeamDisplayName": "7uring_net7",
-                    "icpc_id": "792281"
+                    "clicsTeamDisplayName": "7uring_net7"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 88.06,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "792281"
             },
             {
                 "id": "44",
@@ -1564,11 +1774,16 @@
                 "organizationId": "8246",
                 "customFields": {
                     "clicsTeamFullName": "AFL",
-                    "clicsTeamDisplayName": "AFL",
-                    "icpc_id": "796541"
+                    "clicsTeamDisplayName": "AFL"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 88.06,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "796541"
             },
             {
                 "id": "45",
@@ -1596,11 +1811,16 @@
                 "organizationId": "2079",
                 "customFields": {
                     "clicsTeamFullName": "de Morgan",
-                    "clicsTeamDisplayName": "de Morgan",
-                    "icpc_id": "795882"
+                    "clicsTeamDisplayName": "de Morgan"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 92.19,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "795882"
             },
             {
                 "id": "46",
@@ -1628,11 +1848,16 @@
                 "organizationId": "11111",
                 "customFields": {
                     "clicsTeamFullName": "TempName",
-                    "clicsTeamDisplayName": "TempName",
-                    "icpc_id": "787163"
+                    "clicsTeamDisplayName": "TempName"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 92.19,
+                    "y": 46.3,
+                    "rotation": 180.0
+                },
+                "icpcId": "787163"
             },
             {
                 "id": "47",
@@ -1660,11 +1885,16 @@
                 "organizationId": "10685",
                 "customFields": {
                     "clicsTeamFullName": "Télégendaire",
-                    "clicsTeamDisplayName": "Télégendaire",
-                    "icpc_id": "734761"
+                    "clicsTeamDisplayName": "Télégendaire"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 92.19,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "734761"
             },
             {
                 "id": "48",
@@ -1692,11 +1922,16 @@
                 "organizationId": "2263",
                 "customFields": {
                     "clicsTeamFullName": "Gli informagici",
-                    "clicsTeamDisplayName": "Gli informagici",
-                    "icpc_id": "795847"
+                    "clicsTeamDisplayName": "Gli informagici"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 96.31,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "795847"
             },
             {
                 "id": "49",
@@ -1724,11 +1959,16 @@
                 "organizationId": "2273",
                 "customFields": {
                     "clicsTeamFullName": "UPC-1",
-                    "clicsTeamDisplayName": "UPC-1",
-                    "icpc_id": "776732"
+                    "clicsTeamDisplayName": "UPC-1"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 96.31,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "776732"
             },
             {
                 "id": "50",
@@ -1756,11 +1996,16 @@
                 "organizationId": "444",
                 "customFields": {
                     "clicsTeamFullName": "EPFL 1",
-                    "clicsTeamDisplayName": "EPFL 1",
-                    "icpc_id": "774821"
+                    "clicsTeamDisplayName": "EPFL 1"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 100.44,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "774821"
             },
             {
                 "id": "51",
@@ -1788,11 +2033,16 @@
                 "organizationId": "7990",
                 "customFields": {
                     "clicsTeamFullName": "LaStatale Blue",
-                    "clicsTeamDisplayName": "LaStatale Blue",
-                    "icpc_id": "731295"
+                    "clicsTeamDisplayName": "LaStatale Blue"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 100.44,
+                    "y": 43.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "731295"
             },
             {
                 "id": "52",
@@ -1820,11 +2070,16 @@
                 "organizationId": "789",
                 "customFields": {
                     "clicsTeamFullName": "The Outlaws",
-                    "clicsTeamDisplayName": "The Outlaws",
-                    "icpc_id": "760211"
+                    "clicsTeamDisplayName": "The Outlaws"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 104.56,
+                    "y": 49.6,
+                    "rotation": 180.0
+                },
+                "icpcId": "760211"
             },
             {
                 "id": "53",
@@ -1852,11 +2107,16 @@
                 "organizationId": "10689",
                 "customFields": {
                     "clicsTeamFullName": "Sorbonne Bleu",
-                    "clicsTeamDisplayName": "Sorbonne Bleu",
-                    "icpc_id": "780332"
+                    "clicsTeamDisplayName": "Sorbonne Bleu"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 96.31,
+                    "y": 46.3,
+                    "rotation": 180.0
+                },
+                "icpcId": "780332"
             },
             {
                 "id": "54",
@@ -1884,11 +2144,16 @@
                 "organizationId": "11205",
                 "customFields": {
                     "clicsTeamFullName": "Overflow",
-                    "clicsTeamDisplayName": "Overflow",
-                    "icpc_id": "768626"
+                    "clicsTeamDisplayName": "Overflow"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 1.44,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "768626"
             },
             {
                 "id": "55",
@@ -1916,11 +2181,16 @@
                 "organizationId": "19561",
                 "customFields": {
                     "clicsTeamFullName": "Javaman",
-                    "clicsTeamDisplayName": "Javaman",
-                    "icpc_id": "792642"
+                    "clicsTeamDisplayName": "Javaman"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 1.44,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "792642"
             },
             {
                 "id": "56",
@@ -1948,11 +2218,16 @@
                 "organizationId": "2166",
                 "customFields": {
                     "clicsTeamFullName": "ETSINF-1",
-                    "clicsTeamDisplayName": "ETSINF-1",
-                    "icpc_id": "779474"
+                    "clicsTeamDisplayName": "ETSINF-1"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 5.56,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "779474"
             },
             {
                 "id": "57",
@@ -1980,11 +2255,16 @@
                 "organizationId": "2261",
                 "customFields": {
                     "clicsTeamFullName": "UniTN Fenwick Treento",
-                    "clicsTeamDisplayName": "UniTN Fenwick Treento",
-                    "icpc_id": "794443"
+                    "clicsTeamDisplayName": "UniTN Fenwick Treento"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 5.56,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "794443"
             },
             {
                 "id": "58",
@@ -2012,11 +2292,16 @@
                 "organizationId": "2263",
                 "customFields": {
                     "clicsTeamFullName": "MastersOfBreaks",
-                    "clicsTeamDisplayName": "MastersOfBreaks",
-                    "icpc_id": "795845"
+                    "clicsTeamDisplayName": "MastersOfBreaks"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 9.69,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "795845"
             },
             {
                 "id": "59",
@@ -2044,11 +2329,16 @@
                 "organizationId": "6369",
                 "customFields": {
                     "clicsTeamFullName": "UPV-EHU-2",
-                    "clicsTeamDisplayName": "UPV-EHU-2",
-                    "icpc_id": "768255"
+                    "clicsTeamDisplayName": "UPV-EHU-2"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 9.69,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "768255"
             },
             {
                 "id": "60",
@@ -2076,11 +2366,16 @@
                 "organizationId": "3409",
                 "customFields": {
                     "clicsTeamFullName": "ENSheep",
-                    "clicsTeamDisplayName": "ENSheep",
-                    "icpc_id": "750193"
+                    "clicsTeamDisplayName": "ENSheep"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 13.81,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "750193"
             },
             {
                 "id": "61",
@@ -2108,11 +2403,16 @@
                 "organizationId": "444",
                 "customFields": {
                     "clicsTeamFullName": "EPFL 2",
-                    "clicsTeamDisplayName": "EPFL 2",
-                    "icpc_id": "774822"
+                    "clicsTeamDisplayName": "EPFL 2"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 13.81,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "774822"
             },
             {
                 "id": "62",
@@ -2140,11 +2440,16 @@
                 "organizationId": "2170",
                 "customFields": {
                     "clicsTeamFullName": "pik2s",
-                    "clicsTeamDisplayName": "pik2s",
-                    "icpc_id": "759593"
+                    "clicsTeamDisplayName": "pik2s"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 17.94,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "759593"
             },
             {
                 "id": "63",
@@ -2172,11 +2477,16 @@
                 "organizationId": "10706",
                 "customFields": {
                     "clicsTeamFullName": "Risi&&Bisi",
-                    "clicsTeamDisplayName": "Risi&&Bisi",
-                    "icpc_id": "779541"
+                    "clicsTeamDisplayName": "Risi&&Bisi"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 17.94,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "779541"
             },
             {
                 "id": "64",
@@ -2204,11 +2514,16 @@
                 "organizationId": "8886",
                 "customFields": {
                     "clicsTeamFullName": "Serge",
-                    "clicsTeamDisplayName": "Serge",
-                    "icpc_id": "796931"
+                    "clicsTeamDisplayName": "Serge"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 22.06,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "796931"
             },
             {
                 "id": "65",
@@ -2236,11 +2551,16 @@
                 "organizationId": "5687",
                 "customFields": {
                     "clicsTeamFullName": "ECL 2",
-                    "clicsTeamDisplayName": "ECL 2",
-                    "icpc_id": "780114"
+                    "clicsTeamDisplayName": "ECL 2"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 22.06,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "780114"
             },
             {
                 "id": "66",
@@ -2268,11 +2588,16 @@
                 "organizationId": "2257",
                 "customFields": {
                     "clicsTeamFullName": "Genova 2",
-                    "clicsTeamDisplayName": "Genova 2",
-                    "icpc_id": "795881"
+                    "clicsTeamDisplayName": "Genova 2"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 26.19,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "795881"
             },
             {
                 "id": "67",
@@ -2300,11 +2625,16 @@
                 "organizationId": "2273",
                 "customFields": {
                     "clicsTeamFullName": "UPC-2",
-                    "clicsTeamDisplayName": "UPC-2",
-                    "icpc_id": "776733"
+                    "clicsTeamDisplayName": "UPC-2"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 26.19,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "776733"
             },
             {
                 "id": "68",
@@ -2332,11 +2662,16 @@
                 "organizationId": "11205",
                 "customFields": {
                     "clicsTeamFullName": "SaintGermainDesPres1",
-                    "clicsTeamDisplayName": "SaintGermainDesPres1",
-                    "icpc_id": "768625"
+                    "clicsTeamDisplayName": "SaintGermainDesPres1"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 30.31,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "768625"
             },
             {
                 "id": "69",
@@ -2364,11 +2699,16 @@
                 "organizationId": "451",
                 "customFields": {
                     "clicsTeamFullName": "Save water - shower togETHer",
-                    "clicsTeamDisplayName": "Save water - shower togETHer",
-                    "icpc_id": "731949"
+                    "clicsTeamDisplayName": "Save water - shower togETHer"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 30.31,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "731949"
             },
             {
                 "id": "70",
@@ -2396,11 +2736,16 @@
                 "organizationId": "478",
                 "customFields": {
                     "clicsTeamFullName": "Heroes of the C",
-                    "clicsTeamDisplayName": "Heroes of the C",
-                    "icpc_id": "800567"
+                    "clicsTeamDisplayName": "Heroes of the C"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 34.44,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "800567"
             },
             {
                 "id": "71",
@@ -2428,11 +2773,16 @@
                 "organizationId": "8488",
                 "customFields": {
                     "clicsTeamFullName": "Code Force One",
-                    "clicsTeamDisplayName": "Code Force One",
-                    "icpc_id": "738630"
+                    "clicsTeamDisplayName": "Code Force One"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 34.44,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "738630"
             },
             {
                 "id": "72",
@@ -2460,11 +2810,16 @@
                 "organizationId": "10678",
                 "customFields": {
                     "clicsTeamFullName": "bogosolving",
-                    "clicsTeamDisplayName": "bogosolving",
-                    "icpc_id": "737601"
+                    "clicsTeamDisplayName": "bogosolving"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 38.56,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "737601"
             },
             {
                 "id": "73",
@@ -2492,11 +2847,16 @@
                 "organizationId": "11538",
                 "customFields": {
                     "clicsTeamFullName": "error 2F4U",
-                    "clicsTeamDisplayName": "error 2F4U",
-                    "icpc_id": "747399"
+                    "clicsTeamDisplayName": "error 2F4U"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 38.56,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "747399"
             },
             {
                 "id": "74",
@@ -2524,11 +2884,16 @@
                 "organizationId": "460",
                 "customFields": {
                     "clicsTeamFullName": "ensipc",
-                    "clicsTeamDisplayName": "ensipc",
-                    "icpc_id": "792316"
+                    "clicsTeamDisplayName": "ensipc"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 42.69,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "792316"
             },
             {
                 "id": "75",
@@ -2556,11 +2921,16 @@
                 "organizationId": "5282",
                 "customFields": {
                     "clicsTeamFullName": "jUBIleu",
-                    "clicsTeamDisplayName": "jUBIleu",
-                    "icpc_id": "781190"
+                    "clicsTeamDisplayName": "jUBIleu"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 42.69,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "781190"
             },
             {
                 "id": "76",
@@ -2588,11 +2958,16 @@
                 "organizationId": "6369",
                 "customFields": {
                     "clicsTeamFullName": "UPV-EHU-1",
-                    "clicsTeamDisplayName": "UPV-EHU-1",
-                    "icpc_id": "768254"
+                    "clicsTeamDisplayName": "UPV-EHU-1"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 46.81,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "768254"
             },
             {
                 "id": "77",
@@ -2620,11 +2995,16 @@
                 "organizationId": "2263",
                 "customFields": {
                     "clicsTeamFullName": "Quickbits",
-                    "clicsTeamDisplayName": "Quickbits",
-                    "icpc_id": "795846"
+                    "clicsTeamDisplayName": "Quickbits"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 46.81,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "795846"
             },
             {
                 "id": "78",
@@ -2652,11 +3032,16 @@
                 "organizationId": "3436",
                 "customFields": {
                     "clicsTeamFullName": "ENS Ulm 3",
-                    "clicsTeamDisplayName": "ENS Ulm 3",
-                    "icpc_id": "730882"
+                    "clicsTeamDisplayName": "ENS Ulm 3"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 50.94,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "730882"
             },
             {
                 "id": "79",
@@ -2684,11 +3069,16 @@
                 "organizationId": "3409",
                 "customFields": {
                     "clicsTeamFullName": "E N S p a c e",
-                    "clicsTeamDisplayName": "E N S p a c e",
-                    "icpc_id": "750197"
+                    "clicsTeamDisplayName": "E N S p a c e"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 50.94,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "750197"
             },
             {
                 "id": "80",
@@ -2716,11 +3106,16 @@
                 "organizationId": "7083",
                 "customFields": {
                     "clicsTeamFullName": "Overkill",
-                    "clicsTeamDisplayName": "Overkill",
-                    "icpc_id": "777527"
+                    "clicsTeamDisplayName": "Overkill"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 55.06,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "777527"
             },
             {
                 "id": "81",
@@ -2748,11 +3143,16 @@
                 "organizationId": "15696",
                 "customFields": {
                     "clicsTeamFullName": "Brogrammers",
-                    "clicsTeamDisplayName": "Brogrammers",
-                    "icpc_id": "762385"
+                    "clicsTeamDisplayName": "Brogrammers"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 59.19,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "762385"
             },
             {
                 "id": "82",
@@ -2780,11 +3180,16 @@
                 "organizationId": "2122",
                 "customFields": {
                     "clicsTeamFullName": "Don't you C?",
-                    "clicsTeamDisplayName": "Don't you C?",
-                    "icpc_id": "767292"
+                    "clicsTeamDisplayName": "Don't you C?"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 63.31,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "767292"
             },
             {
                 "id": "83",
@@ -2812,11 +3217,16 @@
                 "organizationId": "789",
                 "customFields": {
                     "clicsTeamFullName": "FantasticoDebug",
-                    "clicsTeamDisplayName": "FantasticoDebug",
-                    "icpc_id": "760212"
+                    "clicsTeamDisplayName": "FantasticoDebug"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 63.31,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "760212"
             },
             {
                 "id": "84",
@@ -2844,11 +3254,16 @@
                 "organizationId": "7435",
                 "customFields": {
                     "clicsTeamFullName": "UNIBOis",
-                    "clicsTeamDisplayName": "UNIBOis",
-                    "icpc_id": "766832"
+                    "clicsTeamDisplayName": "UNIBOis"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 67.44,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "766832"
             },
             {
                 "id": "85",
@@ -2876,11 +3291,16 @@
                 "organizationId": "2260",
                 "customFields": {
                     "clicsTeamFullName": "SapienzaWhite",
-                    "clicsTeamDisplayName": "SapienzaWhite",
-                    "icpc_id": "780200"
+                    "clicsTeamDisplayName": "SapienzaWhite"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 67.44,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "780200"
             },
             {
                 "id": "86",
@@ -2908,11 +3328,16 @@
                 "organizationId": "10685",
                 "customFields": {
                     "clicsTeamFullName": "Telecoders",
-                    "clicsTeamDisplayName": "Telecoders",
-                    "icpc_id": "734760"
+                    "clicsTeamDisplayName": "Telecoders"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 71.56,
+                    "y": 29.8,
+                    "rotation": 180.0
+                },
+                "icpcId": "734760"
             },
             {
                 "id": "87",
@@ -2940,11 +3365,16 @@
                 "organizationId": "8450",
                 "customFields": {
                     "clicsTeamFullName": "USInchronous",
-                    "clicsTeamDisplayName": "USInchronous",
-                    "icpc_id": "780518"
+                    "clicsTeamDisplayName": "USInchronous"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 71.56,
+                    "y": 23.2,
+                    "rotation": 180.0
+                },
+                "icpcId": "780518"
             },
             {
                 "id": "88",
@@ -2972,11 +3402,16 @@
                 "organizationId": "20090",
                 "customFields": {
                     "clicsTeamFullName": "C--",
-                    "clicsTeamDisplayName": "C--",
-                    "icpc_id": "779210"
+                    "clicsTeamDisplayName": "C--"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 1.44,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "779210"
             },
             {
                 "id": "89",
@@ -3004,11 +3439,16 @@
                 "organizationId": "742",
                 "customFields": {
                     "clicsTeamFullName": "INSA 2",
-                    "clicsTeamDisplayName": "INSA 2",
-                    "icpc_id": "777242"
+                    "clicsTeamDisplayName": "INSA 2"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 1.44,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "777242"
             },
             {
                 "id": "90",
@@ -3036,11 +3476,16 @@
                 "organizationId": "7990",
                 "customFields": {
                     "clicsTeamFullName": "LaStatale Green",
-                    "clicsTeamDisplayName": "LaStatale Green",
-                    "icpc_id": "731294"
+                    "clicsTeamDisplayName": "LaStatale Green"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 5.56,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "731294"
             },
             {
                 "id": "91",
@@ -3068,11 +3513,16 @@
                 "organizationId": "9745",
                 "customFields": {
                     "clicsTeamFullName": "I eat PHP for breakfast",
-                    "clicsTeamDisplayName": "I eat PHP for breakfast",
-                    "icpc_id": "791223"
+                    "clicsTeamDisplayName": "I eat PHP for breakfast"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 5.56,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "791223"
             },
             {
                 "id": "92",
@@ -3100,11 +3550,16 @@
                 "organizationId": "6379",
                 "customFields": {
                     "clicsTeamFullName": "Unidad Computacional de Macacos",
-                    "clicsTeamDisplayName": "Unidad Computacional de Macacos",
-                    "icpc_id": "780117"
+                    "clicsTeamDisplayName": "Unidad Computacional de Macacos"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 9.69,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "780117"
             },
             {
                 "id": "93",
@@ -3132,11 +3587,16 @@
                 "organizationId": "8246",
                 "customFields": {
                     "clicsTeamFullName": "C_aramba",
-                    "clicsTeamDisplayName": "C_aramba",
-                    "icpc_id": "796539"
+                    "clicsTeamDisplayName": "C_aramba"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 9.69,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "796539"
             },
             {
                 "id": "94",
@@ -3164,11 +3624,16 @@
                 "organizationId": "7032",
                 "customFields": {
                     "clicsTeamFullName": "Late submission",
-                    "clicsTeamDisplayName": "Late submission",
-                    "icpc_id": "800561"
+                    "clicsTeamDisplayName": "Late submission"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 13.81,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "800561"
             },
             {
                 "id": "95",
@@ -3196,11 +3661,16 @@
                 "organizationId": "9009",
                 "customFields": {
                     "clicsTeamFullName": "FDS-UM",
-                    "clicsTeamDisplayName": "FDS-UM",
-                    "icpc_id": "780517"
+                    "clicsTeamDisplayName": "FDS-UM"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 13.81,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "780517"
             },
             {
                 "id": "96",
@@ -3228,11 +3698,16 @@
                 "organizationId": "2261",
                 "customFields": {
                     "clicsTeamFullName": "UniTN Send Nodes",
-                    "clicsTeamDisplayName": "UniTN Send Nodes",
-                    "icpc_id": "794432"
+                    "clicsTeamDisplayName": "UniTN Send Nodes"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 17.94,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "794432"
             },
             {
                 "id": "97",
@@ -3260,11 +3735,16 @@
                 "organizationId": "366",
                 "customFields": {
                     "clicsTeamFullName": "0xC0FFEE++",
-                    "clicsTeamDisplayName": "0xC0FFEE++",
-                    "icpc_id": "791745"
+                    "clicsTeamDisplayName": "0xC0FFEE++"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 17.94,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "791745"
             },
             {
                 "id": "98",
@@ -3292,11 +3772,16 @@
                 "organizationId": "10685",
                 "customFields": {
                     "clicsTeamFullName": "Télécode of Duty",
-                    "clicsTeamDisplayName": "Télécode of Duty",
-                    "icpc_id": "734762"
+                    "clicsTeamDisplayName": "Télécode of Duty"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 22.06,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "734762"
             },
             {
                 "id": "99",
@@ -3324,11 +3809,16 @@
                 "organizationId": "2260",
                 "customFields": {
                     "clicsTeamFullName": "SapienzaBlack",
-                    "clicsTeamDisplayName": "SapienzaBlack",
-                    "icpc_id": "743838"
+                    "clicsTeamDisplayName": "SapienzaBlack"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 22.06,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "743838"
             },
             {
                 "id": "100",
@@ -3356,11 +3846,16 @@
                 "organizationId": "2170",
                 "customFields": {
                     "clicsTeamFullName": "Teamto de Verano",
-                    "clicsTeamDisplayName": "Teamto de Verano",
-                    "icpc_id": "759148"
+                    "clicsTeamDisplayName": "Teamto de Verano"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 26.19,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "759148"
             },
             {
                 "id": "101",
@@ -3388,11 +3883,16 @@
                 "organizationId": "460",
                 "customFields": {
                     "clicsTeamFullName": "ensipc2",
-                    "clicsTeamDisplayName": "ensipc2",
-                    "icpc_id": "796436"
+                    "clicsTeamDisplayName": "ensipc2"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 26.19,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "796436"
             },
             {
                 "id": "102",
@@ -3420,11 +3920,16 @@
                 "organizationId": "7435",
                 "customFields": {
                     "clicsTeamFullName": "UNIBOiis",
-                    "clicsTeamDisplayName": "UNIBOiis",
-                    "icpc_id": "766833"
+                    "clicsTeamDisplayName": "UNIBOiis"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 30.31,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "766833"
             },
             {
                 "id": "103",
@@ -3452,11 +3957,16 @@
                 "organizationId": "2122",
                 "customFields": {
                     "clicsTeamFullName": "SWERC Chaos",
-                    "clicsTeamDisplayName": "SWERC Chaos",
-                    "icpc_id": "767291"
+                    "clicsTeamDisplayName": "SWERC Chaos"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 30.31,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "767291"
             },
             {
                 "id": "104",
@@ -3484,11 +3994,16 @@
                 "organizationId": "5687",
                 "customFields": {
                     "clicsTeamFullName": "ECL 3",
-                    "clicsTeamDisplayName": "ECL 3",
-                    "icpc_id": "780115"
+                    "clicsTeamDisplayName": "ECL 3"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 34.44,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "780115"
             },
             {
                 "id": "105",
@@ -3516,11 +4031,16 @@
                 "organizationId": "7990",
                 "customFields": {
                     "clicsTeamFullName": "LaStatale Red",
-                    "clicsTeamDisplayName": "LaStatale Red",
-                    "icpc_id": "731296"
+                    "clicsTeamDisplayName": "LaStatale Red"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 34.44,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "731296"
             },
             {
                 "id": "106",
@@ -3548,11 +4068,16 @@
                 "organizationId": "10640",
                 "customFields": {
                     "clicsTeamFullName": "PBI",
-                    "clicsTeamDisplayName": "PBI",
-                    "icpc_id": "766721"
+                    "clicsTeamDisplayName": "PBI"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 34.44,
+                    "y": 46.3,
+                    "rotation": 180.0
+                },
+                "icpcId": "766721"
             },
             {
                 "id": "107",
@@ -3580,11 +4105,16 @@
                 "organizationId": "2166",
                 "customFields": {
                     "clicsTeamFullName": "ETSINF-2",
-                    "clicsTeamDisplayName": "ETSINF-2",
-                    "icpc_id": "779475"
+                    "clicsTeamDisplayName": "ETSINF-2"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 42.69,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "779475"
             },
             {
                 "id": "108",
@@ -3612,11 +4142,16 @@
                 "organizationId": "451",
                 "customFields": {
                     "clicsTeamFullName": "dETHerminant",
-                    "clicsTeamDisplayName": "dETHerminant",
-                    "icpc_id": "731948"
+                    "clicsTeamDisplayName": "dETHerminant"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 46.81,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "731948"
             },
             {
                 "id": "109",
@@ -3644,11 +4179,16 @@
                 "organizationId": "8488",
                 "customFields": {
                     "clicsTeamFullName": "SigSegv Squad",
-                    "clicsTeamDisplayName": "SigSegv Squad",
-                    "icpc_id": "738631"
+                    "clicsTeamDisplayName": "SigSegv Squad"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 46.81,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "738631"
             },
             {
                 "id": "110",
@@ -3676,11 +4216,16 @@
                 "organizationId": "3545",
                 "customFields": {
                     "clicsTeamFullName": "Boystdcouts",
-                    "clicsTeamDisplayName": "Boystdcouts",
-                    "icpc_id": "775252"
+                    "clicsTeamDisplayName": "Boystdcouts"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 50.94,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "775252"
             },
             {
                 "id": "111",
@@ -3708,11 +4253,16 @@
                 "organizationId": "3436",
                 "customFields": {
                     "clicsTeamFullName": "ENS Ulm 1",
-                    "clicsTeamDisplayName": "ENS Ulm 1",
-                    "icpc_id": "730880"
+                    "clicsTeamDisplayName": "ENS Ulm 1"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 50.94,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "730880"
             },
             {
                 "id": "112",
@@ -3740,11 +4290,16 @@
                 "organizationId": "7435",
                 "customFields": {
                     "clicsTeamFullName": "UNIBOiiis",
-                    "clicsTeamDisplayName": "UNIBOiiis",
-                    "icpc_id": "766834"
+                    "clicsTeamDisplayName": "UNIBOiiis"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 55.06,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "766834"
             },
             {
                 "id": "113",
@@ -3772,11 +4327,16 @@
                 "organizationId": "3545",
                 "customFields": {
                     "clicsTeamFullName": "Venta de pantalones",
-                    "clicsTeamDisplayName": "Venta de pantalones",
-                    "icpc_id": "775251"
+                    "clicsTeamDisplayName": "Venta de pantalones"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 55.06,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "775251"
             },
             {
                 "id": "114",
@@ -3804,11 +4364,16 @@
                 "organizationId": "11538",
                 "customFields": {
                     "clicsTeamFullName": "Polydata",
-                    "clicsTeamDisplayName": "Polydata",
-                    "icpc_id": "747398"
+                    "clicsTeamDisplayName": "Polydata"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 59.19,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "747398"
             },
             {
                 "id": "115",
@@ -3836,11 +4401,16 @@
                 "organizationId": "8450",
                 "customFields": {
                     "clicsTeamFullName": "fUSIlli",
-                    "clicsTeamDisplayName": "fUSIlli",
-                    "icpc_id": "763539"
+                    "clicsTeamDisplayName": "fUSIlli"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 59.19,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "763539"
             },
             {
                 "id": "116",
@@ -3868,11 +4438,16 @@
                 "organizationId": "9745",
                 "customFields": {
                     "clicsTeamFullName": "P+P+P",
-                    "clicsTeamDisplayName": "P+P+P",
-                    "icpc_id": "791222"
+                    "clicsTeamDisplayName": "P+P+P"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 63.31,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "791222"
             },
             {
                 "id": "117",
@@ -3900,11 +4475,16 @@
                 "organizationId": "2260",
                 "customFields": {
                     "clicsTeamFullName": "SapienzaRed",
-                    "clicsTeamDisplayName": "SapienzaRed",
-                    "icpc_id": "743839"
+                    "clicsTeamDisplayName": "SapienzaRed"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 63.31,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "743839"
             },
             {
                 "id": "118",
@@ -3932,11 +4512,16 @@
                 "organizationId": "8818",
                 "customFields": {
                     "clicsTeamFullName": "Carovana Fighters",
-                    "clicsTeamDisplayName": "Carovana Fighters",
-                    "icpc_id": "800562"
+                    "clicsTeamDisplayName": "Carovana Fighters"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 67.44,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "800562"
             },
             {
                 "id": "119",
@@ -3964,11 +4549,16 @@
                 "organizationId": "3545",
                 "customFields": {
                     "clicsTeamFullName": "GetName",
-                    "clicsTeamDisplayName": "GetName",
-                    "icpc_id": "775253"
+                    "clicsTeamDisplayName": "GetName"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 67.44,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "775253"
             },
             {
                 "id": "120",
@@ -3996,11 +4586,16 @@
                 "organizationId": "3436",
                 "customFields": {
                     "clicsTeamFullName": "ENS Ulm 2",
-                    "clicsTeamDisplayName": "ENS Ulm 2",
-                    "icpc_id": "730881"
+                    "clicsTeamDisplayName": "ENS Ulm 2"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 71.56,
+                    "y": 10.0,
+                    "rotation": 180.0
+                },
+                "icpcId": "730881"
             },
             {
                 "id": "121",
@@ -4028,11 +4623,16 @@
                 "organizationId": "8886",
                 "customFields": {
                     "clicsTeamFullName": "Jean Perrin",
-                    "clicsTeamDisplayName": "Jean Perrin",
-                    "icpc_id": "745992"
+                    "clicsTeamDisplayName": "Jean Perrin"
                 },
                 "reactionVideoTemplate": null,
-                "sourceTemplate": null
+                "sourceTemplate": null,
+                "location": {
+                    "x": 71.56,
+                    "y": 3.4,
+                    "rotation": 180.0
+                },
+                "icpcId": "745992"
             }
         ],
         "groups": [
@@ -4040,7 +4640,8 @@
                 "id": "23737",
                 "displayName": "SWERC 2022-2023",
                 "isHidden": false,
-                "isOutOfContest": false
+                "isOutOfContest": false,
+                "icpcId": "23737"
             },
             {
                 "id": "self-registered",
@@ -4143,9 +4744,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "366"
-                }
+                "customFields": {},
+                "url": "http://www.uc.pt",
+                "location": {
+                    "latitude": 40.2089,
+                    "longitude": -8.4242
+                },
+                "icpcId": "366"
             },
             {
                 "id": "443",
@@ -4205,9 +4810,14 @@
                     }
                 ],
                 "customFields": {
-                    "clicsTwitterHashtag": "#Polytechnique",
-                    "icpc_id": "443"
-                }
+                    "clicsTwitterHashtag": "#Polytechnique"
+                },
+                "url": "http://www.polytechnique.fr/",
+                "location": {
+                    "latitude": 48.7143,
+                    "longitude": 2.2113
+                },
+                "icpcId": "443"
             },
             {
                 "id": "444",
@@ -4266,9 +4876,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "444"
-                }
+                "customFields": {},
+                "url": "http://www.epfl.ch",
+                "location": {
+                    "latitude": 46.5191,
+                    "longitude": 6.5668
+                },
+                "icpcId": "444"
             },
             {
                 "id": "451",
@@ -4328,9 +4942,14 @@
                     }
                 ],
                 "customFields": {
-                    "clicsTwitterHashtag": "#ETH",
-                    "icpc_id": "451"
-                }
+                    "clicsTwitterHashtag": "#ETH"
+                },
+                "url": "http://www.ethz.ch",
+                "location": {
+                    "latitude": 47.3763,
+                    "longitude": 8.5477
+                },
+                "icpcId": "451"
             },
             {
                 "id": "460",
@@ -4389,9 +5008,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "460"
-                }
+                "customFields": {},
+                "url": "http://www.ensimag.fr",
+                "location": {
+                    "latitude": 45.1934,
+                    "longitude": 5.7683
+                },
+                "icpcId": "460"
             },
             {
                 "id": "478",
@@ -4451,9 +5074,14 @@
                     }
                 ],
                 "customFields": {
-                    "clicsTwitterHashtag": "#UPorto",
-                    "icpc_id": "478"
-                }
+                    "clicsTwitterHashtag": "#UPorto"
+                },
+                "url": "http://www.fc.up.pt",
+                "location": {
+                    "latitude": 41.1518,
+                    "longitude": -8.6366
+                },
+                "icpcId": "478"
             },
             {
                 "id": "742",
@@ -4512,9 +5140,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "742"
-                }
+                "customFields": {},
+                "url": "http://www.insa-lyon.fr",
+                "location": {
+                    "latitude": 45.7829,
+                    "longitude": 4.8783
+                },
+                "icpcId": "742"
             },
             {
                 "id": "789",
@@ -4573,9 +5205,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "789"
-                }
+                "customFields": {},
+                "url": "http://www.ist.utl.pt",
+                "location": {
+                    "latitude": 38.7368,
+                    "longitude": -9.1387
+                },
+                "icpcId": "789"
             },
             {
                 "id": "2079",
@@ -4634,9 +5270,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "2079"
-                }
+                "customFields": {},
+                "url": "http://www.uam.es",
+                "location": {
+                    "latitude": 40.5467,
+                    "longitude": -3.6944
+                },
+                "icpcId": "2079"
             },
             {
                 "id": "2122",
@@ -4695,9 +5335,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "2122"
-                }
+                "customFields": {},
+                "url": "http://www.um.es",
+                "location": {
+                    "latitude": 38.0188,
+                    "longitude": -1.1694
+                },
+                "icpcId": "2122"
             },
             {
                 "id": "2166",
@@ -4756,9 +5400,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "2166"
-                }
+                "customFields": {},
+                "url": "http://www.upv.es",
+                "location": {
+                    "latitude": 39.4811,
+                    "longitude": -0.3411
+                },
+                "icpcId": "2166"
             },
             {
                 "id": "2170",
@@ -4817,9 +5465,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "2170"
-                }
+                "customFields": {},
+                "url": "http://www.urjc.es",
+                "location": {
+                    "latitude": 40.3355,
+                    "longitude": -3.8775
+                },
+                "icpcId": "2170"
             },
             {
                 "id": "2257",
@@ -4878,9 +5530,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "2257"
-                }
+                "customFields": {},
+                "url": "http://www.unige.it",
+                "location": {
+                    "latitude": 44.4033,
+                    "longitude": 8.9584
+                },
+                "icpcId": "2257"
             },
             {
                 "id": "2260",
@@ -4939,9 +5595,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "2260"
-                }
+                "customFields": {},
+                "url": "http://www.uniroma1.it",
+                "location": {
+                    "latitude": 41.9038,
+                    "longitude": 12.5144
+                },
+                "icpcId": "2260"
             },
             {
                 "id": "2261",
@@ -5000,9 +5660,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "2261"
-                }
+                "customFields": {},
+                "url": "http://www.unitn.it",
+                "location": {
+                    "latitude": 46.0668,
+                    "longitude": 11.1231
+                },
+                "icpcId": "2261"
             },
             {
                 "id": "2263",
@@ -5061,9 +5725,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "2263"
-                }
+                "customFields": {},
+                "url": "http://www.uniud.it",
+                "location": {
+                    "latitude": 46.0811,
+                    "longitude": 13.2119
+                },
+                "icpcId": "2263"
             },
             {
                 "id": "2273",
@@ -5123,9 +5791,14 @@
                     }
                 ],
                 "customFields": {
-                    "clicsTwitterHashtag": "#UPC",
-                    "icpc_id": "2273"
-                }
+                    "clicsTwitterHashtag": "#UPC"
+                },
+                "url": "http://www.upc.edu",
+                "location": {
+                    "latitude": 41.388,
+                    "longitude": 2.1133
+                },
+                "icpcId": "2273"
             },
             {
                 "id": "3236",
@@ -5184,9 +5857,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "3236"
-                }
+                "customFields": {},
+                "url": "http://www.technion.ac.il",
+                "location": {
+                    "latitude": 32.7768,
+                    "longitude": 35.0231
+                },
+                "icpcId": "3236"
             },
             {
                 "id": "3409",
@@ -5245,9 +5922,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "3409"
-                }
+                "customFields": {},
+                "url": "http://www.ens-lyon.fr/",
+                "location": {
+                    "latitude": 45.7298,
+                    "longitude": 4.8285
+                },
+                "icpcId": "3409"
             },
             {
                 "id": "3436",
@@ -5307,9 +5988,14 @@
                     }
                 ],
                 "customFields": {
-                    "clicsTwitterHashtag": "#ENS_Ulm",
-                    "icpc_id": "3436"
-                }
+                    "clicsTwitterHashtag": "#ENS_Ulm"
+                },
+                "url": "http://www.ens.fr",
+                "location": {
+                    "latitude": 48.8422,
+                    "longitude": 2.3452
+                },
+                "icpcId": "3436"
             },
             {
                 "id": "3545",
@@ -5368,9 +6054,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "3545"
-                }
+                "customFields": {},
+                "url": "http://www.upf.edu/en/index.shtml",
+                "location": {
+                    "latitude": 41.379,
+                    "longitude": 2.1798
+                },
+                "icpcId": "3545"
             },
             {
                 "id": "5282",
@@ -5429,9 +6119,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "5282"
-                }
+                "customFields": {},
+                "url": "http://www.di.ubi.pt",
+                "location": {
+                    "latitude": 40.2774,
+                    "longitude": -7.5089
+                },
+                "icpcId": "5282"
             },
             {
                 "id": "5687",
@@ -5490,9 +6184,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "5687"
-                }
+                "customFields": {},
+                "url": "http://www.ec-lyon.fr/",
+                "location": {
+                    "latitude": 45.7826,
+                    "longitude": 4.7665
+                },
+                "icpcId": "5687"
             },
             {
                 "id": "6369",
@@ -5551,9 +6249,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "6369"
-                }
+                "customFields": {},
+                "url": "http://www.ehu.es/p200-shenhm/en",
+                "location": {
+                    "latitude": 43.3314,
+                    "longitude": -2.9706
+                },
+                "icpcId": "6369"
             },
             {
                 "id": "6379",
@@ -5612,9 +6314,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "6379"
-                }
+                "customFields": {},
+                "url": "http://www.ucm.es",
+                "location": {
+                    "latitude": 40.4527,
+                    "longitude": -3.7336
+                },
+                "icpcId": "6379"
             },
             {
                 "id": "7032",
@@ -5673,9 +6379,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "7032"
-                }
+                "customFields": {},
+                "url": "http://www.ens-cachan.fr/",
+                "location": {
+                    "latitude": 48.7122,
+                    "longitude": 2.1649
+                },
+                "icpcId": "7032"
             },
             {
                 "id": "7083",
@@ -5734,9 +6444,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "7083"
-                }
+                "customFields": {},
+                "url": "http://www.polito.it",
+                "location": {
+                    "latitude": 45.0625,
+                    "longitude": 7.6622
+                },
+                "icpcId": "7083"
             },
             {
                 "id": "7435",
@@ -5795,9 +6509,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "7435"
-                }
+                "customFields": {},
+                "url": "http://www.unibo.it/",
+                "location": {
+                    "latitude": 44.4962,
+                    "longitude": 11.3542
+                },
+                "icpcId": "7435"
             },
             {
                 "id": "7990",
@@ -5857,9 +6575,14 @@
                     }
                 ],
                 "customFields": {
-                    "clicsTwitterHashtag": "#LaStatale",
-                    "icpc_id": "7990"
-                }
+                    "clicsTwitterHashtag": "#LaStatale"
+                },
+                "url": "http://www.unimi.it",
+                "location": {
+                    "latitude": 45.4601,
+                    "longitude": 9.1946
+                },
+                "icpcId": "7990"
             },
             {
                 "id": "8246",
@@ -5918,9 +6641,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "8246"
-                }
+                "customFields": {},
+                "url": "http://www.polimi.it/en/",
+                "location": {
+                    "latitude": 45.4781,
+                    "longitude": 9.2273
+                },
+                "icpcId": "8246"
             },
             {
                 "id": "8450",
@@ -5979,9 +6706,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "8450"
-                }
+                "customFields": {},
+                "url": "http://www.usi.ch/en",
+                "location": {
+                    "latitude": 46.0107,
+                    "longitude": 8.9582
+                },
+                "icpcId": "8450"
             },
             {
                 "id": "8460",
@@ -6040,9 +6771,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "8460"
-                }
+                "customFields": {},
+                "url": "http://www.centralesupelec.fr/wordpress/",
+                "location": {
+                    "latitude": 48.7088,
+                    "longitude": 2.164
+                },
+                "icpcId": "8460"
             },
             {
                 "id": "8483",
@@ -6101,9 +6836,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "8483"
-                }
+                "customFields": {},
+                "url": "http://www.haifa.ac.il/index.php/en/",
+                "location": {
+                    "latitude": 32.7614,
+                    "longitude": 35.0195
+                },
+                "icpcId": "8483"
             },
             {
                 "id": "8488",
@@ -6162,9 +6901,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "8488"
-                }
+                "customFields": {},
+                "url": "http://www.univr.it/jsp/index.jsp",
+                "location": {
+                    "latitude": 45.4037,
+                    "longitude": 10.9992
+                },
+                "icpcId": "8488"
             },
             {
                 "id": "8818",
@@ -6224,9 +6967,14 @@
                     }
                 ],
                 "customFields": {
-                    "clicsTwitterHashtag": "#ScuolaNormale",
-                    "icpc_id": "8818"
-                }
+                    "clicsTwitterHashtag": "#ScuolaNormale"
+                },
+                "url": "http://www.sns.it",
+                "location": {
+                    "latitude": 43.7196,
+                    "longitude": 10.4003
+                },
+                "icpcId": "8818"
             },
             {
                 "id": "8869",
@@ -6285,9 +7033,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "8869"
-                }
+                "customFields": {},
+                "url": "https://www.unipi.it/",
+                "location": {
+                    "latitude": 43.7167,
+                    "longitude": 10.3989
+                },
+                "icpcId": "8869"
             },
             {
                 "id": "8886",
@@ -6346,9 +7098,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "8886"
-                }
+                "customFields": {},
+                "url": "http://www.univ-artois.fr",
+                "location": {
+                    "latitude": 50.2836,
+                    "longitude": 2.7922
+                },
+                "icpcId": "8886"
             },
             {
                 "id": "9009",
@@ -6407,9 +7163,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "9009"
-                }
+                "customFields": {},
+                "url": "http://www.umontpellier.fr",
+                "location": {
+                    "latitude": 43.6157,
+                    "longitude": 3.8721
+                },
+                "icpcId": "9009"
             },
             {
                 "id": "9635",
@@ -6468,9 +7228,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "9635"
-                }
+                "customFields": {},
+                "url": "http://www.enseeiht.fr/",
+                "location": {
+                    "latitude": 43.6021,
+                    "longitude": 1.4558
+                },
+                "icpcId": "9635"
             },
             {
                 "id": "9745",
@@ -6529,9 +7293,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "9745"
-                }
+                "customFields": {},
+                "url": "https://harbour.space/",
+                "location": {
+                    "latitude": 41.3776,
+                    "longitude": 2.1875
+                },
+                "icpcId": "9745"
             },
             {
                 "id": "10640",
@@ -6590,9 +7358,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "10640"
-                }
+                "customFields": {},
+                "url": "https://www.univ-rennes1.fr",
+                "location": {
+                    "latitude": 48.1158,
+                    "longitude": -1.6731
+                },
+                "icpcId": "10640"
             },
             {
                 "id": "10678",
@@ -6651,9 +7423,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "10678"
-                }
+                "customFields": {},
+                "url": "https://unipd.it",
+                "location": {
+                    "latitude": 45.4167,
+                    "longitude": 11.8667
+                },
+                "icpcId": "10678"
             },
             {
                 "id": "10685",
@@ -6712,9 +7488,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "10685"
-                }
+                "customFields": {},
+                "url": "https://www.telecom-paris.fr",
+                "location": {
+                    "latitude": 48.7144,
+                    "longitude": 2.2
+                },
+                "icpcId": "10685"
             },
             {
                 "id": "10689",
@@ -6773,9 +7553,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "10689"
-                }
+                "customFields": {},
+                "url": "http://sorbonne-universite.fr",
+                "location": {
+                    "latitude": 48.8471,
+                    "longitude": 2.3575
+                },
+                "icpcId": "10689"
             },
             {
                 "id": "10706",
@@ -6834,9 +7618,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "10706"
-                }
+                "customFields": {},
+                "url": "https://www.unive.it",
+                "location": {
+                    "latitude": 45.4345,
+                    "longitude": 12.3265
+                },
+                "icpcId": "10706"
             },
             {
                 "id": "11111",
@@ -6895,9 +7683,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "11111"
-                }
+                "customFields": {},
+                "url": "https://english.tau.ac.il/",
+                "location": {
+                    "latitude": 32.1118,
+                    "longitude": 34.8014
+                },
+                "icpcId": "11111"
             },
             {
                 "id": "11205",
@@ -6956,9 +7748,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "11205"
-                }
+                "customFields": {},
+                "url": "https://u-paris.fr/en",
+                "location": {
+                    "latitude": 48.8271,
+                    "longitude": 2.3812
+                },
+                "icpcId": "11205"
             },
             {
                 "id": "11538",
@@ -7017,9 +7813,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "11538"
-                }
+                "customFields": {},
+                "url": "https://www.polytech.universite-paris-saclay.fr/en",
+                "location": {
+                    "latitude": 48.709,
+                    "longitude": 2.1712
+                },
+                "icpcId": "11538"
             },
             {
                 "id": "15696",
@@ -7078,9 +7878,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "15696"
-                }
+                "customFields": {},
+                "url": "https://www.eilco-ulco.fr",
+                "location": {
+                    "latitude": 50.9526,
+                    "longitude": 1.8806
+                },
+                "icpcId": "15696"
             },
             {
                 "id": "16191",
@@ -7139,9 +7943,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "16191"
-                }
+                "customFields": {},
+                "url": "http://univaq.it",
+                "location": {
+                    "latitude": 42.3514,
+                    "longitude": 13.3973
+                },
+                "icpcId": "16191"
             },
             {
                 "id": "19561",
@@ -7200,9 +8008,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "19561"
-                }
+                "customFields": {},
+                "url": "https://www.universite-paris-saclay.fr/en",
+                "location": {
+                    "latitude": 48.7099,
+                    "longitude": 2.1666
+                },
+                "icpcId": "19561"
             },
             {
                 "id": "20085",
@@ -7261,9 +8073,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "20085"
-                }
+                "customFields": {},
+                "url": "https://www.cunef.edu",
+                "location": {
+                    "latitude": 40.4533,
+                    "longitude": -3.7191
+                },
+                "icpcId": "20085"
             },
             {
                 "id": "20090",
@@ -7322,9 +8138,13 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "20090"
-                }
+                "customFields": {},
+                "url": "https://telecomnancy.univ-lorraine.fr",
+                "location": {
+                    "latitude": 48.6691,
+                    "longitude": 6.1553
+                },
+                "icpcId": "20090"
             },
             {
                 "id": "42424242",
@@ -7383,9 +8203,9 @@
                         "mime": "image/svg+xml"
                     }
                 ],
-                "customFields": {
-                    "icpc_id": "42424242"
-                }
+                "customFields": {},
+                "url": "https://www.janestreet.com",
+                "icpcId": "42424242"
             }
         ],
         "languages": [
@@ -7439,7 +8259,21 @@
         },
         "customFields": {},
         "persons": [],
-        "accounts": []
+        "accounts": [],
+        "id": "swerc2022",
+        "formalName": "SWERC 2022",
+        "logo": [],
+        "banner": [
+            {
+                "type": "Image",
+                "url": "../../tests/testData/loaders/clics-2022-07/contests/swerc2022/banner",
+                "width": 1247,
+                "height": 272,
+                "filename": "banner.svg",
+                "mime": "image/svg+xml"
+            }
+        ],
+        "location": {}
     },
     "runs": [
         {

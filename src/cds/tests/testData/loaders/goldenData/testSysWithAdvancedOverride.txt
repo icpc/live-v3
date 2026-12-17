@@ -572,7 +572,11 @@
         },
         "customFields": {},
         "persons": [],
-        "accounts": []
+        "accounts": [],
+        "id": "contest",
+        "formalName": "\"LVI St. Petersburg State University Championship, Sunday, December 06, 2020\"",
+        "logo": [],
+        "banner": []
     },
     "runs": [
         {

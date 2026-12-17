@@ -40,6 +40,8 @@ public data class OverrideTeams(public val rules: Map<TeamId, Override>): Tuning
                 color = override.color ?: team.color,
                 reactionVideoTemplate = override.reactionVideoTemplate ?: team.reactionVideoTemplate,
                 sourceTemplate = override.sourceTemplate ?: team.sourceTemplate,
+                location = override.location ?: team.location,
+                icpcId = override.icpcId ?: team.icpcId,
             )
         }
         return info.copy(teamList = newTeams).autoCreateGroupsAndOrgs()
@@ -64,6 +66,8 @@ public data class OverrideTeams(public val rules: Map<TeamId, Override>): Tuning
      * @param extraMedias Map of additional team-related media. This field is added to values from cds.
      * @param reactionVideoTemplate List of media to use as reaction video for team submissions. run.* substitutions are available
      * @param sourceTemplate List of media to use as source for team submissions. run.* substitutions are available
+     * @param location Place of the team on the contest floor
+     * @param icpcId External identifier of the team from ICPC CMS
      */
     @Serializable
     public class Override(
@@ -81,5 +85,7 @@ public data class OverrideTeams(public val rules: Map<TeamId, Override>): Tuning
         public val extraMedias: Map<TeamMediaType, @Serializable(with = ListOrSingleOrNullElementSerializer::class) List<MediaType>>? = null,
         public val reactionVideoTemplate: List<MediaType>? = null,
         public val sourceTemplate: List<MediaType>? = null,
+        public val location: TeamLocation? = null,
+        public val icpcId: String? = null,
     )
 }

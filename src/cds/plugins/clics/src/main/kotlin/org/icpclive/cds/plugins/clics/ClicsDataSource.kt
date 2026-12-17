@@ -119,6 +119,7 @@ internal class ClicsDataSource(val settings: ClicsSettings) : ContestDataSource 
                 finishedAt = model.contestInfo.startTimeOrZero + model.contestInfo.contestLength,
                 frozenAt = model.contestInfo.freezeTime?.let {  model.contestInfo.startTimeOrZero + it },
                 finalizedAt = model.contestInfo.startTimeOrZero + model.contestInfo.contestLength,
+                thawedAt = model.contestInfo.status.thawedAtOrNull,
             ))))
         }
     }.autoCreateMissingGroupsAndOrgs() // for countries

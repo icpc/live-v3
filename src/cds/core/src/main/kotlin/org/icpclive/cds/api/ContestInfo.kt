@@ -47,6 +47,9 @@ public sealed class ContestStatus {
         @SerialName("frozenAtUnixMs")
         @Serializable(with = UnixMillisecondsSerializer::class)
         public val frozenAt: Instant? = null,
+        @SerialName("thawedAtUnixMs")
+        @Serializable(with = UnixMillisecondsSerializer::class)
+        public val thawedAt: Instant? = null,
     ) : ContestStatus()
     @Serializable
     @SerialName("finalized")
@@ -63,6 +66,9 @@ public sealed class ContestStatus {
         @SerialName("frozenAtUnixMs")
         @Serializable(with = UnixMillisecondsSerializer::class)
         public val frozenAt: Instant? = null,
+        @SerialName("thawedAtUnixMs")
+        @Serializable(with = UnixMillisecondsSerializer::class)
+        public val thawedAt: Instant? = null,
     ) : ContestStatus()
 
     final override fun toString(): String = Json.encodeToString(this)
@@ -73,6 +79,7 @@ public sealed class ContestStatus {
             freezeTime: Duration?,
             contestLength: Duration,
             holdTime: Duration?,
+
         ): ContestStatus {
             if (holdTime != null || startTime == null) {
                 return BEFORE(holdTime = holdTime, scheduledStartAt = startTime)
@@ -216,6 +223,11 @@ public data class ContestInfo(
     @Required @InefficientContestInfoApi @SerialName("persons") val personsList: List<PersonInfo> = emptyList(),
     @Required @InefficientContestInfoApi @SerialName("accounts") val accountsList: List<AccountInfo> = emptyList(),
     val mainScoreboardGroupId: GroupId? = null,
+    @Required val id: String = "contest",
+    @Required val formalName: String = name,
+    @Required val logo: List<MediaType> = emptyList(),
+    @Required val banner: List<MediaType> = emptyList(),
+    val location: Location? = null,
 ) {
     public constructor(
         name: String,
@@ -256,6 +268,19 @@ public data class ContestInfo(
 
 public val ContestInfo.startTimeOrZero: Instant
     get() = startTime ?: Instant.fromEpochMilliseconds(0)
+
+public val ContestStatus.thawedAtOrNull: Instant?
+    get() = when (this) {
+        is ContestStatus.BEFORE, is ContestStatus.RUNNING -> null
+        is ContestStatus.OVER -> thawedAt
+        is ContestStatus.FINALIZED -> thawedAt
+    }
+
+public fun ContestStatus.withThawedAt(thawedAt: Instant?): ContestStatus = when (this) {
+    is ContestStatus.BEFORE, is ContestStatus.RUNNING -> this
+    is ContestStatus.OVER -> copy(thawedAt = thawedAt)
+    is ContestStatus.FINALIZED -> copy(thawedAt = thawedAt)
+}
 
 public val ContestInfo.startTime: Instant?
     get() = when (status) {

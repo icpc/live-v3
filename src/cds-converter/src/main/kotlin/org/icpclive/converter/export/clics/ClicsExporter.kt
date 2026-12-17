@@ -170,6 +170,17 @@ internal class ClicsExporter(private val mediaDirectory: Path) : Exporter {
         val adminClics = ClicsFeedGenerator(this, adminContestUpdates, isAdmin = true)
         fun ApplicationCall.feed() = if (principal<AdminPrincipal>()?.confirmed == true) adminClics else userClics
 
+        // Rejects requests for a contest id other than the one being exported, so that
+        // /contests/<something-else>/teams is a 404 instead of this contest's teams.
+        val onlyCurrentContest = createRouteScopedPlugin("OnlyCurrentContest") {
+            on(AuthenticationChecked) { call ->
+                val requested = call.parameters["contestId"]
+                if (requested != call.feed().contestFlow.first().id) {
+                    call.respond(HttpStatusCode.NotFound, Error(404, "Contest with ID '$requested' not found"))
+                }
+            }
+        }
+
         return object : Router {
             override fun Route.setUpRoutes() {
                 for (version in FeedVersion.entries) {
@@ -205,8 +216,10 @@ internal class ClicsExporter(private val mediaDirectory: Path) : Exporter {
                 }
                 route("/contests") {
                     get { call.respond(listOf(call.feed().contestFlow.first())) }
-                    getGlobal("contest", { feed().contestFlow }, endpoint, clicsEventsSerializersModule)
-                    route("contest") {
+                    route("/{contestId}") {
+                        install(onlyCurrentContest)
+                        clicsEventsSerializersModule.getContextual(Contest::class)?.let { endpoint["contest"] = it.descriptor }
+                        get { call.respond(call.feed().contestFlow.first()) }
                         getGlobal("state", { feed().stateFlow }, endpoint, clicsEventsSerializersModule)
                         getId("judgement-types", { feed().judgementTypesFlow }, endpoint, clicsEventsSerializersModule)
                         getId("languages", { feed().languagesFlow }, endpoint, clicsEventsSerializersModule)

@@ -4,8 +4,12 @@ import io.ktor.http.URLBuilder
 import org.icpclive.cds.api.*
 import org.icpclive.cds.settings.Credential
 import org.icpclive.cds.util.logger
+import org.icpclive.cds.api.Location
+import org.icpclive.cds.api.TeamLocation
 import org.icpclive.clics.events.*
 import org.icpclive.clics.objects.*
+import org.icpclive.clics.objects.Location as ClicsLocation
+import org.icpclive.clics.objects.TeamLocation as ClicsTeamLocation
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -81,28 +85,35 @@ internal class ClicsModel {
                     credential = parameters["credential"]?.takeIf { it.isNotEmpty() },
                     filename = filename,
                     hash = hash,
-                    tags = tag,
+                    tags = tags,
                     mime = mime,
                 )
             }
-            mime.startsWith("image") -> MediaType.Image(url = href, width = width, height = height, filename = filename, hash = hash, tags = tag, mime = mime)
-            mime.startsWith("audio") -> MediaType.Audio(url = href, filename = filename, hash = hash, tags = tag, mime = mime)
-            mime.startsWith("video/m2ts") -> MediaType.M2tsVideo(url = href, filename = filename, hash = hash, tags = tag, mime = mime)
-            mime.startsWith("video/mp2t") -> MediaType.M2tsVideo(url = href, filename = filename, hash = hash, tags = tag, mime = mime)
-            mime.startsWith("application/vnd.apple.mpegurl") -> MediaType.HLSVideo(url = href, filename = filename, hash = hash, tags = tag, mime = mime)
-            mime.startsWith("video") -> MediaType.Video(url = href, filename = filename, hash = hash, tags = tag, mime = mime)
-            mime.startsWith("text") -> MediaType.Text(url = href, filename = filename, hash = hash, tags = tag, mime = mime)
-            mime.startsWith("application/zip") -> MediaType.ZipArchive(url = href, filename = filename, hash = hash, tags = tag, mime = mime)
+            mime.startsWith("image") -> MediaType.Image(url = href, width = width, height = height, filename = filename, hash = hash, tags = tags, mime = mime)
+            mime.startsWith("audio") -> MediaType.Audio(url = href, filename = filename, hash = hash, tags = tags, mime = mime)
+            mime.startsWith("video/m2ts") -> MediaType.M2tsVideo(url = href, filename = filename, hash = hash, tags = tags, mime = mime)
+            mime.startsWith("video/mp2t") -> MediaType.M2tsVideo(url = href, filename = filename, hash = hash, tags = tags, mime = mime)
+            mime.startsWith("application/vnd.apple.mpegurl") -> MediaType.HLSVideo(url = href, filename = filename, hash = hash, tags = tags, mime = mime)
+            mime.startsWith("video") -> MediaType.Video(url = href, filename = filename, hash = hash, tags = tags, mime = mime)
+            mime.startsWith("text") -> MediaType.Text(url = href, filename = filename, hash = hash, tags = tags, mime = mime)
+            mime.startsWith("application/zip") -> MediaType.ZipArchive(url = href, filename = filename, hash = hash, tags = tags, mime = mime)
             else -> null
         }
     }
+
+    private fun ClicsLocation.toApi() = Location(latitude = latitude, longitude = longitude)
+
+    private fun ClicsTeamLocation.toApi() = TeamLocation(x = x, y = y, rotation = rotation)
 
     private fun Group.toApi(): GroupInfo =
         GroupInfo(
             id.toGroupId(),
             name!!,
             isHidden = false,
-            isOutOfContest = false
+            isOutOfContest = false,
+            icpcId = icpcId,
+            type = type,
+            location = location?.toApi(),
         )
 
     private fun AccountId.toFakeTeamId() = "account$$${value}".toTeamId()
@@ -156,8 +167,9 @@ internal class ClicsModel {
                 put("clicsTeamFullName", name)
                 put("clicsTeamDisplayName", displayName ?: name)
                 label?.let { put("label", it) }
-                icpcId?.let { put("icpc_id", it) }
-            }
+            },
+            location = location?.toApi(),
+            icpcId = icpcId,
         )
     }
 
@@ -175,11 +187,18 @@ internal class ClicsModel {
                 }
                 RunResult.InProgress(part)
             } else {
-                Verdict.lookup(
+                val verdict = Verdict.lookup(
                     shortName = judgementType.id,
                     isAccepted = judgementType.solved,
                     isAddingPenalty = judgementType.penalty,
-                ).toICPCRunResult()
+                )
+                when (resultType) {
+                    ContestResultType.ICPC -> verdict.toICPCRunResult()
+                    ContestResultType.IOI -> RunResult.IOI(
+                        score = listOf(judgment?.score ?: 0.0),
+                        wrongVerdict = verdict.takeIf { judgment?.score == null },
+                    )
+                }
             },
             problemId = problemId.toProblemId(),
             teamId = (teamId?.toTeamId() ?: accountId?.toAccountId()?.toFakeTeamId()) ?: error("Either account or team should be set for submission $id"),
@@ -198,7 +217,8 @@ internal class ClicsModel {
         displayName = label,
         fullName = name,
         ordinal = ordinal,
-        color = rgb?.let { Color.normalize(it) }
+        color = rgb?.let { Color.normalize(it) },
+        maxScore = if (resultType == ContestResultType.IOI) maxScore else null,
     )
 
     private fun Organization.toApi() = OrganizationInfo(
@@ -214,8 +234,10 @@ internal class ClicsModel {
             putAll(customFields)
             twitterHashtag?.let { put("clicsTwitterHashtag", it) }
             twitterAccount?.let { put("clicsTwitterAccount", it) }
-            icpcId?.let { put("icpc_id", it) }
-        }
+        },
+        url = url,
+        location = location?.toApi(),
+        icpcId = icpcId,
     )
 
     private fun Language.toApi() = LanguageInfo(
@@ -245,6 +267,12 @@ internal class ClicsModel {
         personId = personId?.toPersonId(),
     )
 
+    private val resultType: ContestResultType
+        get() = when (contest?.scoreboardType) {
+            "score" -> ContestResultType.IOI
+            else -> ContestResultType.ICPC
+        }
+
     private val status: ContestStatus
         get() {
             val state = state
@@ -253,13 +281,15 @@ internal class ClicsModel {
                     startedAt = state.started!!,
                     finishedAt = state.ended!!,
                     finalizedAt = state.endOfUpdates!!,
-                    frozenAt = state.frozen
+                    frozenAt = state.frozen,
+                    thawedAt = state.thawed
                 )
 
                 state?.ended != null -> ContestStatus.OVER(
                     startedAt = state.started!!,
                     finishedAt = state.ended!!,
-                    frozenAt = state.frozen
+                    frozenAt = state.frozen,
+                    thawedAt = state.thawed
                 )
 
                 state?.started != null -> ContestStatus.RUNNING(
@@ -276,9 +306,9 @@ internal class ClicsModel {
 
     val contestInfo: ContestInfo
         get() = ContestInfo(
-            name = contest?.let { it.formalName ?: it.name } ?: "Unknown",
+            name = contest?.name ?: contest?.formalName ?: "Unknown",
             status = status,
-            resultType = ContestResultType.ICPC,
+            resultType = resultType,
             contestLength = contest?.duration ?: 5.hours,
             freezeTime = contest?.let { it.duration - (it.scoreboardFreezeDuration ?: Duration.ZERO) } ?: 4.hours,
             problemList = problems.values.map { it.toApi() },
@@ -291,7 +321,13 @@ internal class ClicsModel {
             personsList = persons.values.map { it.toApi() },
             accountsList = accounts.values.map { it.toApi() },
             cdsSupportsFinalization = true,
-            customFields = contest?.customFields ?: emptyMap()
+            customFields = contest?.customFields ?: emptyMap(),
+            mainScoreboardGroupId = contest?.mainScoreboardGroupId?.toGroupId(),
+            id = contest?.id ?: "contest",
+            formalName = contest?.let { it.formalName ?: it.name } ?: "Unknown",
+            logo = contest?.logo?.mapNotNull { it.toApi() } ?: emptyList(),
+            banner = contest?.banner?.mapNotNull { it.toApi() } ?: emptyList(),
+            location = contest?.location?.toApi(),
         )
 
     private inline fun <reified T: ObjectWithId> putInSet(set: MutableMap<String, T>, id: String, data: T?) {
@@ -429,6 +465,9 @@ internal class ClicsModel {
         contestTime,
         teamIds?.map { it.toTeamId() } ?: emptyList(),
         submissionIds?.map { it.toRunId() } ?: emptyList(),
+        tags = tags,
+        problemIds = problemIds?.map { it.toProblemId() } ?: emptyList(),
+        sourceId = sourceId?.toPersonId(),
     )
 
     private suspend fun processState(state: State?) {

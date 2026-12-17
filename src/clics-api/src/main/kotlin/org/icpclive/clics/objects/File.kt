@@ -12,5 +12,5 @@ public data class File(
     public val height: Int? = null,
     @SinceClics(FeedVersion.`2022_07`) public val filename: String? = null,
     @SinceClics(FeedVersion.`2022_07`) public val hash: String? = null,
-    @SinceClics(FeedVersion.`2026_01`) public val tag: List<String> = emptyList(),
+    @SinceClics(FeedVersion.`2026_01`) @AlternativeJsonNames("tag") public val tags: List<String> = emptyList(),
 )

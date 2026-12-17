@@ -20,6 +20,11 @@ export interface ContestInfo {
   persons: PersonInfo[];
   accounts: AccountInfo[];
   mainScoreboardGroupId?: GroupId | null;
+  id: string;
+  formalName: string;
+  logo: MediaType[];
+  banner: MediaType[];
+  location?: Location | null;
 }
 
 export type ContestStatus =
@@ -48,6 +53,7 @@ export namespace ContestStatus {
     finishAtUnixMs: number;
     finalizedAtUnixMs: number;
     frozenAtUnixMs?: number | null;
+    thawedAtUnixMs?: number | null;
   }
   
   export interface over {
@@ -55,6 +61,7 @@ export namespace ContestStatus {
     startedAtUnixMs: number;
     finishAtUnixMs: number;
     frozenAtUnixMs?: number | null;
+    thawedAtUnixMs?: number | null;
   }
   
   export interface running {
@@ -116,6 +123,11 @@ export namespace ProblemColorPolicy {
 
 export type GroupId = string;
 
+export interface Location {
+  latitude?: number | null;
+  longitude?: number | null;
+}
+
 export interface ProblemInfo {
   id: ProblemId;
   letter: string;
@@ -144,6 +156,8 @@ export interface TeamInfo {
   customFields: { [key: string]: string };
   reactionVideoTemplate: MediaType[] | null;
   sourceTemplate: MediaType[] | null;
+  location?: TeamLocation | null;
+  icpcId?: string | null;
 }
 
 export interface GroupInfo {
@@ -151,6 +165,9 @@ export interface GroupInfo {
   displayName: string;
   isHidden: boolean;
   isOutOfContest: boolean;
+  icpcId?: string | null;
+  type?: string | null;
+  location?: Location | null;
 }
 
 export interface OrganizationInfo {
@@ -163,6 +180,9 @@ export interface OrganizationInfo {
   countrySubdivision?: string | null;
   countrySubdivisionFlag?: MediaType[];
   customFields: { [key: string]: string };
+  url?: string | null;
+  location?: Location | null;
+  icpcId?: string | null;
 }
 
 export interface LanguageInfo {
@@ -199,67 +219,6 @@ export interface AccountInfo {
   name?: string | null;
   teamId?: TeamId | null;
   personId?: PersonId | null;
-}
-
-export type ProblemId = string;
-
-export enum ScoreMergeMode {
-  MAX_PER_GROUP = "MAX_PER_GROUP",
-  MAX_TOTAL = "MAX_TOTAL",
-  LAST = "LAST",
-  LAST_OK = "LAST_OK",
-  SUM = "SUM",
-}
-
-export type FtsMode =
-  | FtsMode.auto
-  | FtsMode.custom
-  | FtsMode.hidden;
-
-export namespace FtsMode {
-  export enum Type {
-    auto = "auto",
-    custom = "custom",
-    hidden = "hidden",
-  }
-  
-  export interface auto {
-    type: FtsMode.Type.auto;
-  }
-  
-  export interface custom {
-    type: FtsMode.Type.custom;
-    runId: RunId;
-  }
-  
-  export interface hidden {
-    type: FtsMode.Type.hidden;
-  }
-}
-
-export type TeamId = string;
-
-export type OrganizationId = string;
-
-export type LanguageId = string;
-
-export type PersonId = string;
-
-export type AccountId = string;
-
-export type RunId = string;
-
-export enum TeamMediaType {
-  camera = "camera",
-  screen = "screen",
-  record = "record",
-  photo = "photo",
-  reactionVideo = "reactionVideo",
-  achievement = "achievement",
-  audio = "audio",
-  backup = "backup",
-  keylog = "keylog",
-  toolData = "toolData",
 }
 
 export type MediaType =
@@ -390,6 +349,73 @@ export namespace MediaType {
     hash?: string | null;
     mime?: string | null;
   }
+}
+
+export type ProblemId = string;
+
+export enum ScoreMergeMode {
+  MAX_PER_GROUP = "MAX_PER_GROUP",
+  MAX_TOTAL = "MAX_TOTAL",
+  LAST = "LAST",
+  LAST_OK = "LAST_OK",
+  SUM = "SUM",
+}
+
+export type FtsMode =
+  | FtsMode.auto
+  | FtsMode.custom
+  | FtsMode.hidden;
+
+export namespace FtsMode {
+  export enum Type {
+    auto = "auto",
+    custom = "custom",
+    hidden = "hidden",
+  }
+  
+  export interface auto {
+    type: FtsMode.Type.auto;
+  }
+  
+  export interface custom {
+    type: FtsMode.Type.custom;
+    runId: RunId;
+  }
+  
+  export interface hidden {
+    type: FtsMode.Type.hidden;
+  }
+}
+
+export type TeamId = string;
+
+export type OrganizationId = string;
+
+export interface TeamLocation {
+  x?: number | null;
+  y?: number | null;
+  rotation?: number | null;
+}
+
+export type LanguageId = string;
+
+export type PersonId = string;
+
+export type AccountId = string;
+
+export type RunId = string;
+
+export enum TeamMediaType {
+  camera = "camera",
+  screen = "screen",
+  record = "record",
+  photo = "photo",
+  reactionVideo = "reactionVideo",
+  achievement = "achievement",
+  audio = "audio",
+  backup = "backup",
+  keylog = "keylog",
+  toolData = "toolData",
 }
 
 export interface RankBasedAward {

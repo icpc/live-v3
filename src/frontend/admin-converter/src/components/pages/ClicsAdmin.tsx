@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
     Typography,
     List,
@@ -24,8 +24,35 @@ const FEED_VERSIONS = [
 
 export function ClicsAdmin() {
     const [version, setVersion] = useState("2023_06/");
+    const [contestId, setContestId] = useState<string | null>(null);
 
     const prefix = `/clics/${version}api`;
+
+    // The contest endpoints live under the contest's own id, which only the feed knows.
+    useEffect(() => {
+        let cancelled = false;
+        setContestId(null);
+        fetch(`${prefix}/contests`)
+            .then((response) => (response.ok ? response.json() : null))
+            .then((contests) => {
+                if (!cancelled) {
+                    setContestId(contests?.[0]?.id ?? null);
+                }
+            })
+            .catch(() => {
+                if (!cancelled) {
+                    setContestId(null);
+                }
+            });
+        return () => {
+            cancelled = true;
+        };
+    }, [prefix]);
+
+    const contestPrefix =
+        contestId === null
+            ? null
+            : `${prefix}/contests/${encodeURIComponent(contestId)}`;
 
     return (
         <Container maxWidth="md" sx={{ mt: 4 }}>
@@ -70,22 +97,36 @@ export function ClicsAdmin() {
                     <ListItem disablePadding>
                         <ListItemButton
                             component="a"
-                            href={`${prefix}/contests/contest`}
+                            href={contestPrefix ?? undefined}
+                            disabled={contestPrefix === null}
                         >
                             <ListItemText
                                 primary="Clics contest API root"
-                                secondary="Direct access to contest data"
+                                secondary={
+                                    contestPrefix === null
+                                        ? "Waiting for the contest id"
+                                        : `Direct access to contest data (${contestId})`
+                                }
                             />
                         </ListItemButton>
                     </ListItem>
                     <ListItem disablePadding>
                         <ListItemButton
                             component="a"
-                            href={`${prefix}/contests/contest/event-feed`}
+                            href={
+                                contestPrefix === null
+                                    ? undefined
+                                    : `${contestPrefix}/event-feed`
+                            }
+                            disabled={contestPrefix === null}
                         >
                             <ListItemText
                                 primary="Clics event feed"
-                                secondary="Real-time event stream"
+                                secondary={
+                                    contestPrefix === null
+                                        ? "Waiting for the contest id"
+                                        : "Real-time event stream"
+                                }
                             />
                         </ListItemButton>
                     </ListItem>

@@ -27,7 +27,7 @@ class IcpcCsvExporter : SingleFileExporter(
         "institution"
     )
 
-    fun TeamInfo.icpcId() = customFields["icpc_id"] ?: id.value
+    fun TeamInfo.icpcId() = icpcId ?: id.value
 
     override fun format(state: ContestStateWithScoreboard): String {
         val info = state.state.infoAfterEvent!!

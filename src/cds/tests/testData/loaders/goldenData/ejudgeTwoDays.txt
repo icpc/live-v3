@@ -7148,7 +7148,11 @@
         },
         "customFields": {},
         "persons": [],
-        "accounts": []
+        "accounts": [],
+        "id": "contest",
+        "formalName": "Заключительный этап Открытой олимпиады 2022-23, день 2",
+        "logo": [],
+        "banner": []
     },
     "runs": [
         {

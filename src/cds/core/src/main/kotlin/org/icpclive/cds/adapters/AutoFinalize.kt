@@ -22,7 +22,8 @@ public fun Flow<ContestUpdate>.autoFinalize(progress: suspend (ContestStatus?, I
                     startedAt = status.startedAt,
                     finishedAt = status.finishedAt,
                     finalizedAt = status.finishedAt,
-                    frozenAt = status.frozenAt
+                    frozenAt = status.frozenAt,
+                    thawedAt = status.thawedAt
                 )
             )))
             logger.info { "Contest finished. Finalizing. Found ${it.runs[true]?.size} total runs" }

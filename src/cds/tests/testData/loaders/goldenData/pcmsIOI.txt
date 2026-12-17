@@ -5070,7 +5070,11 @@
         },
         "customFields": {},
         "persons": [],
-        "accounts": []
+        "accounts": [],
+        "id": "contest",
+        "formalName": "XXXV Всероссийская олимпиада школьников по информатике, Второй тур",
+        "logo": [],
+        "banner": []
     },
     "runs": [
         {

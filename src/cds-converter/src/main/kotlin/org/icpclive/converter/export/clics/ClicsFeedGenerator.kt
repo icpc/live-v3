@@ -11,9 +11,13 @@ import org.icpclive.clics.Url
 import org.icpclive.clics.events.*
 import org.icpclive.clics.objects.*
 import org.icpclive.clics.objects.Award
+import org.icpclive.clics.objects.Location
 import org.icpclive.clics.objects.ScoreboardRow
+import org.icpclive.clics.objects.TeamLocation
 import org.icpclive.clics.withQueryParams
 import kotlin.collections.map
+import org.icpclive.cds.api.Location as ApiLocation
+import org.icpclive.cds.api.TeamLocation as ApiTeamLocation
 
 data class EventWithOldValue(val event: Event, val oldValue: Any?)
 
@@ -58,6 +62,10 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
     private val CommentaryMessageId.sanitizedValue get() = sanitize(value)
     private val AccountId.sanitizedValue get() = sanitize(value)
 
+    private fun ApiLocation.toClicsLocation() = Location(latitude = latitude, longitude = longitude)
+
+    private fun ApiTeamLocation.toClicsLocation() = TeamLocation(x = x, y = y, rotation = rotation)
+
     private fun ProblemInfo.toClicsProblem() = Problem(
         id = id.sanitizedValue,
         ordinal = ordinal,
@@ -71,6 +79,9 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
     private fun GroupInfo.toClicsGroup() = Group(
         id = id.sanitizedValue,
         name = displayName,
+        icpcId = icpcId,
+        type = type,
+        location = location?.toClicsLocation(),
     )
 
     private fun OrganizationInfo.toClicsOrg() = Organization(
@@ -82,10 +93,12 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         countryFlag = countryFlag.mapNotNull { it.toClicsMedia() },
         countrySubdivision = countrySubdivision,
         countrySubdivisionFlag = countrySubdivisionFlag.mapNotNull { it.toClicsMedia() },
-        icpcId = customFields["icpc_id"],
+        icpcId = icpcId,
         twitterAccount = customFields["clicsTwitterAccount"],
         twitterHashtag = customFields["clicsTwitterHashtag"],
-        customFields = customFields - setOf("icpc_id", "clicsTwitterAccount", "clicsTwitterHashtag"),
+        customFields = customFields - setOf("clicsTwitterAccount", "clicsTwitterHashtag"),
+        url = url,
+        location = location?.toClicsLocation(),
     )
 
     private fun LanguageInfo.toClicsLang() = Language(
@@ -123,24 +136,25 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         message = message,
         tags = tags,
         teamIds = teamIds.map { it.sanitizedValue },
-        problemIds = runIds.map { it.sanitizedValue },
-        submissionIds = emptyList(),
+        problemIds = problemIds.map { it.sanitizedValue },
+        submissionIds = runIds.map { it.sanitizedValue },
+        sourceId = sourceId?.sanitizedValue,
     )
 
 
     private fun MediaType.toClicsMedia(): File? {
         return when (this) {
             is MediaType.Object -> null
-            is MediaType.Image -> File(mime ?: "image", Url(url), width = width, height = height, filename = filename, tag = tags, hash = hash)
-            is MediaType.Video -> File(mime ?: "video", Url(url), filename = filename, tag = tags, hash = hash)
-            is MediaType.Audio -> File(mime ?: "audio", Url(url), filename = filename, tag = tags, hash = hash)
-            is MediaType.Text -> File(mime ?: "text/plain", Url(url), filename = filename, tag = tags, hash = hash)
-            is MediaType.ZipArchive -> File(mime ?: "application/zip", Url(url), filename = filename, tag = tags, hash = hash)
-            is MediaType.M2tsVideo -> File(mime ?: "video/m2ts", Url(url), filename = filename, tag = tags, hash = hash)
-            is MediaType.HLSVideo -> File(mime ?: "application/vnd.apple.mpegurl", Url(url), filename = filename, tag = tags, hash = hash)
+            is MediaType.Image -> File(mime ?: "image", Url(url), width = width, height = height, filename = filename, tags = tags, hash = hash)
+            is MediaType.Video -> File(mime ?: "video", Url(url), filename = filename, tags = tags, hash = hash)
+            is MediaType.Audio -> File(mime ?: "audio", Url(url), filename = filename, tags = tags, hash = hash)
+            is MediaType.Text -> File(mime ?: "text/plain", Url(url), filename = filename, tags = tags, hash = hash)
+            is MediaType.ZipArchive -> File(mime ?: "application/zip", Url(url), filename = filename, tags = tags, hash = hash)
+            is MediaType.M2tsVideo -> File(mime ?: "video/m2ts", Url(url), filename = filename, tags = tags, hash = hash)
+            is MediaType.HLSVideo -> File(mime ?: "application/vnd.apple.mpegurl", Url(url), filename = filename, tags = tags, hash = hash)
             is MediaType.WebRTCGrabberConnection -> File(
                 mime ?: "application/vnd.webrtc-grabber.stream",
-                Url(this.url).withQueryParams("peerName" to peerName, "streamType" to streamType, "credential" to (credential ?: "")), filename = filename, tag = tags, hash = hash
+                Url(this.url).withQueryParams("peerName" to peerName, "streamType" to streamType, "credential" to (credential ?: "")), filename = filename, tags = tags, hash = hash
             )
 
             is MediaType.WebRTCProxyConnection -> null
@@ -150,7 +164,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
     private fun TeamInfo.toClicsTeam() = Team(
         id = id.sanitizedValue,
         label = customFields["label"] ?: id.sanitizedValue,
-        icpcId = customFields["icpc_id"],
+        icpcId = icpcId,
         name = fullName,
         displayName = displayName,
         groupIds = groups.map { it.sanitizedValue },
@@ -163,7 +177,8 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         backup = medias[TeamMediaType.BACKUP]?.mapNotNull { it.toClicsMedia() }.orEmpty(),
         keyLog = medias[TeamMediaType.KEYLOG]?.mapNotNull { it.toClicsMedia() }.orEmpty(),
         toolData = medias[TeamMediaType.TOOL_DATA]?.mapNotNull { it.toClicsMedia() }.orEmpty(),
-        customFields = customFields - setOf("label", "icpc_id"),
+        customFields = customFields - setOf("label"),
+        location = location?.toClicsLocation(),
     )
 
     private fun Verdict.toJudgmentType() = when (this) {
@@ -206,9 +221,9 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
     }
 
     private fun getContest(info: ContestInfo) = Contest(
-        id = "contest",
+        id = info.id,
         name = info.name,
-        formalName = info.name,
+        formalName = info.formalName,
         startTime = info.startTime,
         countdownPauseTime = (info.status as? ContestStatus.BEFORE)?.holdTime,
         duration = info.contestLength,
@@ -220,6 +235,9 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         penaltyTime = info.penaltyPerWrongAttempt,
         mainScoreboardGroupId = info.mainScoreboardGroupId?.value,
         customFields = info.customFields,
+        logo = info.logo.mapNotNull { it.toClicsMedia() },
+        banner = info.banner.mapNotNull { it.toClicsMedia() },
+        location = info.location?.toClicsLocation(),
     )
 
     private suspend fun <T: ObjectWithId> FlowCollector<EventProducer>.diffAt(
@@ -285,7 +303,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
             frozen = status.frozenAt,
             started = status.startedAt,
             finalized = null,
-            thawed = null,
+            thawed = status.thawedAt,
             endOfUpdates = null
         )
         is ContestStatus.FINALIZED -> State(
@@ -293,7 +311,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
             frozen = status.frozenAt,
             started = status.startedAt,
             finalized = status.finalizedAt,
-            thawed = null,
+            thawed = status.thawedAt,
             endOfUpdates = status.finalizedAt
         )
     }
