@@ -183,11 +183,11 @@ public open class CdsCommandLineOptions : OptionGroup("CDS options") {
             }
         }
         val customFields = fileContentFlow(customFieldsCsvPath, noData = emptyList()) {
-            val parsed = parseCsv(customFieldsCsvPath, it, "team_id")
+            val parsed = parseCsv(customFieldsCsvPath, it, setOf("team_id", "teamId"))
             listOf(TuningRule.fromTeamFields(parsed))
         }
         val orgCustomFields = fileContentFlow(orgCustomFieldsCsvPath, noData = emptyList()) {
-            val parsed = parseCsv(orgCustomFieldsCsvPath, it, "org_id")
+            val parsed = parseCsv(orgCustomFieldsCsvPath, it, setOf("org_id", "orgId", "organization_id", "organizationId"))
             listOf(TuningRule.fromOrganizationFields(parsed))
         }
         val persons = fileJsonContentFlow<List<PersonInfo>>(personsJsonPath, noData = emptyList())
@@ -215,7 +215,7 @@ public open class CdsCommandLineOptions : OptionGroup("CDS options") {
     private fun parseCsv(
         path: Path,
         input: InputStream,
-        idHeaderName: String,
+        idHeaderName: Set<String>,
     ): Map<String, Map<String, String>> {
         val parser = CSVParser.parse(input.reader(), CSVFormat.EXCEL.builder().setHeader().setSkipHeaderRecord(true).get())
         val names = parser.headerNames
@@ -223,12 +223,13 @@ public open class CdsCommandLineOptions : OptionGroup("CDS options") {
             log.warning { "Ignoring malformed ${path.name}: empty file" }
             return emptyMap()
         }
-        if (names[0] != idHeaderName) {
-            log.warning { "Ignoring malformed ${path.name}: first column should be ${idHeaderName}" }
+        val idIndex = names.indexOfFirst { it in idHeaderName }
+        if (idIndex == -1) {
+            log.warning { "Ignoring malformed ${path.name}: first column should have one of following columns: ${idHeaderName}" }
             return emptyMap()
         }
         return parser.records.associate { record ->
-            record[0] to names.zip(record).drop(1).associate { it.first!! to it.second!! }
+            record[idIndex] to names.zip(record).filterIndexed { index, _ -> index != idIndex  }.associate { it.first!! to it.second!! }
         }
     }
 
