@@ -21,7 +21,8 @@ public data class Team(
     public val keyLog: List<File> = emptyList(),
     public val toolData: List<File> = emptyList(),
     public val audio: List<File> = emptyList(),
-    public val location: TeamLocation? = null
+    public val location: TeamLocation? = null,
+    @JsonName("icpclive:custom_fields") public val customFields: Map<String, String> = emptyMap()
 ): ObjectWithId
 
 @SinceClics(FeedVersion.`2020_03`)

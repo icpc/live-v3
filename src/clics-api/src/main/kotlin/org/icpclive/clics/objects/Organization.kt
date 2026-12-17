@@ -17,5 +17,6 @@ public data class Organization(
     public val twitterHashtag: String? = null,
     @SinceClics(FeedVersion.`2023_06`) public val twitterAccount: String? = null,
     public val location: Location? = null,
-    public val logo: List<File> = emptyList()
+    public val logo: List<File> = emptyList(),
+    @JsonName("icpclive:custom_fields") public val customFields: Map<String, String> = emptyMap()
 ): ObjectWithId

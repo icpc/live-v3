@@ -20,5 +20,6 @@ public data class Contest(
     public val banner: List<File> = emptyList(),
     public val logo: List<File> = emptyList(),
     @InlinedBefore(FeedVersion.`2023_06`, "location.") public val location: Location? = null,
-    @SinceClics(FeedVersion.`2026_01`) public val mainScoreboardGroupId: String? = null
+    @SinceClics(FeedVersion.`2026_01`) public val mainScoreboardGroupId: String? = null,
+    @JsonName("icpclive:custom_fields") public val customFields: Map<String, String> = emptyMap()
 ): ObjectWithId

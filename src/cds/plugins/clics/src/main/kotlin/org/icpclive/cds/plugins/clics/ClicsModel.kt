@@ -152,6 +152,7 @@ internal class ClicsModel {
             organizationId = organizationId?.toOrganizationId(),
             isOutOfContest = contest?.mainScoreboardGroupId != null && contest?.mainScoreboardGroupId !in groupIds,
             customFields = buildMap {
+                putAll(customFields)
                 put("clicsTeamFullName", name)
                 put("clicsTeamDisplayName", displayName ?: name)
                 label?.let { put("label", it) }
@@ -210,6 +211,7 @@ internal class ClicsModel {
         countrySubdivision = countrySubdivision,
         countrySubdivisionFlag = countrySubdivisionFlag.mapNotNull { it.toApi() },
         customFields = buildMap {
+            putAll(customFields)
             twitterHashtag?.let { put("clicsTwitterHashtag", it) }
             twitterAccount?.let { put("clicsTwitterAccount", it) }
             icpcId?.let { put("icpc_id", it) }
@@ -288,7 +290,8 @@ internal class ClicsModel {
             languagesList = languages.values.map { it.toApi() },
             personsList = persons.values.map { it.toApi() },
             accountsList = accounts.values.map { it.toApi() },
-            cdsSupportsFinalization = true
+            cdsSupportsFinalization = true,
+            customFields = contest?.customFields ?: emptyMap()
         )
 
     private inline fun <reified T: ObjectWithId> putInSet(set: MutableMap<String, T>, id: String, data: T?) {

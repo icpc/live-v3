@@ -128,6 +128,10 @@ class FeedVersionsProcessor(private val generator: CodeGenerator, val logger: KS
         return declaration.qualifiedName?.asString() == "kotlin.collections.List"
     }
 
+    private fun KSType.isMap() : Boolean {
+        return declaration.qualifiedName?.asString() == "kotlin.collections.Map"
+    }
+
     @OptIn(KspExperimental::class)
     private fun generateVersionObjectSerializer(feedVersion: FeedVersion, obj: ObjectDescription) {
         fun KSPropertyDeclaration.hiddenIn(feedVersion: FeedVersion) =
@@ -143,6 +147,7 @@ class FeedVersionsProcessor(private val generator: CodeGenerator, val logger: KS
                 return when {
                     type.isMarkedNullable -> ""
                     type.isList() -> " ?: emptyList()"
+                    type.isMap() -> " ?: emptyMap()"
                     else -> error("Unexpected optional type: ${type.render(null)} for ${qualifiedName?.asString()}")
                 }
             }
@@ -231,6 +236,10 @@ class FeedVersionsProcessor(private val generator: CodeGenerator, val logger: KS
                             "org.icpclive.clics.time.DurationSerializer"
                         }
                     }
+                    Map::class.qualifiedName -> {
+                        val [keyType, valueType] = type.arguments.map { it.type!!.resolve() }
+                        "kotlinx.serialization.builtins.MapSerializer(" + getSerializer(keyType, annotated) + ", " + getSerializer(valueType, annotated) + ")"
+                    }
                     List::class.qualifiedName -> {
                        val singleBefore = annotated.getAnnotationsByType(SingleBefore::class).singleOrNull()
                        val listType = type.arguments.single().type!!.resolve()
@@ -262,7 +271,15 @@ class FeedVersionsProcessor(private val generator: CodeGenerator, val logger: KS
                 withCodeBlock("override fun serialize(encoder: Encoder, value: org.icpclive.clics.objects.${obj.simpleName})") {
                     withCodeBlock("encoder.encodeStructure(descriptor)") {
                         for ([index, i] in serialProperties.withIndex()) {
-                            +"encode${if (i.type.isMarkedNullable) "Nullable" else ""}SerializableElement(descriptor, $index, ${i.name}SerializerCache, value.${i.accessName + if (i.type.isList() && i.accessName.contains("?")) " ?: emptyList()" else ""})"
+                            val encode = "encode${if (i.type.isMarkedNullable) "Nullable" else ""}SerializableElement(descriptor, $index, ${i.name}SerializerCache, value.${i.accessName + if (i.type.isList() && i.accessName.contains("?")) " ?: emptyList()" else ""})"
+                            // Extension maps aren't a part of the spec, so don't clutter the feed with empty ones.
+                            if (i.type.isMap() && !i.mandatory) {
+                                withCodeBlock("if (value.${i.accessName}.isNotEmpty())") {
+                                    +encode
+                                }
+                            } else {
+                                +encode
+                            }
                         }
                     }
                 }
@@ -318,6 +335,7 @@ class FeedVersionsProcessor(private val generator: CodeGenerator, val logger: KS
         if (type.isMarkedNullable) return "null"
         return when (type.declaration.qualifiedName!!.asString()) {
             "kotlin.collections.List" -> "emptyList()"
+            "kotlin.collections.Map" -> "emptyMap()"
             else -> {
                 logger.error("Unknown default ${type.declaration.qualifiedName!!.asString()} for $name")
                 "TODO()"

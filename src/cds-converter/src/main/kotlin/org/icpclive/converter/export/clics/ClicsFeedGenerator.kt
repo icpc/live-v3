@@ -85,6 +85,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         icpcId = customFields["icpc_id"],
         twitterAccount = customFields["clicsTwitterAccount"],
         twitterHashtag = customFields["clicsTwitterHashtag"],
+        customFields = customFields - setOf("icpc_id", "clicsTwitterAccount", "clicsTwitterHashtag"),
     )
 
     private fun LanguageInfo.toClicsLang() = Language(
@@ -162,6 +163,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         backup = medias[TeamMediaType.BACKUP]?.mapNotNull { it.toClicsMedia() }.orEmpty(),
         keyLog = medias[TeamMediaType.KEYLOG]?.mapNotNull { it.toClicsMedia() }.orEmpty(),
         toolData = medias[TeamMediaType.TOOL_DATA]?.mapNotNull { it.toClicsMedia() }.orEmpty(),
+        customFields = customFields - setOf("label", "icpc_id"),
     )
 
     private fun Verdict.toJudgmentType() = when (this) {
@@ -216,7 +218,8 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
             ContestResultType.IOI -> "score"
         },
         penaltyTime = info.penaltyPerWrongAttempt,
-        mainScoreboardGroupId = info.mainScoreboardGroupId?.value
+        mainScoreboardGroupId = info.mainScoreboardGroupId?.value,
+        customFields = info.customFields,
     )
 
     private suspend fun <T: ObjectWithId> FlowCollector<EventProducer>.diffAt(

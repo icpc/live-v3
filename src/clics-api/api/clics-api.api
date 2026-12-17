@@ -450,14 +450,15 @@ public final class org/icpclive/clics/objects/Commentary : org/icpclive/clics/ob
 }
 
 public final class org/icpclive/clics/objects/Contest : org/icpclive/clics/objects/ObjectWithId {
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Duration;JLkotlin/time/Duration;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/time/Duration;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/Location;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Duration;JLkotlin/time/Duration;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/time/Duration;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/Location;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Duration;JLkotlin/time/Duration;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/time/Duration;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/Location;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Duration;JLkotlin/time/Duration;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/time/Duration;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/Location;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component10-FghU774 ()Lkotlin/time/Duration;
 	public final fun component11 ()Ljava/util/List;
 	public final fun component12 ()Ljava/util/List;
 	public final fun component13 ()Lorg/icpclive/clics/objects/Location;
 	public final fun component14 ()Ljava/lang/String;
+	public final fun component15 ()Ljava/util/Map;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Lkotlin/time/Instant;
@@ -466,11 +467,12 @@ public final class org/icpclive/clics/objects/Contest : org/icpclive/clics/objec
 	public final fun component7-FghU774 ()Lkotlin/time/Duration;
 	public final fun component8 ()Lkotlin/time/Instant;
 	public final fun component9 ()Ljava/lang/String;
-	public final fun copy-jme4--w (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Duration;JLkotlin/time/Duration;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/time/Duration;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/Location;Ljava/lang/String;)Lorg/icpclive/clics/objects/Contest;
-	public static synthetic fun copy-jme4--w$default (Lorg/icpclive/clics/objects/Contest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Duration;JLkotlin/time/Duration;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/time/Duration;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/Location;Ljava/lang/String;ILjava/lang/Object;)Lorg/icpclive/clics/objects/Contest;
+	public final fun copy-PgVA3aM (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Duration;JLkotlin/time/Duration;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/time/Duration;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/Location;Ljava/lang/String;Ljava/util/Map;)Lorg/icpclive/clics/objects/Contest;
+	public static synthetic fun copy-PgVA3aM$default (Lorg/icpclive/clics/objects/Contest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Duration;JLkotlin/time/Duration;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/time/Duration;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/Location;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lorg/icpclive/clics/objects/Contest;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBanner ()Ljava/util/List;
 	public final fun getCountdownPauseTime-FghU774 ()Lkotlin/time/Duration;
+	public final fun getCustomFields ()Ljava/util/Map;
 	public final fun getDuration-UwyO8pc ()J
 	public final fun getFormalName ()Ljava/lang/String;
 	public fun getId ()Ljava/lang/String;
@@ -635,13 +637,14 @@ public abstract interface class org/icpclive/clics/objects/ObjectWithId {
 }
 
 public final class org/icpclive/clics/objects/Organization : org/icpclive/clics/objects/ObjectWithId {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/clics/objects/Location;Ljava/util/List;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/clics/objects/Location;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/clics/objects/Location;Ljava/util/List;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/clics/objects/Location;Ljava/util/List;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component10 ()Ljava/lang/String;
 	public final fun component11 ()Ljava/lang/String;
 	public final fun component12 ()Lorg/icpclive/clics/objects/Location;
 	public final fun component13 ()Ljava/util/List;
+	public final fun component14 ()Ljava/util/Map;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
@@ -650,13 +653,14 @@ public final class org/icpclive/clics/objects/Organization : org/icpclive/clics/
 	public final fun component7 ()Ljava/lang/String;
 	public final fun component8 ()Ljava/util/List;
 	public final fun component9 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/clics/objects/Location;Ljava/util/List;)Lorg/icpclive/clics/objects/Organization;
-	public static synthetic fun copy$default (Lorg/icpclive/clics/objects/Organization;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/clics/objects/Location;Ljava/util/List;ILjava/lang/Object;)Lorg/icpclive/clics/objects/Organization;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/clics/objects/Location;Ljava/util/List;Ljava/util/Map;)Lorg/icpclive/clics/objects/Organization;
+	public static synthetic fun copy$default (Lorg/icpclive/clics/objects/Organization;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/clics/objects/Location;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Lorg/icpclive/clics/objects/Organization;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCountry ()Ljava/lang/String;
 	public final fun getCountryFlag ()Ljava/util/List;
 	public final fun getCountrySubdivision ()Ljava/lang/String;
 	public final fun getCountrySubdivisionFlag ()Ljava/util/List;
+	public final fun getCustomFields ()Ljava/util/Map;
 	public final fun getFormalName ()Ljava/lang/String;
 	public final fun getIcpcId ()Ljava/lang/String;
 	public fun getId ()Ljava/lang/String;
@@ -896,8 +900,8 @@ public final class org/icpclive/clics/objects/Submission : org/icpclive/clics/ob
 }
 
 public final class org/icpclive/clics/objects/Team : org/icpclive/clics/objects/ObjectWithId {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/TeamLocation;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/TeamLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/TeamLocation;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/TeamLocation;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component10 ()Ljava/util/List;
 	public final fun component11 ()Ljava/util/List;
@@ -907,6 +911,7 @@ public final class org/icpclive/clics/objects/Team : org/icpclive/clics/objects/
 	public final fun component15 ()Ljava/util/List;
 	public final fun component16 ()Ljava/util/List;
 	public final fun component17 ()Lorg/icpclive/clics/objects/TeamLocation;
+	public final fun component18 ()Ljava/util/Map;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
@@ -915,11 +920,12 @@ public final class org/icpclive/clics/objects/Team : org/icpclive/clics/objects/
 	public final fun component7 ()Ljava/lang/String;
 	public final fun component8 ()Ljava/lang/Boolean;
 	public final fun component9 ()Ljava/util/List;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/TeamLocation;)Lorg/icpclive/clics/objects/Team;
-	public static synthetic fun copy$default (Lorg/icpclive/clics/objects/Team;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/TeamLocation;ILjava/lang/Object;)Lorg/icpclive/clics/objects/Team;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/TeamLocation;Ljava/util/Map;)Lorg/icpclive/clics/objects/Team;
+	public static synthetic fun copy$default (Lorg/icpclive/clics/objects/Team;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/icpclive/clics/objects/TeamLocation;Ljava/util/Map;ILjava/lang/Object;)Lorg/icpclive/clics/objects/Team;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAudio ()Ljava/util/List;
 	public final fun getBackup ()Ljava/util/List;
+	public final fun getCustomFields ()Ljava/util/Map;
 	public final fun getDesktop ()Ljava/util/List;
 	public final fun getDisplayName ()Ljava/lang/String;
 	public final fun getGroupIds ()Ljava/util/List;
