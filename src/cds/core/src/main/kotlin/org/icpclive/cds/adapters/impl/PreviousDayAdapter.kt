@@ -18,7 +18,7 @@ internal fun addPreviousDays(flow: Flow<ContestUpdate>, previousDays: List<Conte
 
     fun problemId(day: Int, id: ProblemId) = "d${day + 1}.${id.value}".toProblemId()
 
-    for ((index, state) in previousDays.withIndex()) {
+    for ([index, state] in previousDays.withIndex()) {
         val info = state.infoAfterEvent!!
         for (problem in info.problemList.sortedBy { it.ordinal }) {
             allProblems.add(

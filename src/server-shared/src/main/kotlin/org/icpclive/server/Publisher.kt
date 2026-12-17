@@ -25,7 +25,7 @@ public class Publisher : OptionGroup("publisher") {
         val (a, b) = it.split(":")
         a to Path(b).absolute()
     }.multiple(required = true).validate {
-        for ((_, p) in it) {
+        for ([_, p] in it) {
             require(p.parent.exists()) { "Directory ${p.parent} does not exist" }
         }
     }
@@ -41,7 +41,7 @@ public fun Application.startPublisher(config: Publisher) {
     launch(CoroutineName("publisher")) {
         while (true) {
             delay(config.interval)
-            for ((q, p) in config.paths) {
+            for ([q, p] in config.paths) {
                 val client = HttpClient {
                     defaultRequest {
                         host = "0.0.0.0"

@@ -130,7 +130,7 @@ internal class MergedDataSource(private val settings: MergerSettings) : ContestD
         }
         val lastContestInfos = arrayOfNulls<ContestInfo>(flows.size)
         return flows.merge().transform {
-            val (index, update) = it
+            val [index, update] = it
             when (update) {
                 is InfoUpdate -> {
                     lastContestInfos[index] = update.newInfo

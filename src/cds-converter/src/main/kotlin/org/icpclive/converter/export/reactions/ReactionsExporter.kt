@@ -184,7 +184,7 @@ private fun ContestInfo.toShortContestInfo() = ShortContestInfo(
 )
 
 private fun RunInfo.toShortRun(state: ContestStateWithScoreboard): ShortRun {
-    val (verdict, isAccepted, isFirstToSolve) = when (val result = result) {
+    val [verdict, isAccepted, isFirstToSolve] = when (val result = result) {
         is RunResult.ICPC -> Triple(result.verdict.shortName, result.verdict.isAccepted, result.isFirstToSolveRun)
         is RunResult.IOI -> Triple(result.wrongVerdict?.shortName ?: result.score.toString(), result.wrongVerdict == null, result.isFirstBestRun)
         is RunResult.InProgress -> Triple("IN_PROGRESS", false, false)

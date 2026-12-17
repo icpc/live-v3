@@ -146,7 +146,7 @@ public class TemplateSubstitutionBuilder @PublishedApi internal constructor() {
                 val match = runCatchingIfNotCancellation {
                     regex.matchEntire(fromValue)
                 }.getOrNullAndWarn(regex, fromValue, null) ?: continue
-                for ((index, group) in match.groupValues.withIndex().drop(1)) {
+                for ([index, group] in match.groupValues.withIndex().drop(1)) {
                     put("$index", group)
                 }
                 for ((key, value) in extras) {

@@ -81,7 +81,7 @@ abstract class DumpTextFileCommand(
         val data = runBlocking {
             val waitProgress = MutableStateFlow<Pair<ContestStatus, Int>?>(null)
             val logJob = launch {
-                waitProgress.filterNotNull().debounce(1.seconds).collect { (status, count) ->
+                waitProgress.filterNotNull().debounce(1.seconds).collect { [status, count] ->
                     logger.info { "Waiting for contest to become Finalized. Current status is ${status}. $count runs are still in progress." }
                 }
             }

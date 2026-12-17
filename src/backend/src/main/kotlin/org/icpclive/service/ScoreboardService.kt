@@ -13,7 +13,7 @@ class ScoreboardService(
     private val setScoreboardDiffs: (OptimismLevel, Flow<ScoreboardDiff>) -> Unit,
 ) : Service {
     private fun setUp(level: OptimismLevel, flow: Flow<ContestStateWithScoreboard>) {
-        setScoreboardDiffs(level, flow.withIndex().filter { it.index == 0 || it.value.isAffectingScoreboard() }.map { (index, it) -> it.toScoreboardDiff(snapshot = index == 0) })
+        setScoreboardDiffs(level, flow.withIndex().filter { it.index == 0 || it.value.isAffectingScoreboard() }.map { [index, it] -> it.toScoreboardDiff(snapshot = index == 0) })
     }
 
     private fun ContestStateWithScoreboard.isAffectingScoreboard() : Boolean {

@@ -11,7 +11,7 @@ public fun Url.withQueryParams( vararg params: Pair<String, String>): Url {
     val uri = URI(value)
     val existingQuery = uri.rawQuery ?: ""
 
-    val newParams = params.joinToString("&") { (key, value) ->
+    val newParams = params.joinToString("&") { [key, value] ->
         "${URLEncoder.encode(key, "UTF-8")}=${URLEncoder.encode(value, "UTF-8")}"
     }
 

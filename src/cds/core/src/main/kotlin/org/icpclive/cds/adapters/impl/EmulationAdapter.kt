@@ -94,7 +94,7 @@ internal fun toEmulationFlow(flow: Flow<ContestUpdate>, emulationSettings: Emula
 
 
 private fun <T> Flow<Pair<Instant, T>>.toTimedFlow(): Flow<T> {
-    return map { (nextEventTime, item) ->
+    return map { [nextEventTime, item] ->
         delay(nextEventTime - Clock.System.now())
         item
     }

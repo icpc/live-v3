@@ -37,7 +37,7 @@ internal abstract class ICPCScoreboardCalculator(info: ContestInfo) : AbstractSc
         val runsByProblem = runs.filterNot { it.isHidden }.groupBy { it.problemId }
         val problemResults = info.scoreboardProblems.map { problem ->
             val problemRuns = runsByProblem.getOrElse(problem.id) { emptyList() }
-            val (runsBeforeFirstOk, okRun) = info.run {
+            val [runsBeforeFirstOk, okRun] = info.run {
                 val okRunIndex = problemRuns
                     .withIndex()
                     .indexOfFirst { this@ICPCScoreboardCalculator.isAccepted(it.value, it.index, problemRuns.size) }

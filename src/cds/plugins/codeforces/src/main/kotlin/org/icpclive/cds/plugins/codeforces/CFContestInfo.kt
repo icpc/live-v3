@@ -40,7 +40,7 @@ internal class CFContestInfo {
         this.cfStandings = standings
         updateContestInfo(standings.contest)
         problems.clear()
-        for ((id, problem) in standings.problems.withIndex()) {
+        for ([id, problem] in standings.problems.withIndex()) {
             val problemInfo = ProblemInfo(
                 id = problem.index.toProblemId(),
                 displayName = if (contestType == CFContestType.BLITZ) problem.points!!.toInt().toString() else problem.index,

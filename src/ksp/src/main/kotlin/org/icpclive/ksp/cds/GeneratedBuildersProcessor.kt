@@ -115,7 +115,7 @@ class GeneratedBuildersProcessor(private val generator: CodeGenerator, val logge
                 fileName = className
             ) {
                 val allProperties = iface.getAllProperties().filter { it.isOpen() || it.isAbstract() }.toList()
-                val (abstractMembers, nonAbstractMembers) = allProperties.partition { it.isAbstract() }
+                val [abstractMembers, nonAbstractMembers] = allProperties.partition { it.isAbstract() }
                 val notNullAbstractMembers = abstractMembers.filterNot { it.type.resolve().isMarkedNullable }
                 val classSerialName = iface.getAnnotationsByType(Builder::class).single().name.takeUnless { it.isEmpty() } ?: ifaceName
 

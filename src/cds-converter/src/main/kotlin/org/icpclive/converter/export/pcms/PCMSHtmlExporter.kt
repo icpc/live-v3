@@ -101,7 +101,7 @@ class PCMSHtmlExporter : SingleFileExporter(
         fun row(header: String, block: (List<RunInfo>, List<RunInfo>) -> String) = tr {
             td {}
             td { +header }
-            for ((r1, r2) in okRuns.zip(nokRuns)) {
+            for ([r1, r2] in okRuns.zip(nokRuns)) {
                 td { +block(r1, r2) }
             }
         }
@@ -180,7 +180,7 @@ class PCMSHtmlExporter : SingleFileExporter(
                                         var currentProblemNum = Double.NaN
                                         var problemColorParity = 1
                                         var rowParity = 0
-                                        for ((teamId, rank) in ranking.order.zip(ranking.ranks)) {
+                                        for ([teamId, rank] in ranking.order.zip(ranking.ranks)) {
                                             val r = state.scoreboardRowAfter(teamId)
                                             rowParity = 1 - rowParity
                                             if (currentProblemNum != r.totalScore) {

@@ -91,7 +91,7 @@ internal fun calculateScoreDifferences(flow: Flow<ContestUpdate>): Flow<ContestU
         }
         val bestIndex = results.indexOfLast { (it as? RunResult.IOI)?.difference != null && it.difference > 0 }
 
-        runs.zip(results).mapIndexed { index, (run, result) ->
+        runs.zip(results).mapIndexed { index, [run, result] ->
             if (index == bestIndex)
                 run.copy(result = (result as RunResult.IOI).copy(isFirstBestTeamRun = true))
             else

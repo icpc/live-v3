@@ -76,7 +76,7 @@ abstract class ManagerWithEvents<T : TypeWithId, E>(
             var subscriptionTimer = 0L
             flowWrite
                 .onSubscription {
-                    val (timer, widgets) = getSubscribeEvents()
+                    val [timer, widgets] = getSubscribeEvents()
                     subscriptionTimer = timer
                     emit(timer to createSnapshotEvent(widgets))
                 }

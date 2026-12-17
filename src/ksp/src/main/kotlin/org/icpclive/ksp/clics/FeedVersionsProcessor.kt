@@ -41,7 +41,7 @@ class FeedVersionsProcessor(private val generator: CodeGenerator, val logger: KS
     @OptIn(KspExperimental::class)
     override fun process(resolver: Resolver): List<KSAnnotated> {
         val ifaces = resolver.getSymbolsWithAnnotation(SinceClics::class.qualifiedName!!).filterIsInstance<KSClassDeclaration>()
-        val (toProcess, ret) = ifaces.partition { it.validate(apiFeatures = apiFeatures) }
+        val [toProcess, ret] = ifaces.partition { it.validate(apiFeatures = apiFeatures) }
 
         files.addAll(toProcess.map { it.containingFile!! })
 
@@ -261,7 +261,7 @@ class FeedVersionsProcessor(private val generator: CodeGenerator, val logger: KS
                 }
                 withCodeBlock("override fun serialize(encoder: Encoder, value: org.icpclive.clics.objects.${obj.simpleName})") {
                     withCodeBlock("encoder.encodeStructure(descriptor)") {
-                        for ((index, i) in serialProperties.withIndex()) {
+                        for ([index, i] in serialProperties.withIndex()) {
                             +"encode${if (i.type.isMarkedNullable) "Nullable" else ""}SerializableElement(descriptor, $index, ${i.name}SerializerCache, value.${i.accessName + if (i.type.isList() && i.accessName.contains("?")) " ?: emptyList()" else ""})"
                         }
                     }
@@ -273,7 +273,7 @@ class FeedVersionsProcessor(private val generator: CodeGenerator, val logger: KS
                         }
                         withCodeBlock("while (true)") {
                             withCodeBlock("when (val index = decodeElementIndex(descriptor))") {
-                                for ((index, i) in serialProperties.withIndex()) {
+                                for ([index, i] in serialProperties.withIndex()) {
                                     +"$index -> ${i.name} = decode${if (!i.mandatory) "Nullable" else ""}SerializableElement(descriptor, $index, ${i.name}SerializerCache, ${i.name})"
                                 }
                                 +"CompositeDecoder.DECODE_DONE -> break"
@@ -393,15 +393,15 @@ class FeedVersionsProcessor(private val generator: CodeGenerator, val logger: KS
                 }
                 +"@Suppress(\"UNCHECKED_CAST\", \"REDUNDANT_ELSE_IN_WHEN\")"
                 withCodeBlock("internal fun serializersModule(): SerializersModule = SerializersModule") {
-                    for ((serializer, superClass) in objects) {
+                    for ([serializer, superClass] in objects) {
                         +"contextual(${superClass}::class, $serializer)"
                     }
-                    for ((serializer, superClass) in events) {
+                    for ([serializer, superClass] in events) {
                         +"contextual(${superClass}::class, $serializer)"
                     }
                     withCodeBlock("polymorphicDefaultSerializer(org.icpclive.clics.events.Event::class)") {
                         withCodeBlock("when (it)") {
-                            for ((serializer, superClass) in events) {
+                            for ([serializer, superClass] in events) {
                                 +"is $superClass -> $serializer as KSerializer<Event>"
                             }
                             +"else -> null"

@@ -448,7 +448,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
             var curRank = 1
             var nextRank = 1
             var prevGlobalRank = -1
-            for ((teamId, rank) in this@removeNotInGroup) {
+            for ([teamId, rank] in this@removeNotInGroup) {
                 if (rank != prevGlobalRank) {
                     prevGlobalRank = rank
                     curRank = nextRank
@@ -469,7 +469,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
             rows = rankingAfter.order.zip(rankingAfter.ranks)
                 .filter { it.second > 0 }
                 .removeNotInGroup(info, groupId?.toGroupId() ?: info.mainScoreboardGroupId)
-                .map { (teamId, rank) ->
+                .map { [teamId, rank] ->
                 val row = scoreboardRowAfter(teamId)
                 ScoreboardRow(
                     rank,
@@ -509,7 +509,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         for (award in rankingAfter.awards) {
             add(Award(award.id, award.citation, award.teams.map { it.sanitizedValue }))
         }
-        for ((index, problem) in info.scoreboardProblems.withIndex()) {
+        for ([index, problem] in info.scoreboardProblems.withIndex()) {
             add(
                 Award(
                     "first-to-solve-${problem.id}",

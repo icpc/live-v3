@@ -27,7 +27,7 @@ private inline fun <K, reified T> fieldsToOverrideImpl(rules: Map<K, Map<String,
     val s = serializer<T>()
     val knownFields = buildSet {
         val descriptor = s.descriptor
-        for ((index, element) in descriptor.elementNames.withIndex()) {
+        for ([index, element] in descriptor.elementNames.withIndex()) {
             if (descriptor.getElementDescriptor(index).unwrapInlines().kind == PrimitiveKind.STRING) {
                 add(element)
             }
@@ -195,15 +195,15 @@ internal fun AdvancedProperties.toRulesList(): List<TuningRule> = buildList buil
         add(OverrideProblems(problemOverrides))
     }
     if (awardsSettings != null) {
-        val (championTitle, groupChampionTitles, rankAwardsMaxRank, medalsExtra, medalGroups, manual) = awardsSettings
+        (val championTitle, val groupsChampionTitles, val rankAwardsMaxRank, val medalsExtra = medals, val medalGroups, val manual) = awardsSettings
         val medals = buildList {
             val original = medalGroups + medalsExtra.takeIf { it.isNotEmpty() }?.let { AwardChain(medalsExtra, emptyList(), emptyList()) }
             addAll(original.filterNotNull())
         }
-        if (championTitle != null || groupChampionTitles.isNotEmpty() || rankAwardsMaxRank != 0 || medals.isNotEmpty() || manual.isNotEmpty()) {
+        if (championTitle != null || groupsChampionTitles.isNotEmpty() || rankAwardsMaxRank != 0 || medals.isNotEmpty() || manual.isNotEmpty()) {
             add(AddKnownAwards(
                 championTitle = championTitle,
-                groupsChampionTitles = groupChampionTitles.takeIf { it.isNotEmpty() },
+                groupsChampionTitles = groupsChampionTitles.takeIf { it.isNotEmpty() },
                 rankAwardsMaxRank = rankAwardsMaxRank.takeIf { it != 0 },
             ))
         }
