@@ -30,6 +30,8 @@ import {
     FtsMode,
     ProblemColorPolicy,
     TeamId,
+    Location,
+    TeamLocation,
 } from "@shared/api.ts";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import Brightness1Icon from "@mui/icons-material/Brightness1";
@@ -48,6 +50,58 @@ const ContestInfoStatusTable = ({
                 </Grid>
             ))}
         </Grid>
+    );
+};
+
+// Anything missing is left out entirely, so an absent location renders as nothing.
+const locationStr = (location?: Location | null) =>
+    location?.latitude != null && location?.longitude != null
+        ? `${location.latitude}, ${location.longitude}`
+        : "";
+
+const teamLocationStr = (location?: TeamLocation | null) =>
+    (
+        [
+            ["x", location?.x],
+            ["y", location?.y],
+            ["rotation", location?.rotation],
+        ] as const
+    )
+        .filter(([, value]) => value != null)
+        .map(([label, value]) => `${label}: ${value}`)
+        .join(", ");
+
+const customFieldsStr = (customFields?: { [key: string]: string }) =>
+    Object.entries(customFields ?? {})
+        .map(([key, value]) => `${key}=${value}`)
+        .join(", ");
+
+type MediasOpener = (medias: { [key in string]: MediaType[] }) => void;
+
+const MediasButton = ({
+    label,
+    medias,
+    openMedias,
+}: {
+    label: string;
+    medias: { [key in string]: MediaType[] };
+    openMedias: MediasOpener;
+}) => {
+    // SimpleDialog maps over every array, so drop the missing and empty ones.
+    const present = Object.fromEntries(
+        Object.entries(medias ?? {}).filter(([, m]) => m?.length > 0),
+    );
+    if (Object.keys(present).length === 0) {
+        return <div>-</div>;
+    }
+    return (
+        <Button
+            variant="outlined"
+            color="primary"
+            onClick={() => openMedias(present)}
+        >
+            {label}
+        </Button>
     );
 };
 
@@ -103,9 +157,65 @@ const ContestInfoStatus = ({ status }: ContestInfoStatusProps) => {
                 />
             );
         case ContestStatus.Type.over:
-            return <div>over</div>;
+            return (
+                <ContestInfoStatusTable
+                    rows={[
+                        ["Status", "over"],
+                        [
+                            "Start at",
+                            unixTimeMsToLocalTime(status.startedAtUnixMs),
+                        ],
+                        [
+                            "Finish at",
+                            unixTimeMsToLocalTime(status.finishAtUnixMs),
+                        ],
+                        [
+                            "Frozen at",
+                            (status.frozenAtUnixMs &&
+                                unixTimeMsToLocalTime(status.frozenAtUnixMs)) ||
+                                "-",
+                        ],
+                        [
+                            "Thawed at",
+                            (status.thawedAtUnixMs &&
+                                unixTimeMsToLocalTime(status.thawedAtUnixMs)) ||
+                                "-",
+                        ],
+                    ]}
+                />
+            );
         case ContestStatus.Type.finalized:
-            return <div>finalized</div>;
+            return (
+                <ContestInfoStatusTable
+                    rows={[
+                        ["Status", "finalized"],
+                        [
+                            "Start at",
+                            unixTimeMsToLocalTime(status.startedAtUnixMs),
+                        ],
+                        [
+                            "Finish at",
+                            unixTimeMsToLocalTime(status.finishAtUnixMs),
+                        ],
+                        [
+                            "Frozen at",
+                            (status.frozenAtUnixMs &&
+                                unixTimeMsToLocalTime(status.frozenAtUnixMs)) ||
+                                "-",
+                        ],
+                        [
+                            "Thawed at",
+                            (status.thawedAtUnixMs &&
+                                unixTimeMsToLocalTime(status.thawedAtUnixMs)) ||
+                                "-",
+                        ],
+                        [
+                            "Finalized at",
+                            unixTimeMsToLocalTime(status.finalizedAtUnixMs),
+                        ],
+                    ]}
+                />
+            );
     }
 };
 
@@ -142,10 +252,18 @@ const problemPolicyStr = (policy?: ProblemColorPolicy) => {
     }
 };
 
-const ContestInfoContainer = ({ contestInfo }: BasicContainerProps) => {
+const ContestInfoContainer = ({
+    contestInfo,
+    openMedias,
+}: BasicContainerProps & { openMedias: MediasOpener }) => {
     return (
         <div>
+            <InfoRowContainer name="ID" value={contestInfo?.id} />
             <InfoRowContainer name="Name" value={contestInfo?.name} />
+            <InfoRowContainer
+                name="Formal name"
+                value={contestInfo?.formalName}
+            />
             <InfoRowContainer
                 name="Result type"
                 value={contestInfo?.resultType}
@@ -183,6 +301,34 @@ const ContestInfoContainer = ({ contestInfo }: BasicContainerProps) => {
             <InfoRowContainer
                 name="Problem color policy"
                 value={problemPolicyStr(contestInfo?.problemColorPolicy)}
+            />
+            <InfoRowContainer
+                name="Main scoreboard group"
+                value={contestInfo?.mainScoreboardGroupId ?? "all teams"}
+            />
+            <InfoRowContainer
+                name="Location"
+                value={locationStr(contestInfo?.location)}
+            />
+            <InfoRowContainer
+                name="Logo"
+                value={
+                    <MediasButton
+                        label="Logo"
+                        medias={{ logo: contestInfo?.logo }}
+                        openMedias={openMedias}
+                    />
+                }
+            />
+            <InfoRowContainer
+                name="Banner"
+                value={
+                    <MediasButton
+                        label="Banner"
+                        medias={{ banner: contestInfo?.banner }}
+                        openMedias={openMedias}
+                    />
+                }
             />
             {contestInfo?.customFields &&
                 Object.entries(contestInfo.customFields).map(([key, value]) => (
@@ -467,8 +613,18 @@ const ProblemTableColumns: GridColDef<ProblemInfo>[] = [
         type: "boolean",
     },
     {
+        field: "minScore",
+        headerName: "Min Score",
+        type: "number",
+    },
+    {
         field: "maxScore",
         headerName: "Max Score",
+        type: "number",
+    },
+    {
+        field: "weight",
+        headerName: "Weight",
         type: "number",
     },
     {
@@ -492,12 +648,15 @@ const ProblemTableColumns: GridColDef<ProblemInfo>[] = [
 ];
 
 const TeamTableColumns = (
-    setOpen: (v: boolean) => void,
-    setCurrentTeamMedias: (m: { string: MediaType[] }) => void,
+    openMedias: MediasOpener,
 ): GridColDef<TeamInfo>[] => [
     {
         field: "id",
         headerName: "ID",
+    },
+    {
+        field: "icpcId",
+        headerName: "ICPC ID",
     },
     {
         field: "name",
@@ -523,27 +682,35 @@ const TeamTableColumns = (
     {
         field: "medias",
         headerName: "Medias",
-        renderCell: ({ value }) => {
-            const handleClickOpen = () => {
-                setOpen(true);
-                setCurrentTeamMedias(value);
-            };
-
-            if (!value) {
-                return <div />;
-            }
-            return (
-                <div>
-                    <Button
-                        variant="outlined"
-                        color="primary"
-                        onClick={handleClickOpen}
-                    >
-                        Medias
-                    </Button>
-                </div>
-            );
-        },
+        renderCell: ({ value }) => (
+            <MediasButton
+                label="Medias"
+                medias={value ?? {}}
+                openMedias={openMedias}
+            />
+        ),
+    },
+    {
+        field: "reactionVideoTemplate",
+        headerName: "Reaction video template",
+        renderCell: ({ value }) => (
+            <MediasButton
+                label="Reaction"
+                medias={{ reactionVideoTemplate: value }}
+                openMedias={openMedias}
+            />
+        ),
+    },
+    {
+        field: "sourceTemplate",
+        headerName: "Source template",
+        renderCell: ({ value }) => (
+            <MediasButton
+                label="Source"
+                medias={{ sourceTemplate: value }}
+                openMedias={openMedias}
+            />
+        ),
     },
     {
         field: "color",
@@ -566,15 +733,28 @@ const TeamTableColumns = (
         headerName: "Hidden",
         type: "boolean",
     },
+    {
+        field: "location",
+        headerName: "Location",
+        valueGetter: teamLocationStr,
+    },
+    {
+        field: "customFields",
+        headerName: "Custom fields",
+        valueGetter: customFieldsStr,
+    },
 ];
 
 const OrganizationTableColumns = (
-    setOpen: (v: boolean) => void,
-    setCurrentTeamMedias: (m: { [key in string]: MediaType[] }) => void,
+    openMedias: MediasOpener,
 ): GridColDef<OrganizationInfo>[] => [
     {
         field: "id",
         headerName: "ID",
+    },
+    {
+        field: "icpcId",
+        headerName: "ICPC ID",
     },
     {
         field: "displayName",
@@ -587,27 +767,49 @@ const OrganizationTableColumns = (
     {
         field: "logo",
         headerName: "Logo",
-        renderCell: ({ value }) => {
-            const handleClickOpen = () => {
-                setOpen(true);
-                setCurrentTeamMedias({ logos: value });
-            };
-
-            if (!value) {
-                return <div />;
-            }
-            return (
-                <div>
-                    <Button
-                        variant="outlined"
-                        color="primary"
-                        onClick={handleClickOpen}
-                    >
-                        Logos
-                    </Button>
-                </div>
-            );
-        },
+        renderCell: ({ value }) => (
+            <MediasButton
+                label="Logos"
+                medias={{ logos: value }}
+                openMedias={openMedias}
+            />
+        ),
+    },
+    {
+        field: "country",
+        headerName: "Country",
+    },
+    {
+        field: "countrySubdivision",
+        headerName: "Country subdivision",
+    },
+    {
+        field: "countryFlag",
+        headerName: "Flags",
+        renderCell: ({ value, row }) => (
+            <MediasButton
+                label="Flags"
+                medias={{
+                    countryFlag: value,
+                    countrySubdivisionFlag: row.countrySubdivisionFlag,
+                }}
+                openMedias={openMedias}
+            />
+        ),
+    },
+    {
+        field: "url",
+        headerName: "URL",
+    },
+    {
+        field: "location",
+        headerName: "Location",
+        valueGetter: locationStr,
+    },
+    {
+        field: "customFields",
+        headerName: "Custom fields",
+        valueGetter: customFieldsStr,
     },
 ];
 
@@ -617,8 +819,16 @@ const GroupTableColumns: GridColDef<GroupInfo>[] = [
         headerName: "ID",
     },
     {
+        field: "icpcId",
+        headerName: "ICPC ID",
+    },
+    {
         field: "displayName",
         headerName: "Display name",
+    },
+    {
+        field: "type",
+        headerName: "Type",
     },
     {
         field: "isOutOfContest",
@@ -629,6 +839,11 @@ const GroupTableColumns: GridColDef<GroupInfo>[] = [
         field: "isHidden",
         headerName: "Hidden",
         type: "boolean",
+    },
+    {
+        field: "location",
+        headerName: "Location",
+        valueGetter: locationStr,
     },
 ];
 
@@ -652,6 +867,11 @@ const ContestInfoPage = () => {
 
     const handleClose = () => {
         setOpen(false);
+    };
+
+    const openMedias: MediasOpener = (medias) => {
+        setCurrentTeamMedias(medias);
+        setOpen(true);
     };
 
     return (
@@ -678,7 +898,10 @@ const ContestInfoPage = () => {
                         </TabList>
                     </Box>
                     <TabPanel value="Contest">
-                        <ContestInfoContainer contestInfo={contestInfo} />
+                        <ContestInfoContainer
+                            contestInfo={contestInfo}
+                            openMedias={openMedias}
+                        />
                     </TabPanel>
                     <TabPanel value="Problems">
                         <SimpleGrid
@@ -689,10 +912,7 @@ const ContestInfoPage = () => {
                     <TabPanel value="Teams">
                         <SimpleGrid
                             rows={contestInfo?.teams}
-                            columns={TeamTableColumns(
-                                setOpen,
-                                setCurrentTeamMedias,
-                            )}
+                            columns={TeamTableColumns(openMedias)}
                         />
                     </TabPanel>
                     <TabPanel value="Groups">
@@ -704,10 +924,7 @@ const ContestInfoPage = () => {
                     <TabPanel value="Organizations">
                         <SimpleGrid
                             rows={contestInfo?.organizations}
-                            columns={OrganizationTableColumns(
-                                setOpen,
-                                setCurrentTeamMedias,
-                            )}
+                            columns={OrganizationTableColumns(openMedias)}
                         />
                     </TabPanel>
                     <TabPanel value="Queue">
