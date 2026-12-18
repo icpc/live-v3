@@ -106,7 +106,6 @@ internal class ClicsDataSource(val settings: ClicsSettings) : ContestDataSource 
     }
 
     override fun getFlow() = flow {
-        emit(InfoUpdate(model.contestInfo))
         runLoader(
             onRun = { emit(RunUpdate(it)) },
             onContestInfo = { emit(InfoUpdate(it)) },
