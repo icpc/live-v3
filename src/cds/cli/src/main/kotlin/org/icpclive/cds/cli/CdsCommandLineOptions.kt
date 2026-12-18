@@ -225,12 +225,16 @@ public open class CdsCommandLineOptions : OptionGroup("CDS options") {
         }
         val idIndex = names.indexOfFirst { it in idHeaderName }
         if (idIndex == -1) {
-            log.warning { "Ignoring malformed ${path.name}: first column should have one of following columns: ${idHeaderName}" }
+            log.warning { "Ignoring malformed ${path.name}: there should be a column with one of following names: ${idHeaderName}" }
             return emptyMap()
         }
-        return parser.records.associate { record ->
+        return parser.records.mapNotNull { record ->
+            if (record.size() <= idIndex) {
+                log.warning { "Ignoring malformed record ${record.recordNumber} in ${path.name}: no ${names[idIndex]} column" }
+                return@mapNotNull null
+            }
             record[idIndex] to names.zip(record).filterIndexed { index, _ -> index != idIndex  }.associate { it.first!! to it.second!! }
-        }
+        }.toMap()
     }
 
 }

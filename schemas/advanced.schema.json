@@ -1210,6 +1210,24 @@
                 },
                 "customFields": {
                     "$ref": "#/$defs/kotlin.collections.LinkedHashMap?(kotlin.String,kotlin.String)"
+                },
+                "icpcId": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "url": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "location": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 }
             },
             "additionalProperties": false,
@@ -1863,6 +1881,30 @@
                 },
                 "sourceTemplate": {
                     "$ref": "#/$defs/kotlin.collections.ArrayList?(org.icpclive.cds.api.MediaType)"
+                },
+                "icpcId": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "isHidden": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "isOutOfContest": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "location": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 }
             },
             "additionalProperties": false,

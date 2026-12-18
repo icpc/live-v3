@@ -221,7 +221,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
     }
 
     private fun getContest(info: ContestInfo) = Contest(
-        id = info.id,
+        id = sanitize(info.id),
         name = info.name,
         formalName = info.formalName,
         startTime = info.startTime,

@@ -10,6 +10,10 @@ import org.icpclive.cds.util.ListOrSingleOrNullElementSerializer
  *
  * Each field is transformed to the corresponding field of [OverrideTeams.Override].
  *
+ * Fields, which are not strings in [OverrideTeams.Override], are still set as strings here, so that substitutions can be used.
+ * Boolean ones accept `true`/`yes` and `false`/`no` in any case, object ones accept json.
+ * Empty value, as well as a value which can't be interpreted, means the field is not overridden.
+ *
  * All string values are used after substitution of templates of form `{variableName}` to corresponding values.
  * The following variable names are supported:
  * * `{team.id}`, `{team.fullName}`, `{team.displayName}`, `{team.hashTag}`, `{team.color}` - corresponding property of a team.
@@ -87,6 +91,10 @@ public data class OverrideTeamTemplate(
     public val color: String? = null,
     public val reactionVideoTemplate: List<MediaType>? = null,
     public val sourceTemplate: List<MediaType>? = null,
+    public val icpcId: String? = null,
+    public val isHidden: String? = null,
+    public val isOutOfContest: String? = null,
+    public val location: String? = null,
 ): Desugarable, TuningRule {
 
     override fun process(info: ContestInfo): ContestInfo {
@@ -112,6 +120,10 @@ public data class OverrideTeamTemplate(
                         color = substituteRaw(color)?.let { Color.normalize(it) },
                         reactionVideoTemplate = reactionVideoTemplate?.map { substitute(it) },
                         sourceTemplate = sourceTemplate?.map { substitute(it) },
+                        icpcId = substituteRaw(icpcId),
+                        isHidden = substituteRaw(isHidden).toBooleanOrNullAndWarn("isHidden"),
+                        isOutOfContest = substituteRaw(isOutOfContest).toBooleanOrNullAndWarn("isOutOfContest"),
+                        location = substituteRaw(location).toObjectOrNullAndWarn(TeamLocation.serializer(), "location"),
                     )
                 }
             }

@@ -5,6 +5,7 @@ import org.icpclive.cds.api.ContestResultType
 import org.icpclive.cds.api.MediaType
 import org.icpclive.cds.api.PenaltyRoundingMode
 import org.icpclive.cds.api.TeamInfo
+import org.icpclive.cds.api.TeamLocation
 import org.icpclive.cds.api.TeamMediaType
 import org.icpclive.cds.api.toTeamId
 import org.icpclive.cds.tunning.OverrideTeamTemplate
@@ -76,4 +77,72 @@ object TeamInfoOverrideTemplateTest {
         assertEquals(url, (team.medias[TeamMediaType.REACTION_VIDEO]!![0] as MediaType.WebRTCGrabberConnection).url)
         assertEquals(teamName, (team.medias[TeamMediaType.REACTION_VIDEO]!![0] as MediaType.WebRTCGrabberConnection).peerName)
     }
+
+    @Test
+    fun `check non string fields`() {
+        val info = contestInfo(
+            customFields = mapOf(
+                "hide" to "YES",
+                "showInStandings" to "",
+                "place" to """{"x": 1.0, "y": 2.0}""",
+            )
+        )
+
+        val newInfo = OverrideTeamTemplate(
+            isHidden = "{hide}",
+            isOutOfContest = "{showInStandings}",
+            location = "{place}",
+        ).process(info)
+        val team = newInfo.teams["a".toTeamId()]
+        assertNotNull(team)
+        assertEquals(true, team.isHidden)
+        assertEquals(true, team.isOutOfContest)
+        assertEquals(TeamLocation(x = 1.0, y = 2.0), team.location)
+    }
+
+    @Test
+    fun `check non string fields are kept on bad values`() {
+        val info = contestInfo(customFields = mapOf("place" to "not a json"))
+
+        val newInfo = OverrideTeamTemplate(
+            isHidden = "{noSuchField}",
+            isOutOfContest = "maybe",
+            location = "{place}",
+        ).process(info)
+        val team = newInfo.teams["a".toTeamId()]
+        assertNotNull(team)
+        assertEquals(false, team.isHidden)
+        assertEquals(true, team.isOutOfContest)
+        assertEquals(null, team.location)
+    }
+
+    private fun contestInfo(customFields: Map<String, String>) = ContestInfo(
+        teamList = listOf(
+            TeamInfo(
+                id = "a".toTeamId(),
+                fullName = "",
+                displayName = "",
+                groups = emptyList(),
+                medias = emptyMap(),
+                isHidden = false,
+                customFields = customFields,
+                hashTag = null,
+                isOutOfContest = true,
+                organizationId = null,
+                color = null
+            )
+        ),
+        name = "",
+        resultType = ContestResultType.ICPC,
+        startTime = Instant.Companion.fromEpochMilliseconds(123456),
+        contestLength = 18000.seconds,
+        freezeTime = 14400.seconds,
+        problemList = emptyList(),
+        groupList = emptyList(),
+        organizationList = emptyList(),
+        languagesList = emptyList(),
+        penaltyRoundingMode = PenaltyRoundingMode.EACH_SUBMISSION_DOWN_TO_MINUTE,
+        penaltyPerWrongAttempt = 20.minutes,
+        cdsSupportsFinalization = false,
+    )
 }

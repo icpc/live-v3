@@ -1,6 +1,7 @@
 package org.icpclive.cds.tunning
 
 import io.ktor.http.*
+import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -105,6 +106,25 @@ public class TemplateRegexParser(
 )
 
 internal fun String.hasNoUnsubstitutedRegex() = takeUnless { it.contains(templateRegex) }
+
+internal fun String?.toBooleanOrNullAndWarn(fieldName: String): Boolean? = when (val value = this?.trim()?.lowercase()) {
+    null, "" -> null
+    "true", "yes" -> true
+    "false", "no" -> false
+    else -> {
+        templateLogger.warning { "Can't interpret `$value` as a boolean value of `$fieldName`, ignoring it" }
+        null
+    }
+}
+
+internal fun <T> String?.toObjectOrNullAndWarn(serializer: DeserializationStrategy<T>, fieldName: String): T? {
+    val value = this?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    return runCatchingIfNotCancellation { Json.decodeFromString(serializer, value) }
+        .onFailure { templateLogger.warning { "Can't interpret `$value` as a value of `$fieldName`, ignoring it: ${it.message}" } }
+        .getOrNull()
+}
+
+private val templateLogger = logger(TemplateSubstitutor::class)
 
 public class TemplateSubstitutionBuilder @PublishedApi internal constructor() {
     private var map = mutableMapOf<String, JsonElement>()

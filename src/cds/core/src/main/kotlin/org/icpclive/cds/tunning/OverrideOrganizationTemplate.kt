@@ -10,6 +10,9 @@ import org.icpclive.cds.util.ListOrSingleElementSerializer
  *
  * Each field is transformed to the corresponding field of [OverrideOrganizations.Override].
  *
+ * Fields, which are not strings in [OverrideOrganizations.Override], are still set as strings here, so that substitutions can be used.
+ * Object ones accept json. Empty value, as well as a value which can't be interpreted, means the field is not overridden.
+ *
  * All string values are used after substitution of templates of form `{variableName}` to corresponding values.
  * The following variable names are supported:
  * * `{org.id}`, `{org.displayName}, `{org.fullName}` - corresponding property of team's organization.
@@ -36,6 +39,9 @@ public data class OverrideOrganizationTemplate(
     @Serializable(with = ListOrSingleElementSerializer::class) public val countrySubdivisionFlag: List<MediaType>? = null,
     @Serializable(with = ListOrSingleElementSerializer::class) public val extraCountrySubdivisionFlags: List<MediaType>? = null,
     public val customFields: Map<String, String>? = null,
+    public val icpcId: String? = null,
+    public val url: String? = null,
+    public val location: String? = null,
     ): Desugarable, TuningRule {
     override fun process(info: ContestInfo): ContestInfo {
         return desugar(info).process(info)
@@ -58,6 +64,9 @@ public data class OverrideOrganizationTemplate(
                         countrySubdivisionFlag = countrySubdivisionFlag?.map { substitute(it) },
                         extraCountrySubdivisionFlags = extraCountrySubdivisionFlags?.map { substitute(it) },
                         customFields = customFields?.mapValues { substituteRaw(it.value) },
+                        icpcId = substituteRaw(icpcId),
+                        url = substituteUrlSafe(url),
+                        location = substituteRaw(location).toObjectOrNullAndWarn(Location.serializer(), "location"),
                     )
                 }
             }

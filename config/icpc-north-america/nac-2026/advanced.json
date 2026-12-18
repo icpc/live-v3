@@ -20,7 +20,7 @@
         "medias": {
             "achievement": {
                 "type": "Object",
-                "url": "/media/ach/icpcid/{team.customFields.icpc_id}.svg"
+                "url": "/media/ach/icpcid/{team.icpcId}.svg"
             },
         "keylog": {
                 "type": "Object",
