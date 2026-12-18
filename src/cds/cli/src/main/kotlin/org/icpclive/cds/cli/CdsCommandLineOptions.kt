@@ -183,11 +183,11 @@ public open class CdsCommandLineOptions : OptionGroup("CDS options") {
             }
         }
         val customFields = fileContentFlow(customFieldsCsvPath, noData = emptyList()) {
-            val parsed = parseCsv(customFieldsCsvPath, it, setOf("team_id", "teamId"))
+            val parsed = parseCsv(customFieldsCsvPath, it, setOf("id", "teamId"))
             listOf(TuningRule.fromTeamFields(parsed))
         }
         val orgCustomFields = fileContentFlow(orgCustomFieldsCsvPath, noData = emptyList()) {
-            val parsed = parseCsv(orgCustomFieldsCsvPath, it, setOf("org_id", "orgId", "organization_id", "organizationId"))
+            val parsed = parseCsv(orgCustomFieldsCsvPath, it, setOf("id", "orgId", "organizationId"))
             listOf(TuningRule.fromOrganizationFields(parsed))
         }
         val persons = fileJsonContentFlow<List<PersonInfo>>(personsJsonPath, noData = emptyList())
@@ -223,7 +223,8 @@ public open class CdsCommandLineOptions : OptionGroup("CDS options") {
             log.warning { "Ignoring malformed ${path.name}: empty file" }
             return emptyMap()
         }
-        val idIndex = names.indexOfFirst { it in idHeaderName }
+        val idNames = idHeaderName.mapTo(mutableSetOf(), ::normalizeFieldName)
+        val idIndex = names.indexOfFirst { normalizeFieldName(it) in idNames }
         if (idIndex == -1) {
             log.warning { "Ignoring malformed ${path.name}: there should be a column with one of following names: ${idHeaderName}" }
             return emptyMap()

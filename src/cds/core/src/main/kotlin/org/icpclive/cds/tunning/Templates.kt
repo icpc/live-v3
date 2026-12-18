@@ -11,6 +11,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.encodeToJsonElement
+import kotlinx.serialization.serializer
 import org.icpclive.cds.api.*
 import org.icpclive.cds.util.logger
 import org.icpclive.cds.util.runCatchingIfNotCancellation
@@ -117,12 +118,17 @@ internal fun String?.toBooleanOrNullAndWarn(fieldName: String): Boolean? = when 
     }
 }
 
-internal fun <T> String?.toObjectOrNullAndWarn(serializer: DeserializationStrategy<T>, fieldName: String): T? {
+internal fun <T: Any> String?.toObjectOrNullAndWarn(serializer: DeserializationStrategy<T>, fieldName: String): T? {
     val value = this?.trim()?.takeIf { it.isNotEmpty() } ?: return null
     return runCatchingIfNotCancellation { Json.decodeFromString(serializer, value) }
         .onFailure { templateLogger.warning { "Can't interpret `$value` as a value of `$fieldName`, ignoring it: ${it.message}" } }
         .getOrNull()
 }
+
+internal inline fun <reified T: Any> String?.toObjectOrNullAndWarn(fieldName: String): T? {
+    return toObjectOrNullAndWarn(serializer<T>(), fieldName)
+}
+
 
 private val templateLogger = logger(TemplateSubstitutor::class)
 

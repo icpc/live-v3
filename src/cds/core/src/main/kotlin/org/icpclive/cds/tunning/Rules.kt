@@ -1,9 +1,11 @@
 package org.icpclive.cds.tunning
 
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.descriptors.SerialKind
 import kotlinx.serialization.descriptors.elementDescriptors
 import kotlinx.serialization.descriptors.elementNames
 import kotlinx.serialization.json.Json
@@ -19,33 +21,74 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.serializer
 import org.icpclive.cds.api.*
 import org.icpclive.cds.util.jsonForConfigs
+import org.icpclive.cds.util.logger
+import org.icpclive.cds.util.runCatchingIfNotCancellation
 import java.io.InputStream
 
 private fun SerialDescriptor.unwrapInlines(): SerialDescriptor = if (isInline) elementDescriptors.first().unwrapInlines() else this
 
-private inline fun <K, reified T> fieldsToOverrideImpl(rules: Map<K, Map<String, String>>) : Map<K, T> {
-    val s = serializer<T>()
-    val knownFields = buildSet {
-        val descriptor = s.descriptor
-        for ([index, element] in descriptor.elementNames.withIndex()) {
-            if (descriptor.getElementDescriptor(index).unwrapInlines().kind == PrimitiveKind.STRING) {
-                add(element)
+/**
+ * Normalizes a field name, so that neither case nor `_`/`-` separators matter,
+ * i.e. `icpc_id`, `ICPC-Id` and `icpcId` are all the same field.
+ */
+public fun normalizeFieldName(name: String): String = name.filter { it.isLetterOrDigit() }.lowercase()
+
+private val fieldsLogger = logger(TuningRule::class)
+
+private const val CUSTOM_FIELDS = "customFields"
+
+private class KnownField(val name: String, val kind: SerialKind)
+
+private fun <T> KSerializer<T>.decodeIgnoringBadFields(json: JsonObject, id: Any?): T? {
+    val serializer = this
+    fun decode(value: JsonObject) = runCatchingIfNotCancellation { Json.decodeFromJsonElement(serializer, value) }
+    decode(json).getOrNull()?.let { return it }
+    val goodFields = buildJsonObject {
+        for ((k, v) in json) {
+            val result = decode(JsonObject(mapOf(k to v)))
+            if (result.isSuccess) {
+                put(k, v)
+            } else {
+                fieldsLogger.warning { "Can't interpret `$v` as a value of `$k` of `$id`, ignoring it: ${result.exceptionOrNull()?.message}" }
             }
         }
     }
-    return rules.mapValues { (_, data) ->
-        val knownData = data.filterKeys { it in knownFields }
-        val customData = data.filterKeys { it !in knownFields }
-        Json.decodeFromJsonElement(
-            s,
-            buildJsonObject {
-                for ((k, v) in knownData) {
-                    put(k, JsonPrimitive(v))
-                }
-                put("customFields", JsonObject(customData.mapValues { JsonPrimitive(it.value) }))
-            }
-        )
+    return decode(goodFields)
+        .onFailure { fieldsLogger.warning { "Can't interpret fields of `$id`, ignoring all of them: ${it.message}" } }
+        .getOrNull()
+}
+
+private inline fun <K, reified T> fieldsToOverrideImpl(rules: Map<K, Map<String, String>>) : Map<K, T> {
+    val s = serializer<T>()
+    val knownFields = buildMap {
+        val descriptor = s.descriptor
+        for ([index, element] in descriptor.elementNames.withIndex()) {
+            if (element == CUSTOM_FIELDS) continue
+            put(normalizeFieldName(element), KnownField(element, descriptor.getElementDescriptor(index).unwrapInlines().kind))
+        }
     }
+    return rules.mapNotNull { (id, data) ->
+        val json = buildJsonObject {
+            val customData = mutableMapOf<String, String>()
+            for ([k, v] in data) {
+                val knownField = knownFields[normalizeFieldName(k)]
+                if (knownField == null) {
+                    customData[k] = v
+                    continue
+                }
+                val value = when (knownField.kind) {
+                    PrimitiveKind.STRING -> JsonPrimitive(v)
+                    PrimitiveKind.BOOLEAN -> v.toBooleanOrNullAndWarn(knownField.name)?.let(::JsonPrimitive)
+                    else -> v.toObjectOrNullAndWarn<JsonElement>(knownField.name)
+                } ?: continue
+                if (put(knownField.name, value) != null) {
+                    fieldsLogger.warning { "Several fields are matching `${knownField.name}`, the last one is used" }
+                }
+            }
+            put(CUSTOM_FIELDS, JsonObject(customData.mapValues { JsonPrimitive(it.value) }))
+        }
+        s.decodeIgnoringBadFields(json, id)?.let { id to it }
+    }.toMap()
 }
 
 

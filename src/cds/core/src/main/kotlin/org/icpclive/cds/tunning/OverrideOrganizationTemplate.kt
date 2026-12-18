@@ -66,7 +66,7 @@ public data class OverrideOrganizationTemplate(
                         customFields = customFields?.mapValues { substituteRaw(it.value) },
                         icpcId = substituteRaw(icpcId),
                         url = substituteUrlSafe(url),
-                        location = substituteRaw(location).toObjectOrNullAndWarn(Location.serializer(), "location"),
+                        location = substituteRaw(location).toObjectOrNullAndWarn("location"),
                     )
                 }
             }

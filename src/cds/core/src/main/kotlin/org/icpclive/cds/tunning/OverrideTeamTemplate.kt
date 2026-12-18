@@ -123,7 +123,7 @@ public data class OverrideTeamTemplate(
                         icpcId = substituteRaw(icpcId),
                         isHidden = substituteRaw(isHidden).toBooleanOrNullAndWarn("isHidden"),
                         isOutOfContest = substituteRaw(isOutOfContest).toBooleanOrNullAndWarn("isOutOfContest"),
-                        location = substituteRaw(location).toObjectOrNullAndWarn(TeamLocation.serializer(), "location"),
+                        location = substituteRaw(location).toObjectOrNullAndWarn("location"),
                     )
                 }
             }
