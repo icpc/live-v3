@@ -110,7 +110,7 @@ internal class ClicsModel {
             id.toGroupId(),
             name!!,
             isHidden = false,
-            isOutOfContest = false,
+            isOutOfContest = customFields["isOutOfContest"].toBoolean(),
             icpcId = icpcId,
             type = type,
             location = location?.toApi(),
@@ -149,7 +149,8 @@ internal class ClicsModel {
                 }
                 teamOrganization?.country?.takeIf { it.isNotEmpty() }?.let { add(it.toGroupId()) }
             },
-            hashTag = teamOrganization?.twitterHashtag,
+            hashTag = customFields["hashTag"] ?: teamOrganization?.twitterHashtag,
+            color = customFields["color"]?.let { Color.normalize(it) },
             medias = buildMap {
                 put(TeamMediaType.PHOTO, photo.mapNotNull { it.toApi() })
                 put(TeamMediaType.RECORD, video.mapNotNull { it.toApi() })
@@ -161,9 +162,10 @@ internal class ClicsModel {
                 put(TeamMediaType.TOOL_DATA, toolData.mapNotNull { it.toApi() })
             }.filterValues { it.isNotEmpty() },
             organizationId = organizationId?.toOrganizationId(),
-            isOutOfContest = contest?.mainScoreboardGroupId != null && contest?.mainScoreboardGroupId !in groupIds,
+            isOutOfContest = customFields["isOutOfContest"]?.toBooleanStrictOrNull()
+                ?: (contest?.mainScoreboardGroupId != null && contest?.mainScoreboardGroupId !in groupIds),
             customFields = buildMap {
-                putAll(customFields)
+                putAll(customFields - setOf("hashTag", "color", "isOutOfContest"))
                 put("clicsTeamFullName", name)
                 put("clicsTeamDisplayName", displayName ?: name)
                 label?.let { put("label", it) }
@@ -219,6 +221,8 @@ internal class ClicsModel {
         ordinal = ordinal,
         color = rgb?.let { Color.normalize(it) },
         maxScore = if (resultType == ContestResultType.IOI) maxScore else null,
+        minScore = if (resultType == ContestResultType.IOI) customFields["minScore"]?.toDoubleOrNull() else null,
+        weight = customFields["weight"]?.toIntOrNull() ?: 1,
     )
 
     private fun Organization.toApi() = OrganizationInfo(

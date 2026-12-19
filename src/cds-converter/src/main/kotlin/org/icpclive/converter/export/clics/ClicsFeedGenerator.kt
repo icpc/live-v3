@@ -73,7 +73,11 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         name = fullName,
         rgb = color?.value,
         testDataCount = 1,
-        maxScore = maxScore
+        maxScore = maxScore,
+        customFields = buildMap {
+            minScore?.let { put("minScore", it.toString()) }
+            if (weight != 1) put("weight", weight.toString())
+        },
     )
 
     private fun GroupInfo.toClicsGroup() = Group(
@@ -82,6 +86,9 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         icpcId = icpcId,
         type = type,
         location = location?.toClicsLocation(),
+        customFields = buildMap {
+            if (isOutOfContest) put("isOutOfContest", "true")
+        },
     )
 
     private fun OrganizationInfo.toClicsOrg() = Organization(
@@ -177,7 +184,12 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         backup = medias[TeamMediaType.BACKUP]?.mapNotNull { it.toClicsMedia() }.orEmpty(),
         keyLog = medias[TeamMediaType.KEYLOG]?.mapNotNull { it.toClicsMedia() }.orEmpty(),
         toolData = medias[TeamMediaType.TOOL_DATA]?.mapNotNull { it.toClicsMedia() }.orEmpty(),
-        customFields = customFields - setOf("label"),
+        customFields = buildMap {
+            putAll(customFields - setOf("label"))
+            hashTag?.let { put("hashTag", it) }
+            color?.let { put("color", it.value) }
+            if (isOutOfContest) put("isOutOfContest", "true")
+        },
         location = location?.toClicsLocation(),
     )
 
@@ -228,12 +240,13 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         countdownPauseTime = (info.status as? ContestStatus.BEFORE)?.holdTime,
         duration = info.contestLength,
         scoreboardFreezeDuration = info.freezeTime?.let { info.contestLength - it },
+        scoreboardThawTime = info.status.thawedAtOrNull,
         scoreboardType = when (info.resultType) {
             ContestResultType.ICPC -> "pass-fail"
             ContestResultType.IOI -> "score"
         },
         penaltyTime = info.penaltyPerWrongAttempt,
-        mainScoreboardGroupId = info.mainScoreboardGroupId?.value,
+        mainScoreboardGroupId = info.mainScoreboardGroupId?.sanitizedValue,
         customFields = info.customFields,
         logo = info.logo.mapNotNull { it.toClicsMedia() },
         banner = info.banner.mapNotNull { it.toClicsMedia() },
@@ -320,11 +333,13 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
     private val judgementsMap = mutableMapOf<String, Judgement>()
 
     private suspend fun FlowCollector<EventProducer>.processRun(info: ContestInfo, run: RunInfo) {
+        val endContestTime = run.testedTime ?: run.time
         val submission = Submission(
             id = run.id.sanitizedValue,
             languageId = (run.languageId ?: unknownLanguage.id).sanitizedValue,
             problemId = run.problemId.sanitizedValue,
             teamId = run.teamId.sanitizedValue,
+            accountId = run.accountId?.sanitizedValue,
             time = info.startTimeOrZero + run.time,
             contestTime = run.time,
             files = run.sourceFiles.mapNotNull { it.toClicsMedia() },
@@ -337,8 +352,8 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
                 judgementTypeId = judgmentTypes[result.verdict]?.id,
                 startTime = info.startTimeOrZero + run.time,
                 startContestTime = run.time,
-                endTime = info.startTimeOrZero + run.time,
-                endContestTime = run.time,
+                endTime = info.startTimeOrZero + endContestTime,
+                endContestTime = endContestTime,
                 current = true,
             )
 
@@ -352,8 +367,8 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
                 },
                 startTime = info.startTimeOrZero + run.time,
                 startContestTime = run.time,
-                endTime = info.startTimeOrZero + run.time,
-                endContestTime = run.time,
+                endTime = info.startTimeOrZero + endContestTime,
+                endContestTime = endContestTime,
                 current = true,
             )
             is RunResult.InProgress -> Judgement(
@@ -401,8 +416,8 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
                 updateEvent(type.id, type,  null,::JudgementTypeEvent)
             }
         }
-        val clicsProblems = newInfo.problemList.map { it.toClicsProblem() }
-        val clicsGroups = newInfo.groupList.map { it.toClicsGroup() }
+        val clicsProblems = newInfo.problemList.filterNot { it.isHidden }.map { it.toClicsProblem() }
+        val clicsGroups = newInfo.groupList.filterNot { it.isHidden }.map { it.toClicsGroup() }
         val clicsOrgs = newInfo.organizationList.map { it.toClicsOrg() }
         val clicsLangs = (newInfo.languagesList + unknownLanguage).map { it.toClicsLang() }
         val clicsTeams = newInfo.teamList.mapNotNull { it.takeUnless { it.isHidden }?.toClicsTeam() }
@@ -483,13 +498,19 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
 
     private fun ContestStateWithScoreboard.toClicsScoreboard(groupId: String?): Scoreboard {
         val info = state.infoAfterEvent!!
+        // group_id comes from the client, so it's the sanitized id we exported, not the internal one
+        val group = if (groupId == null) {
+            info.mainScoreboardGroupId
+        } else {
+            info.groups.keys.firstOrNull { it.sanitizedValue == groupId } ?: groupId.toGroupId()
+        }
         return Scoreboard(
             time = info.startTimeOrZero + lastSubmissionTime,
             contestTime = lastSubmissionTime,
             state = getState(info),
             rows = rankingAfter.order.zip(rankingAfter.ranks)
                 .filter { it.second > 0 }
-                .removeNotInGroup(info, groupId?.toGroupId() ?: info.mainScoreboardGroupId)
+                .removeNotInGroup(info, group)
                 .map { [teamId, rank] ->
                 val row = scoreboardRowAfter(teamId)
                 ScoreboardRow(
@@ -528,12 +549,12 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
     private fun ContestStateWithScoreboard.toClicsAwards() = buildList {
         val info = state.infoAfterEvent!!
         for (award in rankingAfter.awards) {
-            add(Award(award.id, award.citation, award.teams.map { it.sanitizedValue }))
+            add(Award(sanitize(award.id), award.citation, award.teams.map { it.sanitizedValue }))
         }
         for ([index, problem] in info.scoreboardProblems.withIndex()) {
             add(
                 Award(
-                    "first-to-solve-${problem.id}",
+                    "first-to-solve-${problem.id.sanitizedValue}",
                 "First to solve problem ${problem.displayName}",
                 rankingAfter.order.map { it to scoreboardRowAfter(it) }
                     .filter {

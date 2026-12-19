@@ -21,4 +21,5 @@ public data class Problem(
     @SinceClics(FeedVersion.`2022_07`) @JsonName("package") public val problemPackage: List<File>? = null,
     @SinceClics(FeedVersion.`2022_07`) public val statement: List<File>? = null,
     @SinceClics(FeedVersion.`2026_01`) public val attachments: List<File>? = null,
+    @JsonName("icpclive:custom_fields") public val customFields: Map<String, String> = emptyMap(),
 ): ObjectWithId

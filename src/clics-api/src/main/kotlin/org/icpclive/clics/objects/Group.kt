@@ -9,5 +9,6 @@ public data class Group(
     public val icpcId: String? = null,
     public val name: String? = null,
     public val type: String? = null,
-    public val location: Location? = null
+    public val location: Location? = null,
+    @JsonName("icpclive:custom_fields") public val customFields: Map<String, String> = emptyMap()
 ) : ObjectWithId

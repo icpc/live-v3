@@ -26,7 +26,6 @@ public data class CommentaryMessage(
     val relativeTime: Duration,
     val teamIds: List<TeamId>,
     val runIds: List<RunId>,
-    @Required val priority: Int = 0,
     @Required val tags: List<String> = emptyList(),
     @Required val problemIds: List<ProblemId> = emptyList(),
     val sourceId: PersonId? = null,
