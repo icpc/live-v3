@@ -647,9 +647,7 @@ const ProblemTableColumns: GridColDef<ProblemInfo>[] = [
     },
 ];
 
-const TeamTableColumns = (
-    openMedias: MediasOpener,
-): GridColDef<TeamInfo>[] => [
+const TeamTableColumns = (openMedias: MediasOpener): GridColDef<TeamInfo>[] => [
     {
         field: "id",
         headerName: "ID",
