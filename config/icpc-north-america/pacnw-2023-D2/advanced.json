@@ -15,83 +15,17 @@
         }
     },
     {
-        "type": "overrideProblems",
-        "rules": {
-            "ThreeDice-1": {
-                "isHidden": true
-            },
-            "Alchemy-1": {
-                "isHidden": true
-            },
-            "ChampernowneCount-1": {
-                "isHidden": true
-            },
-            "TriangleContainment-1": {
-                "isHidden": true
-            },
-            "ColorTubes-1": {
-                "isHidden": true
-            },
-            "FoodProcessor-1": {
-                "isHidden": true
-            },
-            "DigitsofUnity-1": {
-                "isHidden": true
-            },
-            "BranchManager-1": {
-                "isHidden": true
-            },
-            "CountingSatellites-1": {
-                "isHidden": true
-            },
-            "SunandMoon-1": {
-                "isHidden": true
-            },
-            "AdvertisingICPC-1": {
-                "isHidden": true
-            },
-            "ExponentExchange-1": {
-                "isHidden": true
-            },
-            "LoneKnight-1": {
-                "isHidden": true
-            },
-            "BlueberryWaffle-3": {
-                "isHidden": true
-            },
-            "ProfitableTrip-3": {
-                "isHidden": true
-            },
-            "ChampernowneCount-3": {
-                "isHidden": true
-            },
-            "TriangleContainment-3": {
-                "isHidden": true
-            },
-            "ColorTubes-3": {
-                "isHidden": true
-            },
-            "FoodProcessor-3": {
-                "isHidden": true
-            },
-            "GreedyIncreasingSubsequences-3": {
-                "isHidden": true
-            },
-            "BranchManager-3": {
-                "isHidden": true
-            },
-            "ICouldHaveWon-3": {
-                "isHidden": true
-            },
-            "SunandMoon-3": {
-                "isHidden": true
-            },
-            "EverythingIsANail-3": {
-                "isHidden": true
-            },
-            "FamilyVisits-3": {
-                "isHidden": true
+        "type": "overrideProblemTemplate",
+        "regexes": {
+            "p": {
+                "from": "{problem.id}",
+                "rules": {
+                    ".*-1$": {"hidden": "true"},
+                    ".*-2$": {"hidden": "false"},
+                    ".*-3$": {"hidden": "true"}
+                }
             }
-        }
+        },
+        "isHidden": "{regexes.p.hidden}"
     }
 ]
