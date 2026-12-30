@@ -1156,6 +1156,38 @@
                 }
             ]
         },
+        "org.icpclive.cds.api.Location": {
+            "type": "object",
+            "properties": {
+                "latitude": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "longitude": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                }
+            },
+            "additionalProperties": false,
+            "required": []
+        },
+        "TemplateOrValue?(kotlin.String,org.icpclive.cds.api.Location)": {
+            "oneOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "#/$defs/org.icpclive.cds.api.Location"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
         "overrideOrganizationTemplate": {
             "type": "object",
             "properties": {
@@ -1224,10 +1256,7 @@
                     ]
                 },
                 "location": {
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,org.icpclive.cds.api.Location)"
                 }
             },
             "additionalProperties": false,
@@ -1416,16 +1445,39 @@
                 "rules"
             ]
         },
-        "org.icpclive.cds.api.ScoreMergeMode?": {
+        "TemplateOrValue?(kotlin.String,kotlin.Int)": {
             "oneOf": [
                 {
-                    "enum": [
-                        "MAX_PER_GROUP",
-                        "MAX_TOTAL",
-                        "LAST",
-                        "LAST_OK",
-                        "SUM"
-                    ]
+                    "type": "number"
+                },
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "TemplateOrValue?(kotlin.String,kotlin.Double)": {
+            "oneOf": [
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "TemplateOrValue?(kotlin.String,kotlin.Boolean)": {
+            "oneOf": [
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "string"
                 },
                 {
                     "type": "null"
@@ -1473,6 +1525,130 @@
             "additionalProperties": false,
             "required": [
                 "type"
+            ]
+        },
+        "org.icpclive.cds.api.FtsMode": {
+            "oneOf": [
+                {
+                    "$ref": "#/$defs/auto"
+                },
+                {
+                    "$ref": "#/$defs/custom"
+                },
+                {
+                    "$ref": "#/$defs/hidden"
+                }
+            ]
+        },
+        "TemplateOrValue?(kotlin.String,org.icpclive.cds.api.FtsMode)": {
+            "oneOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "#/$defs/org.icpclive.cds.api.FtsMode"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "overrideProblemTemplate": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "const": "overrideProblemTemplate",
+                    "default": "overrideProblemTemplate"
+                },
+                "regexes": {
+                    "$ref": "#/$defs/kotlin.collections.LinkedHashMap(kotlin.String,org.icpclive.cds.tunning.TemplateRegexParser)"
+                },
+                "displayName": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "fullName": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "color": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "ordinal": {
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,kotlin.Int)"
+                },
+                "minScore": {
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,kotlin.Double)"
+                },
+                "maxScore": {
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,kotlin.Double)"
+                },
+                "scoreMergeMode": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "isHidden": {
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,kotlin.Boolean)"
+                },
+                "weight": {
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,kotlin.Int)"
+                },
+                "ftsMode": {
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,org.icpclive.cds.api.FtsMode)"
+                },
+                "customFields": {
+                    "$ref": "#/$defs/kotlin.collections.LinkedHashMap?(kotlin.String,kotlin.String)"
+                },
+                "uuid": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "timeLimitSeconds": {
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,kotlin.Double)"
+                },
+                "memoryLimitMegabytes": {
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,kotlin.Double)"
+                },
+                "outputLimitMegabytes": {
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,kotlin.Double)"
+                },
+                "codeLimitKilobytes": {
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,kotlin.Double)"
+                },
+                "testDataCount": {
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,kotlin.Int)"
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "type"
+            ]
+        },
+        "org.icpclive.cds.api.ScoreMergeMode?": {
+            "oneOf": [
+                {
+                    "enum": [
+                        "MAX_PER_GROUP",
+                        "MAX_TOTAL",
+                        "LAST",
+                        "LAST_OK",
+                        "SUM"
+                    ]
+                },
+                {
+                    "type": "null"
+                }
             ]
         },
         "org.icpclive.cds.api.FtsMode?": {
@@ -1547,6 +1723,45 @@
                 },
                 "ftsMode": {
                     "$ref": "#/$defs/org.icpclive.cds.api.FtsMode?"
+                },
+                "customFields": {
+                    "$ref": "#/$defs/kotlin.collections.LinkedHashMap?(kotlin.String,kotlin.String)"
+                },
+                "uuid": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "timeLimitSeconds": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "memoryLimitMegabytes": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "outputLimitMegabytes": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "codeLimitKilobytes": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "testDataCount": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
                 }
             },
             "additionalProperties": false,
@@ -1821,6 +2036,44 @@
                 }
             ]
         },
+        "org.icpclive.cds.api.TeamLocation": {
+            "type": "object",
+            "properties": {
+                "x": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "y": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "rotation": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                }
+            },
+            "additionalProperties": false,
+            "required": []
+        },
+        "TemplateOrValue?(kotlin.String,org.icpclive.cds.api.TeamLocation)": {
+            "oneOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "#/$defs/org.icpclive.cds.api.TeamLocation"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
         "overrideTeamTemplate": {
             "type": "object",
             "properties": {
@@ -1889,22 +2142,13 @@
                     ]
                 },
                 "isHidden": {
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,kotlin.Boolean)"
                 },
                 "isOutOfContest": {
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,kotlin.Boolean)"
                 },
                 "location": {
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,org.icpclive.cds.api.TeamLocation)"
                 }
             },
             "additionalProperties": false,
@@ -2096,6 +2340,9 @@
                 },
                 {
                     "$ref": "#/$defs/overridePersons"
+                },
+                {
+                    "$ref": "#/$defs/overrideProblemTemplate"
                 },
                 {
                     "$ref": "#/$defs/overrideProblems"

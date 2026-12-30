@@ -1,7 +1,13 @@
 package org.icpclive.cds.plugins.clics
 
 import io.ktor.http.URLBuilder
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.serializer
+import kotlinx.serialization.json.Json
 import org.icpclive.cds.api.*
+import org.icpclive.cds.api.Color
 import org.icpclive.cds.settings.Credential
 import org.icpclive.cds.util.logger
 import org.icpclive.cds.api.Location
@@ -150,7 +156,7 @@ internal class ClicsModel {
                 teamOrganization?.country?.takeIf { it.isNotEmpty() }?.let { add(it.toGroupId()) }
             },
             hashTag = customFields["hashTag"] ?: teamOrganization?.twitterHashtag,
-            color = customFields["color"]?.let { Color.normalize(it) },
+            color = customFields["color"]?.toColor(),
             medias = buildMap {
                 put(TeamMediaType.PHOTO, photo.mapNotNull { it.toApi() })
                 put(TeamMediaType.RECORD, video.mapNotNull { it.toApi() })
@@ -197,7 +203,7 @@ internal class ClicsModel {
                 when (resultType) {
                     ContestResultType.ICPC -> verdict.toICPCRunResult()
                     ContestResultType.IOI -> RunResult.IOI(
-                        score = listOf(judgment?.score ?: 0.0),
+                        score = judgment?.customFields?.get("score")?.toScoreList() ?: listOf(judgment?.score ?: 0.0),
                         wrongVerdict = verdict.takeIf { judgment?.score == null },
                     )
                 }
@@ -219,11 +225,33 @@ internal class ClicsModel {
         displayName = label,
         fullName = name,
         ordinal = ordinal,
-        color = rgb?.let { Color.normalize(it) },
+        color = rgb?.toColor(),
         maxScore = if (resultType == ContestResultType.IOI) maxScore else null,
         minScore = if (resultType == ContestResultType.IOI) customFields["minScore"]?.toDoubleOrNull() else null,
         weight = customFields["weight"]?.toIntOrNull() ?: 1,
+        scoreMergeMode = customFields["scoreMergeMode"]?.let { mode -> ScoreMergeMode.entries.firstOrNull { it.name == mode } },
+        ftsMode = customFields["ftsMode"]?.toFtsMode() ?: FtsMode.Auto,
+        customFields = customFields - setOf("minScore", "weight", "scoreMergeMode", "ftsMode"),
+        uuid = uuid,
+        timeLimit = timeLimit,
+        memoryLimit = memoryLimit,
+        outputLimit = outputLimit,
+        codeLimit = codeLimit,
+        testDataCount = testDataCount,
     )
+
+    private fun String.toColor(): Color? = takeIf { it.isNotBlank() }?.let { Color.normalize(it) }
+
+    private fun String.toFtsMode(): FtsMode? = decodeCustomField("ftsMode", FtsMode.serializer())
+
+    private fun String.toScoreList(): List<Double>? = decodeCustomField("score", ListSerializer(Double.serializer()))
+
+    private fun <T: Any> String.decodeCustomField(name: String, serializer: KSerializer<T>): T? = try {
+        Json.decodeFromString(serializer, this)
+    } catch (e: SerializationException) {
+        logger(ClicsModel::class).warning { "Can't interpret `$this` as $name, ignoring it: ${e.message}" }
+        null
+    }
 
     private fun Organization.toApi() = OrganizationInfo(
         id = id.toOrganizationId(),

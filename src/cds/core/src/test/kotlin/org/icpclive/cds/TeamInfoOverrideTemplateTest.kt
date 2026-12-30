@@ -9,6 +9,7 @@ import org.icpclive.cds.api.TeamLocation
 import org.icpclive.cds.api.TeamMediaType
 import org.icpclive.cds.api.toTeamId
 import org.icpclive.cds.tunning.OverrideTeamTemplate
+import org.icpclive.cds.tunning.TemplateOrValue
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -89,9 +90,9 @@ object TeamInfoOverrideTemplateTest {
         )
 
         val newInfo = OverrideTeamTemplate(
-            isHidden = "{hide}",
-            isOutOfContest = "{showInStandings}",
-            location = "{place}",
+            isHidden = TemplateOrValue.Template("{hide}"),
+            isOutOfContest = TemplateOrValue.Template("{showInStandings}"),
+            location = TemplateOrValue.Template("{place}"),
         ).process(info)
         val team = newInfo.teams["a".toTeamId()]
         assertNotNull(team)
@@ -105,9 +106,9 @@ object TeamInfoOverrideTemplateTest {
         val info = contestInfo(customFields = mapOf("place" to "not a json"))
 
         val newInfo = OverrideTeamTemplate(
-            isHidden = "{noSuchField}",
-            isOutOfContest = "maybe",
-            location = "{place}",
+            isHidden = TemplateOrValue.Template("{noSuchField}"),
+            isOutOfContest = TemplateOrValue.Template("maybe"),
+            location = TemplateOrValue.Template("{place}"),
         ).process(info)
         val team = newInfo.teams["a".toTeamId()]
         assertNotNull(team)

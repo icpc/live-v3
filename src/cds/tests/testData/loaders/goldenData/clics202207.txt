@@ -25,7 +25,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 2.0,
+                "testDataCount": 2
             },
             {
                 "id": "B-uniform-jumps-small-SRWPWS",
@@ -40,7 +43,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 2.0,
+                "testDataCount": 11
             },
             {
                 "id": "C-binary-string-HVFWFC",
@@ -55,7 +61,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 0.5,
+                "testDataCount": 50
             },
             {
                 "id": "D-railways-CLLTEH",
@@ -70,7 +79,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 4.0,
+                "testDataCount": 61
             },
             {
                 "id": "E-spinach-pizza-WAUHYC",
@@ -85,7 +97,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 2.0,
+                "testDataCount": 51
             },
             {
                 "id": "F-chat-SEOHSI",
@@ -100,7 +115,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 2.0,
+                "testDataCount": 6
             },
             {
                 "id": "G-tree-game-TNLSWY",
@@ -115,7 +133,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 2.0,
+                "testDataCount": 26
             },
             {
                 "id": "H-controller-VPDPII",
@@ -130,7 +151,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 2.0,
+                "testDataCount": 25
             },
             {
                 "id": "I-game-with-intervals-OVKMEY",
@@ -145,7 +169,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 2.0,
+                "testDataCount": 29
             },
             {
                 "id": "J-italian-graph-RXDVPR",
@@ -160,7 +187,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 2.0,
+                "testDataCount": 38
             },
             {
                 "id": "K-graph-coloring-JXMMZU",
@@ -175,7 +205,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 2.0,
+                "testDataCount": 13
             },
             {
                 "id": "L-lego-tree-LEXJJO",
@@ -190,7 +223,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 2.0,
+                "testDataCount": 48
             }
         ],
         "teams": [

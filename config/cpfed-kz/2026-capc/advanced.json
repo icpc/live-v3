@@ -27,53 +27,7 @@
         "displayName": "{regexes.fromName.teamName}"
     },
     {
-        "type": "overrideProblems",
-        "rules": {
-            "A": {
-                "ftsMode": {
-                    "type": "hidden"
-                }
-            },
-            "B": {
-                "ftsMode": {
-                    "type": "hidden"
-                }
-            },
-            "C": {
-                "ftsMode": {
-                    "type": "hidden"
-                }
-            },
-            "D": {
-                "ftsMode": {
-                    "type": "hidden"
-                }
-            },
-            "E": {
-                "ftsMode": {
-                    "type": "hidden"
-                }
-            },
-            "F": {
-                "ftsMode": {
-                    "type": "hidden"
-                }
-            },
-            "G": {
-                "ftsMode": {
-                    "type": "hidden"
-                }
-            },
-            "H": {
-                "ftsMode": {
-                    "type": "hidden"
-                }
-            },
-            "I": {
-                "ftsMode": {
-                    "type": "hidden"
-                }
-            }
-        }
+        "type": "overrideProblemTemplate",
+        "ftsMode": {"type": "hidden"}
     }
 ]

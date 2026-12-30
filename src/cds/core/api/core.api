@@ -298,7 +298,15 @@ public final class org/icpclive/cds/api/Color {
 
 public final class org/icpclive/cds/api/Color$Companion {
 	public final fun normalize-EeEdoMw (Ljava/lang/String;)Ljava/lang/String;
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/icpclive/cds/api/ColorSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lorg/icpclive/cds/api/ColorSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun deserialize-EeEdoMw (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/String;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun serialize-Mimyzdg (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/String;)V
 }
 
 public final class org/icpclive/cds/api/CommentaryMessage {
@@ -1645,11 +1653,18 @@ public final class org/icpclive/cds/api/ProblemId$Companion {
 
 public final class org/icpclive/cds/api/ProblemInfo {
 	public static final field Companion Lorg/icpclive/cds/api/ProblemInfo$Companion;
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Lorg/icpclive/cds/api/ScoreMergeMode;ZILorg/icpclive/cds/api/FtsMode;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Lorg/icpclive/cds/api/ScoreMergeMode;ZILorg/icpclive/cds/api/FtsMode;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Lorg/icpclive/cds/api/ScoreMergeMode;ZILorg/icpclive/cds/api/FtsMode;Ljava/util/Map;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Lorg/icpclive/cds/api/ScoreMergeMode;ZILorg/icpclive/cds/api/FtsMode;Ljava/util/Map;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Integer;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-Xzdl60o ()Ljava/lang/String;
 	public final fun component10 ()I
 	public final fun component11 ()Lorg/icpclive/cds/api/FtsMode;
+	public final fun component12 ()Ljava/util/Map;
+	public final fun component13 ()Ljava/lang/String;
+	public final fun component14 ()Ljava/lang/Double;
+	public final fun component15 ()Ljava/lang/Double;
+	public final fun component16 ()Ljava/lang/Double;
+	public final fun component17 ()Ljava/lang/Double;
+	public final fun component18 ()Ljava/lang/Integer;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()I
@@ -1658,18 +1673,25 @@ public final class org/icpclive/cds/api/ProblemInfo {
 	public final fun component7-_jCth4M ()Ljava/lang/String;
 	public final fun component8 ()Lorg/icpclive/cds/api/ScoreMergeMode;
 	public final fun component9 ()Z
-	public final fun copy-QeUGnp4 (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Lorg/icpclive/cds/api/ScoreMergeMode;ZILorg/icpclive/cds/api/FtsMode;)Lorg/icpclive/cds/api/ProblemInfo;
-	public static synthetic fun copy-QeUGnp4$default (Lorg/icpclive/cds/api/ProblemInfo;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Lorg/icpclive/cds/api/ScoreMergeMode;ZILorg/icpclive/cds/api/FtsMode;ILjava/lang/Object;)Lorg/icpclive/cds/api/ProblemInfo;
+	public final fun copy-xjrYQWs (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Lorg/icpclive/cds/api/ScoreMergeMode;ZILorg/icpclive/cds/api/FtsMode;Ljava/util/Map;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Integer;)Lorg/icpclive/cds/api/ProblemInfo;
+	public static synthetic fun copy-xjrYQWs$default (Lorg/icpclive/cds/api/ProblemInfo;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Lorg/icpclive/cds/api/ScoreMergeMode;ZILorg/icpclive/cds/api/FtsMode;Ljava/util/Map;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Integer;ILjava/lang/Object;)Lorg/icpclive/cds/api/ProblemInfo;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCodeLimit ()Ljava/lang/Double;
 	public final fun getColor-_jCth4M ()Ljava/lang/String;
+	public final fun getCustomFields ()Ljava/util/Map;
 	public final fun getDisplayName ()Ljava/lang/String;
 	public final fun getFtsMode ()Lorg/icpclive/cds/api/FtsMode;
 	public final fun getFullName ()Ljava/lang/String;
 	public final fun getId-Xzdl60o ()Ljava/lang/String;
 	public final fun getMaxScore ()Ljava/lang/Double;
+	public final fun getMemoryLimit ()Ljava/lang/Double;
 	public final fun getMinScore ()Ljava/lang/Double;
 	public final fun getOrdinal ()I
+	public final fun getOutputLimit ()Ljava/lang/Double;
 	public final fun getScoreMergeMode ()Lorg/icpclive/cds/api/ScoreMergeMode;
+	public final fun getTestDataCount ()Ljava/lang/Integer;
+	public final fun getTimeLimit ()Ljava/lang/Double;
+	public final fun getUuid ()Ljava/lang/String;
 	public final fun getWeight ()I
 	public fun hashCode ()I
 	public final fun isHidden ()Z
@@ -2887,15 +2909,15 @@ public final class org/icpclive/cds/tunning/OverrideGroups$Override$Companion {
 public final class org/icpclive/cds/tunning/OverrideOrganizationTemplate : org/icpclive/cds/tunning/Desugarable, org/icpclive/cds/tunning/TuningRule {
 	public static final field Companion Lorg/icpclive/cds/tunning/OverrideOrganizationTemplate$Companion;
 	public fun <init> ()V
-	public fun <init> (Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;)V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/util/Map;
 	public final fun component10 ()Ljava/util/List;
 	public final fun component11 ()Ljava/util/List;
 	public final fun component12 ()Ljava/util/Map;
 	public final fun component13 ()Ljava/lang/String;
 	public final fun component14 ()Ljava/lang/String;
-	public final fun component15 ()Ljava/lang/String;
+	public final fun component15 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/util/List;
@@ -2904,8 +2926,8 @@ public final class org/icpclive/cds/tunning/OverrideOrganizationTemplate : org/i
 	public final fun component7 ()Ljava/util/List;
 	public final fun component8 ()Ljava/util/List;
 	public final fun component9 ()Ljava/lang/String;
-	public final fun copy (Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/icpclive/cds/tunning/OverrideOrganizationTemplate;
-	public static synthetic fun copy$default (Lorg/icpclive/cds/tunning/OverrideOrganizationTemplate;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/icpclive/cds/tunning/OverrideOrganizationTemplate;
+	public final fun copy (Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;)Lorg/icpclive/cds/tunning/OverrideOrganizationTemplate;
+	public static synthetic fun copy$default (Lorg/icpclive/cds/tunning/OverrideOrganizationTemplate;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;ILjava/lang/Object;)Lorg/icpclive/cds/tunning/OverrideOrganizationTemplate;
 	public fun desugar (Lorg/icpclive/cds/api/ContestInfo;)Lorg/icpclive/cds/tunning/TuningRule;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCountry ()Ljava/lang/String;
@@ -2919,7 +2941,7 @@ public final class org/icpclive/cds/tunning/OverrideOrganizationTemplate : org/i
 	public final fun getExtraLogos ()Ljava/util/List;
 	public final fun getFullName ()Ljava/lang/String;
 	public final fun getIcpcId ()Ljava/lang/String;
-	public final fun getLocation ()Ljava/lang/String;
+	public final fun getLocation ()Lorg/icpclive/cds/tunning/TemplateOrValue;
 	public final fun getLogo ()Ljava/util/List;
 	public final fun getRegexes ()Ljava/util/Map;
 	public final fun getUrl ()Ljava/lang/String;
@@ -3062,6 +3084,70 @@ public final class org/icpclive/cds/tunning/OverridePersons$Override$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class org/icpclive/cds/tunning/OverrideProblemTemplate : org/icpclive/cds/tunning/Desugarable, org/icpclive/cds/tunning/TuningRule {
+	public static final field Companion Lorg/icpclive/cds/tunning/OverrideProblemTemplate$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Ljava/util/Map;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;)V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Ljava/util/Map;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun component10 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun component11 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun component12 ()Ljava/util/Map;
+	public final fun component13 ()Ljava/lang/String;
+	public final fun component14 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun component15 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun component16 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun component17 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun component18 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun component6 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun component7 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun copy (Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Ljava/util/Map;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;)Lorg/icpclive/cds/tunning/OverrideProblemTemplate;
+	public static synthetic fun copy$default (Lorg/icpclive/cds/tunning/OverrideProblemTemplate;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Ljava/util/Map;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;ILjava/lang/Object;)Lorg/icpclive/cds/tunning/OverrideProblemTemplate;
+	public fun desugar (Lorg/icpclive/cds/api/ContestInfo;)Lorg/icpclive/cds/tunning/TuningRule;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCodeLimit ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun getColor ()Ljava/lang/String;
+	public final fun getCustomFields ()Ljava/util/Map;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getFtsMode ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun getFullName ()Ljava/lang/String;
+	public final fun getMaxScore ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun getMemoryLimit ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun getMinScore ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun getOrdinal ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun getOutputLimit ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun getRegexes ()Ljava/util/Map;
+	public final fun getScoreMergeMode ()Ljava/lang/String;
+	public final fun getTestDataCount ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun getTimeLimit ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun getUuid ()Ljava/lang/String;
+	public final fun getWeight ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public fun hashCode ()I
+	public final fun isHidden ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public fun process (Lorg/icpclive/cds/api/ContestInfo;)Lorg/icpclive/cds/api/ContestInfo;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/icpclive/cds/tunning/OverrideProblemTemplate$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/icpclive/cds/tunning/OverrideProblemTemplate$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/icpclive/cds/tunning/OverrideProblemTemplate;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/icpclive/cds/tunning/OverrideProblemTemplate;)V
+}
+
+public final class org/icpclive/cds/tunning/OverrideProblemTemplate$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class org/icpclive/cds/tunning/OverrideProblems : org/icpclive/cds/tunning/TuningRule {
 	public static final field Companion Lorg/icpclive/cds/tunning/OverrideProblems$Companion;
 	public fun <init> (Ljava/util/Map;)V
@@ -3092,16 +3178,23 @@ public final class org/icpclive/cds/tunning/OverrideProblems$Companion {
 public final class org/icpclive/cds/tunning/OverrideProblems$Override {
 	public static final field Companion Lorg/icpclive/cds/tunning/OverrideProblems$Override$Companion;
 	public fun <init> ()V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Double;Ljava/lang/Double;Lorg/icpclive/cds/api/ScoreMergeMode;Ljava/lang/Boolean;Ljava/lang/Integer;Lorg/icpclive/cds/api/FtsMode;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Double;Ljava/lang/Double;Lorg/icpclive/cds/api/ScoreMergeMode;Ljava/lang/Boolean;Ljava/lang/Integer;Lorg/icpclive/cds/api/FtsMode;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Double;Ljava/lang/Double;Lorg/icpclive/cds/api/ScoreMergeMode;Ljava/lang/Boolean;Ljava/lang/Integer;Lorg/icpclive/cds/api/FtsMode;Ljava/util/Map;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Double;Ljava/lang/Double;Lorg/icpclive/cds/api/ScoreMergeMode;Ljava/lang/Boolean;Ljava/lang/Integer;Lorg/icpclive/cds/api/FtsMode;Ljava/util/Map;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Integer;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCodeLimit ()Ljava/lang/Double;
 	public final fun getColor-_jCth4M ()Ljava/lang/String;
+	public final fun getCustomFields ()Ljava/util/Map;
 	public final fun getDisplayName ()Ljava/lang/String;
 	public final fun getFtsMode ()Lorg/icpclive/cds/api/FtsMode;
 	public final fun getFullName ()Ljava/lang/String;
 	public final fun getMaxScore ()Ljava/lang/Double;
+	public final fun getMemoryLimit ()Ljava/lang/Double;
 	public final fun getMinScore ()Ljava/lang/Double;
 	public final fun getOrdinal ()Ljava/lang/Integer;
+	public final fun getOutputLimit ()Ljava/lang/Double;
 	public final fun getScoreMergeMode ()Lorg/icpclive/cds/api/ScoreMergeMode;
+	public final fun getTestDataCount ()Ljava/lang/Integer;
+	public final fun getTimeLimit ()Ljava/lang/Double;
+	public final fun getUuid ()Ljava/lang/String;
 	public final fun getWeight ()Ljava/lang/Integer;
 	public final fun isHidden ()Ljava/lang/Boolean;
 }
@@ -3197,17 +3290,17 @@ public final class org/icpclive/cds/tunning/OverrideScoreboardSettings$Companion
 public final class org/icpclive/cds/tunning/OverrideTeamTemplate : org/icpclive/cds/tunning/Desugarable, org/icpclive/cds/tunning/TuningRule {
 	public static final field Companion Lorg/icpclive/cds/tunning/OverrideTeamTemplate$Companion;
 	public fun <init> ()V
-	public fun <init> (Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;)V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/util/Map;
 	public final fun component10 ()Ljava/util/Map;
 	public final fun component11 ()Ljava/lang/String;
 	public final fun component12 ()Ljava/util/List;
 	public final fun component13 ()Ljava/util/List;
 	public final fun component14 ()Ljava/lang/String;
-	public final fun component15 ()Ljava/lang/String;
-	public final fun component16 ()Ljava/lang/String;
-	public final fun component17 ()Ljava/lang/String;
+	public final fun component15 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun component16 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun component17 ()Lorg/icpclive/cds/tunning/TemplateOrValue;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/util/List;
 	public final fun component4 ()Ljava/util/List;
@@ -3216,8 +3309,8 @@ public final class org/icpclive/cds/tunning/OverrideTeamTemplate : org/icpclive/
 	public final fun component7 ()Ljava/lang/String;
 	public final fun component8 ()Ljava/util/Map;
 	public final fun component9 ()Ljava/util/Map;
-	public final fun copy (Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/icpclive/cds/tunning/OverrideTeamTemplate;
-	public static synthetic fun copy$default (Lorg/icpclive/cds/tunning/OverrideTeamTemplate;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/icpclive/cds/tunning/OverrideTeamTemplate;
+	public final fun copy (Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;)Lorg/icpclive/cds/tunning/OverrideTeamTemplate;
+	public static synthetic fun copy$default (Lorg/icpclive/cds/tunning/OverrideTeamTemplate;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;Lorg/icpclive/cds/tunning/TemplateOrValue;ILjava/lang/Object;)Lorg/icpclive/cds/tunning/OverrideTeamTemplate;
 	public fun desugar (Lorg/icpclive/cds/api/ContestInfo;)Lorg/icpclive/cds/tunning/TuningRule;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getColor ()Ljava/lang/String;
@@ -3229,15 +3322,15 @@ public final class org/icpclive/cds/tunning/OverrideTeamTemplate : org/icpclive/
 	public final fun getGroups ()Ljava/util/List;
 	public final fun getHashTag ()Ljava/lang/String;
 	public final fun getIcpcId ()Ljava/lang/String;
-	public final fun getLocation ()Ljava/lang/String;
+	public final fun getLocation ()Lorg/icpclive/cds/tunning/TemplateOrValue;
 	public final fun getMedias ()Ljava/util/Map;
 	public final fun getOrganizationId ()Ljava/lang/String;
 	public final fun getReactionVideoTemplate ()Ljava/util/List;
 	public final fun getRegexes ()Ljava/util/Map;
 	public final fun getSourceTemplate ()Ljava/util/List;
 	public fun hashCode ()I
-	public final fun isHidden ()Ljava/lang/String;
-	public final fun isOutOfContest ()Ljava/lang/String;
+	public final fun isHidden ()Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public final fun isOutOfContest ()Lorg/icpclive/cds/tunning/TemplateOrValue;
 	public fun process (Lorg/icpclive/cds/api/ContestInfo;)Lorg/icpclive/cds/api/ContestInfo;
 	public fun toString ()Ljava/lang/String;
 }
@@ -3361,6 +3454,45 @@ public abstract interface class org/icpclive/cds/tunning/SimpleDesugarable : org
 	public fun desugar (Lorg/icpclive/cds/api/ContestInfo;)Lorg/icpclive/cds/tunning/TuningRule;
 }
 
+public abstract class org/icpclive/cds/tunning/TemplateOrValue {
+	public static final field Companion Lorg/icpclive/cds/tunning/TemplateOrValue$Companion;
+}
+
+public final class org/icpclive/cds/tunning/TemplateOrValue$Companion {
+	public final fun serializer (Lkotlinx/serialization/KSerializer;)Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/icpclive/cds/tunning/TemplateOrValue$Template : org/icpclive/cds/tunning/TemplateOrValue {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lorg/icpclive/cds/tunning/TemplateOrValue$Template;
+	public static synthetic fun copy$default (Lorg/icpclive/cds/tunning/TemplateOrValue$Template;Ljava/lang/String;ILjava/lang/Object;)Lorg/icpclive/cds/tunning/TemplateOrValue$Template;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTemplate ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/icpclive/cds/tunning/TemplateOrValue$Value : org/icpclive/cds/tunning/TemplateOrValue {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Lorg/icpclive/cds/tunning/TemplateOrValue$Value;
+	public static synthetic fun copy$default (Lorg/icpclive/cds/tunning/TemplateOrValue$Value;Ljava/lang/Object;ILjava/lang/Object;)Lorg/icpclive/cds/tunning/TemplateOrValue$Value;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/icpclive/cds/tunning/TemplateOrValueSerializer : kotlinx/serialization/KSerializer {
+	public fun <init> (Lkotlinx/serialization/KSerializer;)V
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/icpclive/cds/tunning/TemplateOrValue;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/icpclive/cds/tunning/TemplateOrValue;)V
+}
+
 public final class org/icpclive/cds/tunning/TemplateRegexParser {
 	public static final field Companion Lorg/icpclive/cds/tunning/TemplateRegexParser$Companion;
 	public fun <init> (Ljava/lang/String;Ljava/util/Map;)V
@@ -3387,6 +3519,8 @@ public final class org/icpclive/cds/tunning/TemplateSubstitutionBuilder {
 	public final fun addJson (Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;)V
 	public final fun addOrganization (Lorg/icpclive/cds/api/OrganizationInfo;Ljava/lang/String;)V
 	public static synthetic fun addOrganization$default (Lorg/icpclive/cds/tunning/TemplateSubstitutionBuilder;Lorg/icpclive/cds/api/OrganizationInfo;Ljava/lang/String;ILjava/lang/Object;)V
+	public final fun addProblem (Lorg/icpclive/cds/api/ProblemInfo;Ljava/lang/String;Z)V
+	public static synthetic fun addProblem$default (Lorg/icpclive/cds/tunning/TemplateSubstitutionBuilder;Lorg/icpclive/cds/api/ProblemInfo;Ljava/lang/String;ZILjava/lang/Object;)V
 	public final fun addRegex (Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateRegexParser;Ljava/lang/String;)V
 	public static synthetic fun addRegex$default (Lorg/icpclive/cds/tunning/TemplateSubstitutionBuilder;Ljava/lang/String;Lorg/icpclive/cds/tunning/TemplateRegexParser;Ljava/lang/String;ILjava/lang/Object;)V
 	public final fun addTeam (Lorg/icpclive/cds/api/TeamInfo;Ljava/lang/String;Z)V
@@ -3415,6 +3549,7 @@ public abstract interface class org/icpclive/cds/tunning/TuningRule {
 
 public final class org/icpclive/cds/tunning/TuningRule$Companion {
 	public final fun fromOrganizationFields (Ljava/util/Map;)Lorg/icpclive/cds/tunning/TuningRule;
+	public final fun fromProblemFields (Ljava/util/Map;)Lorg/icpclive/cds/tunning/TuningRule;
 	public final fun fromTeamFields (Ljava/util/Map;)Lorg/icpclive/cds/tunning/TuningRule;
 	public final fun listFromInputStream (Ljava/io/InputStream;)Ljava/util/List;
 	public final fun listFromString (Ljava/lang/String;)Ljava/util/List;

@@ -10,8 +10,8 @@ import org.icpclive.cds.util.ListOrSingleOrNullElementSerializer
  *
  * Each field is transformed to the corresponding field of [OverrideTeams.Override].
  *
- * Fields, which are not strings in [OverrideTeams.Override], are still set as strings here, so that substitutions can be used.
- * Boolean ones accept `true`/`yes` and `false`/`no` in any case, object ones accept json.
+ * Fields, which are not strings in [OverrideTeams.Override], can be set here either as is, or as strings, so that substitutions can be used. Substitutions are done only in strings.
+ * As strings, boolean ones accept `true`/`yes` and `false`/`no` in any case, object ones accept json.
  * Empty value, as well as a value which can't be interpreted, means the field is not overridden.
  *
  * All string values are used after substitution of templates of form `{variableName}` to corresponding values.
@@ -92,9 +92,9 @@ public data class OverrideTeamTemplate(
     public val reactionVideoTemplate: List<MediaType>? = null,
     public val sourceTemplate: List<MediaType>? = null,
     public val icpcId: String? = null,
-    public val isHidden: String? = null,
-    public val isOutOfContest: String? = null,
-    public val location: String? = null,
+    public val isHidden: TemplateOrValue<Boolean>? = null,
+    public val isOutOfContest: TemplateOrValue<Boolean>? = null,
+    public val location: TemplateOrValue<TeamLocation>? = null,
 ): Desugarable, TuningRule {
 
     override fun process(info: ContestInfo): ContestInfo {
@@ -117,13 +117,13 @@ public data class OverrideTeamTemplate(
                         medias = medias?.mapValues { (_, v) -> v.map { substitute(it) } },
                         extraMedias = extraMedias?.mapValues { (_, v) -> v.map { substitute(it) } },
                         customFields = customFields?.mapValues { (_, v) -> substituteRaw(v) },
-                        color = substituteRaw(color)?.let { Color.normalize(it) },
+                        color = substituteRaw(color)?.toColorOrNull(),
                         reactionVideoTemplate = reactionVideoTemplate?.map { substitute(it) },
                         sourceTemplate = sourceTemplate?.map { substitute(it) },
                         icpcId = substituteRaw(icpcId),
-                        isHidden = substituteRaw(isHidden).toBooleanOrNullAndWarn("isHidden"),
-                        isOutOfContest = substituteRaw(isOutOfContest).toBooleanOrNullAndWarn("isOutOfContest"),
-                        location = substituteRaw(location).toObjectOrNullAndWarn("location"),
+                        isHidden = substitute(isHidden) { it.toBooleanOrNullAndWarn("isHidden") },
+                        isOutOfContest = substitute(isOutOfContest) { it.toBooleanOrNullAndWarn("isOutOfContest") },
+                        location = substitute(location) { it.toObjectOrNullAndWarn("location") },
                     )
                 }
             }

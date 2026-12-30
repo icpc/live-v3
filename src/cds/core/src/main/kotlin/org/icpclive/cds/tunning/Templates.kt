@@ -15,6 +15,7 @@ import kotlinx.serialization.serializer
 import org.icpclive.cds.api.*
 import org.icpclive.cds.util.logger
 import org.icpclive.cds.util.runCatchingIfNotCancellation
+import kotlin.enums.enumEntries
 
 
 private val templateRegex = SerializableRegex("\\{(!?[a-z0-9A-Z_.-]*)}")
@@ -66,8 +67,8 @@ internal class TemplateSubstitutorImpl(private val data: JsonObject) : TemplateS
         }
         return when (result) {
             is JsonArray, is JsonObject -> Json.encodeToString(result)
-            is JsonPrimitive -> result.content
             JsonNull -> null
+            is JsonPrimitive -> result.content
         }
     }
 
@@ -89,10 +90,16 @@ internal class TemplateSubstitutorImpl(private val data: JsonObject) : TemplateS
     override fun substitute(data: String, sanitizer: (String) -> String): String = data.getTemplateValue(sanitizer)
 }
 
-internal fun getSubstitutor(regexes: Map<String, TemplateRegexParser>, teamInfo: TeamInfo?, orgInfo: OrganizationInfo?): TemplateSubstitutor {
+internal fun getSubstitutor(
+    regexes: Map<String, TemplateRegexParser>,
+    teamInfo: TeamInfo?,
+    orgInfo: OrganizationInfo?,
+    problemInfo: ProblemInfo? = null,
+): TemplateSubstitutor {
     return buildTemplateSubstitutor {
         teamInfo?.let(::addTeam)
         orgInfo?.let(::addOrganization)
+        problemInfo?.let(::addProblem)
         regexes.forEach { (name, parser) -> addRegex(name, parser) }
     }
 }
@@ -115,6 +122,29 @@ internal fun String?.toBooleanOrNullAndWarn(fieldName: String): Boolean? = when 
     else -> {
         templateLogger.warning { "Can't interpret `$value` as a boolean value of `$fieldName`, ignoring it" }
         null
+    }
+}
+
+private inline fun <T: Any> String?.toNumberOrNullAndWarn(typeName: String, fieldName: String, parse: (String) -> T?): T? {
+    val value = this?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    return parse(value).also {
+        if (it == null) templateLogger.warning { "Can't interpret `$value` as $typeName value of `$fieldName`, ignoring it" }
+    }
+}
+
+internal fun String?.toIntOrNullAndWarn(fieldName: String): Int? =
+    toNumberOrNullAndWarn("an integer", fieldName) { it.toIntOrNull() }
+
+internal fun String?.toDoubleOrNullAndWarn(fieldName: String): Double? =
+    toNumberOrNullAndWarn("a number", fieldName) { it.toDoubleOrNull()?.takeIf(Double::isFinite) }
+
+internal inline fun <reified T: Enum<T>> String?.toEnumOrNullAndWarn(fieldName: String): T? =
+    toOneOfOrNullAndWarn(enumEntries<T>(), fieldName) { it.name }
+
+internal fun <T: Any> String?.toOneOfOrNullAndWarn(options: Iterable<T>, fieldName: String, name: (T) -> String): T? {
+    val value = this?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    return options.firstOrNull { name(it).equals(value, ignoreCase = true) }.also {
+        if (it == null) templateLogger.warning { "Can't interpret `$value` as a value of `$fieldName`, ignoring it" }
     }
 }
 
@@ -155,6 +185,21 @@ public class TemplateSubstitutionBuilder @PublishedApi internal constructor() {
     }
     public fun addOrganization(info: OrganizationInfo, name: String = "org") {
         addJson(name, Json.encodeToJsonElement(info) as JsonObject)
+    }
+    public fun addProblem(info: ProblemInfo, name: String = "problem", withFlatCustomFields: Boolean = true) {
+        val problemJson = Json.encodeToJsonElement(info) as JsonObject
+        addJson(name, buildJsonObject {
+            for ((k, v) in problemJson) {
+                put(k, v)
+                if (k == "name") put("fullName", v)
+                if (k == "letter") put("displayName", v)
+            }
+        })
+        if (withFlatCustomFields) {
+            for ((k, v) in (problemJson["customFields"] as? JsonObject).orEmpty()) {
+                addJson(k, v)
+            }
+        }
     }
     public fun addRegex(groupName: String, parser: TemplateRegexParser, name: String = "regexes") {
         fun <T> Result<T>.getOrNullAndWarn(regex: Regex, value: String, replacement: String? = null): T? {

@@ -79,36 +79,19 @@
         }
     },
     {
+        "type": "overrideProblemTemplate",
+        "maxScore": 10.0
+    },
+    {
         "type": "overrideProblems",
         "rules": {
-            "56307/2024_11_30/LfAiJSbpdW": {
-                "color": "#e6194bff",
-                "maxScore": 10.0
-            },
-            "56307/2024_11_30/ByUUIToiQQ": {
-                "color": "#3cb44bff",
-                "maxScore": 10.0
-            },
-            "56307/2024_11_30/UYBPGhDMdO": {
-                "color": "#ffe119ff",
-                "maxScore": 10.0
-            },
-            "56307/2024_11_30/TPLL0pPVOp": {
-                "color": "#4363d8ff",
-                "maxScore": 10.0
-            },
-            "56307/2024_11_30/bDGtOdsC8h": {
-                "color": "#f58231ff",
-                "maxScore": 10.0
-            },
-            "56307/2024_11_30/D5mc9AceYw": {
-                "color": "#42d4f4ff",
-                "maxScore": 10.0
-            },
-            "56307/2024_11_30/A2VKDuglQm": {
-                "color": "#f032e6ff",
-                "maxScore": 10.0
-            }
+            "56307/2024_11_30/LfAiJSbpdW": {"color": "#e6194bff"},
+            "56307/2024_11_30/ByUUIToiQQ": {"color": "#3cb44bff"},
+            "56307/2024_11_30/UYBPGhDMdO": {"color": "#ffe119ff"},
+            "56307/2024_11_30/TPLL0pPVOp": {"color": "#4363d8ff"},
+            "56307/2024_11_30/bDGtOdsC8h": {"color": "#f58231ff"},
+            "56307/2024_11_30/D5mc9AceYw": {"color": "#42d4f4ff"},
+            "56307/2024_11_30/A2VKDuglQm": {"color": "#f032e6ff"}
         }
     },
     {

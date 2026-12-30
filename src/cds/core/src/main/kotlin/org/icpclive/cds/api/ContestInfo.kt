@@ -182,14 +182,14 @@ public sealed class ProblemColorPolicy {
      */
     @Serializable
     @SerialName("afterStart")
-    public data class AfterStart(val colorBeforeStart: Color? = null) : ProblemColorPolicy()
+    public data class AfterStart(@Serializable(with = ColorSerializer::class) val colorBeforeStart: Color? = null) : ProblemColorPolicy()
 
     /**
      * Replace problem colors with [colorBeforeSolved] until a problem is solved
      */
     @Serializable
     @SerialName("whenSolved")
-    public data class WhenSolved(val colorBeforeSolved: Color? = null) : ProblemColorPolicy()
+    public data class WhenSolved(@Serializable(with = ColorSerializer::class) val colorBeforeSolved: Color? = null) : ProblemColorPolicy()
 }
 
 @Serializable

@@ -204,6 +204,7 @@ fun Application.module() {
                     ServerCommand.visualConfigFile,
                     ServerCommand.cdsOptions.customFieldsCsvPath,
                     ServerCommand.cdsOptions.orgCustomFieldsCsvPath,
+                    ServerCommand.cdsOptions.problemCustomFieldsCsvPath,
                     {
                         val principal = principal<ConverterAdminPrincipal>()
                         if (principal?.confirmed == true) {

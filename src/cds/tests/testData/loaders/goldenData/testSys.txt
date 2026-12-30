@@ -25,7 +25,8 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {}
             },
             {
                 "id": "B",
@@ -40,7 +41,8 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {}
             },
             {
                 "id": "C",
@@ -55,7 +57,8 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {}
             },
             {
                 "id": "D",
@@ -70,7 +73,8 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {}
             },
             {
                 "id": "E",
@@ -85,7 +89,8 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {}
             },
             {
                 "id": "F",
@@ -100,7 +105,8 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {}
             },
             {
                 "id": "G",
@@ -115,7 +121,8 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {}
             },
             {
                 "id": "H",
@@ -130,7 +137,8 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {}
             },
             {
                 "id": "I",
@@ -145,7 +153,8 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {}
             },
             {
                 "id": "J",
@@ -160,7 +169,8 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {}
             },
             {
                 "id": "K",
@@ -175,7 +185,8 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {}
             },
             {
                 "id": "L",
@@ -190,7 +201,8 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {}
             }
         ],
         "teams": [

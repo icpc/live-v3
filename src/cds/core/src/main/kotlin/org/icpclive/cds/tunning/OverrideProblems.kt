@@ -35,6 +35,13 @@ public data class OverrideProblems(public val rules: Map<ProblemId, Override>): 
                     isHidden = override.isHidden ?: problem.isHidden,
                     weight = override.weight ?: problem.weight,
                     ftsMode = override.ftsMode ?: problem.ftsMode,
+                    customFields = mergeMaps(problem.customFields, override.customFields),
+                    uuid = override.uuid ?: problem.uuid,
+                    timeLimit = override.timeLimit ?: problem.timeLimit,
+                    memoryLimit = override.memoryLimit ?: problem.memoryLimit,
+                    outputLimit = override.outputLimit ?: problem.outputLimit,
+                    codeLimit = override.codeLimit ?: problem.codeLimit,
+                    testDataCount = override.testDataCount ?: problem.testDataCount,
                 )
             }
         )
@@ -55,12 +62,19 @@ public data class OverrideProblems(public val rules: Map<ProblemId, Override>): 
      * @param isHidden If true, ignore all runs on that problem and remove it from the scoreboard, and hide the corresponding column.
      * @param weight in icpc mode count as this number of problems
      * @param ftsMode Defines how the first to solve is determined and displayed for the problem.
+     * @param customFields Map of custom values. They can be used in substitutions in templates.
+     * @param uuid Globally unique identifier of the problem
+     * @param timeLimit Time limit in seconds
+     * @param memoryLimit Memory limit in megabytes (MiB)
+     * @param outputLimit Output limit in megabytes (MiB)
+     * @param codeLimit Source code size limit in kilobytes (KiB)
+     * @param testDataCount Number of tests
      */
     @Serializable
     public class Override(
         public val displayName: String? = null,
         public val fullName: String? = null,
-        public val color: Color? = null,
+        @Serializable(with = ColorSerializer::class) public val color: Color? = null,
         public val ordinal: Int? = null,
         public val minScore: Double? = null,
         public val maxScore: Double? = null,
@@ -68,5 +82,12 @@ public data class OverrideProblems(public val rules: Map<ProblemId, Override>): 
         public val isHidden: Boolean? = null,
         public val weight: Int? = null,
         public val ftsMode: FtsMode? = null,
+        public val customFields: Map<String, String>? = null,
+        public val uuid: String? = null,
+        @SerialName("timeLimitSeconds") public val timeLimit: Double? = null,
+        @SerialName("memoryLimitMegabytes") public val memoryLimit: Double? = null,
+        @SerialName("outputLimitMegabytes") public val outputLimit: Double? = null,
+        @SerialName("codeLimitKilobytes") public val codeLimit: Double? = null,
+        public val testDataCount: Int? = null,
     )
 }

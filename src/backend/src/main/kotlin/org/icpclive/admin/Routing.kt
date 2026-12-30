@@ -80,6 +80,7 @@ fun Route.configureAdminApiRouting() {
             Config.visualConfigFile,
             Config.cdsSettings.customFieldsCsvPath,
             Config.cdsSettings.orgCustomFieldsCsvPath,
+            Config.cdsSettings.problemCustomFieldsCsvPath,
             { dataBus.contestInfoFlow },
             sanitizeSettings = Config.cdsSettings::validateAndSanitizeSettingsCredentials,
             onSettingsReload = Config.serverSettings::requestReload,

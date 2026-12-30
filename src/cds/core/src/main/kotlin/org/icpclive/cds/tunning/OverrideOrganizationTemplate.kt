@@ -10,8 +10,8 @@ import org.icpclive.cds.util.ListOrSingleElementSerializer
  *
  * Each field is transformed to the corresponding field of [OverrideOrganizations.Override].
  *
- * Fields, which are not strings in [OverrideOrganizations.Override], are still set as strings here, so that substitutions can be used.
- * Object ones accept json. Empty value, as well as a value which can't be interpreted, means the field is not overridden.
+ * Fields, which are not strings in [OverrideOrganizations.Override], can be set here either as is, or as strings, so that substitutions can be used. Substitutions are done only in strings.
+ * As strings, object ones accept json. Empty value, as well as a value which can't be interpreted, means the field is not overridden.
  *
  * All string values are used after substitution of templates of form `{variableName}` to corresponding values.
  * The following variable names are supported:
@@ -41,7 +41,7 @@ public data class OverrideOrganizationTemplate(
     public val customFields: Map<String, String>? = null,
     public val icpcId: String? = null,
     public val url: String? = null,
-    public val location: String? = null,
+    public val location: TemplateOrValue<Location>? = null,
     ): Desugarable, TuningRule {
     override fun process(info: ContestInfo): ContestInfo {
         return desugar(info).process(info)
@@ -66,7 +66,7 @@ public data class OverrideOrganizationTemplate(
                         customFields = customFields?.mapValues { substituteRaw(it.value) },
                         icpcId = substituteRaw(icpcId),
                         url = substituteUrlSafe(url),
-                        location = substituteRaw(location).toObjectOrNullAndWarn("location"),
+                        location = substitute(location) { it.toObjectOrNullAndWarn("location") },
                     )
                 }
             }

@@ -140,6 +140,13 @@ export interface ProblemInfo {
   isHidden: boolean;
   weight: number;
   ftsMode: FtsMode;
+  customFields: { [key: string]: string };
+  uuid?: string | null;
+  timeLimitSeconds?: number | null;
+  memoryLimitMegabytes?: number | null;
+  outputLimitMegabytes?: number | null;
+  codeLimitKilobytes?: number | null;
+  testDataCount?: number | null;
 }
 
 export interface TeamInfo {

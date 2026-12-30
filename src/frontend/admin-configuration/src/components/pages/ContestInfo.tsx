@@ -645,6 +645,40 @@ const ProblemTableColumns: GridColDef<ProblemInfo>[] = [
             }
         },
     },
+    {
+        field: "uuid",
+        headerName: "UUID",
+    },
+    {
+        field: "timeLimitSeconds",
+        headerName: "Time limit (s)",
+        type: "number",
+    },
+    {
+        field: "memoryLimitMegabytes",
+        headerName: "Memory limit (MiB)",
+        type: "number",
+    },
+    {
+        field: "outputLimitMegabytes",
+        headerName: "Output limit (MiB)",
+        type: "number",
+    },
+    {
+        field: "codeLimitKilobytes",
+        headerName: "Code limit (KiB)",
+        type: "number",
+    },
+    {
+        field: "testDataCount",
+        headerName: "Tests",
+        type: "number",
+    },
+    {
+        field: "customFields",
+        headerName: "Custom fields",
+        valueGetter: customFieldsStr,
+    },
 ];
 
 const TeamTableColumns = (openMedias: MediasOpener): GridColDef<TeamInfo>[] => [

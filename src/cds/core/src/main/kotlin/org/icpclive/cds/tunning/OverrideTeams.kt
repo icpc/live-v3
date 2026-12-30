@@ -75,7 +75,7 @@ public data class OverrideTeams(public val rules: Map<TeamId, Override>): Tuning
         public val displayName: String? = null,
         public val organizationId: OrganizationId? = null,
         public val hashTag: String? = null,
-        public val color: Color? = null,
+        @Serializable(with = ColorSerializer::class) public val color: Color? = null,
         public val isHidden: Boolean? = null,
         public val isOutOfContest: Boolean? = null,
         public val groups: List<GroupId>? = null,

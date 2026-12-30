@@ -7,6 +7,7 @@ import {
     VisualConfigPage,
     CustomFieldsPage,
     OrgCustomFieldsPage,
+    ProblemCustomFieldsPage,
     SettingsJsonPage,
 } from "./components/ConfigurationEditor";
 
@@ -51,6 +52,12 @@ export const adminConfigurationPages: AdminConfigurationPage[] = [
         name: "Org custom fields",
         path: "/orgCustomFields",
         element: <OrgCustomFieldsPage />,
+        adminOnly: true,
+    },
+    {
+        name: "Problem custom fields",
+        path: "/problemCustomFields",
+        element: <ProblemCustomFieldsPage />,
         adminOnly: true,
     },
 ];

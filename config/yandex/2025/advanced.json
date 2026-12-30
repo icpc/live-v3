@@ -1,14 +1,19 @@
 [
     {
+        "type": "overrideProblemTemplate",
+        "maxScore": 10.0,
+        "scoreMergeMode": "MAX_TOTAL"
+    },
+    {
         "type": "overrideProblems",
         "rules": {
-        "1992/2025_11_29/kzNGvUAaOT": {"color": "#05B752","maxScore": 10.0,"scoreMergeMode": "MAX_TOTAL"}, 
-        "1992/2025_11_28/EftCJYqwZ3": {"color": "#FD5B25","maxScore": 10.0,"scoreMergeMode": "MAX_TOTAL"},
-        "1992/2025_11_29/X7C77VKAv8": {"color": "#FF6BFF","maxScore": 10.0,"scoreMergeMode": "MAX_TOTAL"},
-        "1992/2025_11_29/VgWu1nNAFH": {"color": "#00D7D2","maxScore": 10.0,"scoreMergeMode": "MAX_TOTAL"},
-        "1992/2025_11_29/qsoqq593PR": {"color": "#852AF6","maxScore": 10.0,"scoreMergeMode": "MAX_TOTAL"},
-        "1992/2025_11_29/NirsvRXWVu": {"color": "#006AFF","maxScore": 10.0,"scoreMergeMode": "MAX_TOTAL"},
-        "1992/2025_11_29/6pTFSzs5IR": {"color": "#00563F","maxScore": 10.0,"scoreMergeMode": "MAX_TOTAL"}
+            "1992/2025_11_29/kzNGvUAaOT": {"color": "#05B752"},
+            "1992/2025_11_28/EftCJYqwZ3": {"color": "#FD5B25"},
+            "1992/2025_11_29/X7C77VKAv8": {"color": "#FF6BFF"},
+            "1992/2025_11_29/VgWu1nNAFH": {"color": "#00D7D2"},
+            "1992/2025_11_29/qsoqq593PR": {"color": "#852AF6"},
+            "1992/2025_11_29/NirsvRXWVu": {"color": "#006AFF"},
+            "1992/2025_11_29/6pTFSzs5IR": {"color": "#00563F"}
         }
     },
     {

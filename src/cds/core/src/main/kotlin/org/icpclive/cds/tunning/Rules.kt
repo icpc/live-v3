@@ -37,7 +37,7 @@ private val fieldsLogger = logger(TuningRule::class)
 
 private const val CUSTOM_FIELDS = "customFields"
 
-private class KnownField(val name: String, val kind: SerialKind)
+private class KnownField(val name: String, val descriptor: SerialDescriptor)
 
 private fun <T> KSerializer<T>.decodeIgnoringBadFields(json: JsonObject, id: Any?): T? {
     val serializer = this
@@ -64,7 +64,7 @@ private inline fun <K, reified T> fieldsToOverrideImpl(rules: Map<K, Map<String,
         val descriptor = s.descriptor
         for ([index, element] in descriptor.elementNames.withIndex()) {
             if (element == CUSTOM_FIELDS) continue
-            put(normalizeFieldName(element), KnownField(element, descriptor.getElementDescriptor(index).unwrapInlines().kind))
+            put(normalizeFieldName(element), KnownField(element, descriptor.getElementDescriptor(index).unwrapInlines()))
         }
     }
     return rules.mapNotNull { (id, data) ->
@@ -76,8 +76,11 @@ private inline fun <K, reified T> fieldsToOverrideImpl(rules: Map<K, Map<String,
                     customData[k] = v
                     continue
                 }
-                val value = when (knownField.kind) {
+                val value = when (knownField.descriptor.kind) {
                     PrimitiveKind.STRING -> JsonPrimitive(v)
+                    SerialKind.ENUM -> v.toOneOfOrNullAndWarn(knownField.descriptor.elementNames, knownField.name) { it }?.let(::JsonPrimitive)
+                    PrimitiveKind.INT -> v.toIntOrNullAndWarn(knownField.name)?.let(::JsonPrimitive)
+                    PrimitiveKind.DOUBLE -> v.toDoubleOrNullAndWarn(knownField.name)?.let(::JsonPrimitive)
                     PrimitiveKind.BOOLEAN -> v.toBooleanOrNullAndWarn(knownField.name)?.let(::JsonPrimitive)
                     else -> v.toObjectOrNullAndWarn<JsonElement>(knownField.name)
                 } ?: continue
@@ -120,6 +123,9 @@ public sealed interface TuningRule {
         }
         public fun fromOrganizationFields(input: Map<String, Map<String, String>>): TuningRule {
             return OverrideOrganizations(rules = fieldsToOverrideImpl(input.mapKeys { it.key.toOrganizationId() }))
+        }
+        public fun fromProblemFields(input: Map<String, Map<String, String>>): TuningRule {
+            return OverrideProblems(rules = fieldsToOverrideImpl(input.mapKeys { it.key.toProblemId() }))
         }
     }
 
@@ -309,6 +315,13 @@ public fun ContestInfo.toRulesList(): List<TuningRule> {
                     isHidden = it.isHidden,
                     weight = it.weight,
                     ftsMode = it.ftsMode,
+                    customFields = it.customFields,
+                    uuid = it.uuid,
+                    timeLimit = it.timeLimit,
+                    memoryLimit = it.memoryLimit,
+                    outputLimit = it.outputLimit,
+                    codeLimit = it.codeLimit,
+                    testDataCount = it.testDataCount,
                 )
             }
         ),

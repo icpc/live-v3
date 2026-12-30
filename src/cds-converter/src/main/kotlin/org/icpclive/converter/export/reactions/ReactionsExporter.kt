@@ -87,7 +87,7 @@ class FullReactionsTeamInfo(
     val rankBefore: Int,
     val scoreboardRowAfter: ScoreboardRow,
     val rankAfter: Int,
-    val color: Color?,
+    @Serializable(with = ColorSerializer::class) val color: Color?,
     @Required val organization: FullReactionsOrganizationInfo?,
     @Required val customFields: Map<String, String> = emptyMap(),
 )

@@ -3,6 +3,7 @@ package org.icpclive.converter.export.clics
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.*
+import kotlinx.serialization.json.Json
 import org.icpclive.cds.*
 import org.icpclive.cds.api.*
 import org.icpclive.cds.scoreboard.ContestStateWithScoreboard
@@ -72,11 +73,23 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         label = displayName,
         name = fullName,
         rgb = color?.value,
-        testDataCount = 1,
+        uuid = uuid,
+        timeLimit = timeLimit,
+        memoryLimit = memoryLimit,
+        outputLimit = outputLimit,
+        codeLimit = codeLimit,
+        testDataCount = testDataCount,
         maxScore = maxScore,
         customFields = buildMap {
+            putAll(customFields)
             minScore?.let { put("minScore", it.toString()) }
             if (weight != 1) put("weight", weight.toString())
+            scoreMergeMode?.let { put("scoreMergeMode", it.name) }
+            when (val mode = ftsMode) {
+                is FtsMode.Auto -> null
+                is FtsMode.Hidden -> mode
+                is FtsMode.Custom -> FtsMode.Custom(mode.runId.sanitizedValue.toRunId())
+            }?.let { put("ftsMode", Json.encodeToString(FtsMode.serializer(), it)) }
         },
     )
 
@@ -361,9 +374,9 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
                 id = run.id.sanitizedValue,
                 submissionId = run.id.sanitizedValue,
                 judgementTypeId = judgmentTypes[result.wrongVerdict ?: Verdict.Accepted]?.id,
-                score = when (info.problems[run.problemId]?.scoreMergeMode) {
-                    ScoreMergeMode.MAX_PER_GROUP, ScoreMergeMode.SUM, null -> result.scoreAfter
-                    ScoreMergeMode.MAX_TOTAL, ScoreMergeMode.LAST, ScoreMergeMode.LAST_OK -> result.score.sum()
+                score = result.score.sum().takeIf { result.wrongVerdict == null },
+                customFields = buildMap {
+                    if (result.wrongVerdict == null && result.score.size != 1) put("score", Json.encodeToString(result.score))
                 },
                 startTime = info.startTimeOrZero + run.time,
                 startContestTime = run.time,

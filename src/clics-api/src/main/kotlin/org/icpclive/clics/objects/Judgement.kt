@@ -17,5 +17,6 @@ public data class Judgement(
     @SinceClics(FeedVersion.`2026_01`) public val simplifiedJudgementTypeId: String? = null,
     public val score: Double? = null,
     public val maxRunTime: Double? = null,
-    @SinceClics(FeedVersion.`2026_01`) public val current: Boolean? = null
+    @SinceClics(FeedVersion.`2026_01`) public val current: Boolean? = null,
+    @JsonName("icpclive:custom_fields") public val customFields: Map<String, String> = emptyMap()
 ): ObjectWithId

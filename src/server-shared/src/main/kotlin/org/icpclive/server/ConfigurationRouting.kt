@@ -76,6 +76,7 @@ public fun Route.configureDefaultConfigRouting(
     visualConfigFile: Path,
     customFieldsCsvPath: Path,
     orgCustomFieldsCsvPath: Path,
+    problemCustomFieldsCsvPath: Path,
     contestInfoFlowProvider: suspend ApplicationCall.() -> Flow<ContestInfo>,
     sanitizeSettings: (String) -> String,
     onSettingsReload: (Job) -> Unit,
@@ -148,6 +149,17 @@ public fun Route.configureDefaultConfigRouting(
         requireConfirmedAdmin()
         configureConfigFileRouting(
             orgCustomFieldsCsvPath,
+            emptyResponse = "",
+            contentType = ContentType.Text.CSV,
+            sanitize = { it },
+            schemaLocation = null,
+            examplesPackage = null
+        )
+    }
+    route("/problemCustomFields") {
+        requireConfirmedAdmin()
+        configureConfigFileRouting(
+            problemCustomFieldsCsvPath,
             emptyResponse = "",
             contentType = ContentType.Text.CSV,
             sanitize = { it },

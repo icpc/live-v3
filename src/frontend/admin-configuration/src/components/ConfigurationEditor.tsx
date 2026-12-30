@@ -274,3 +274,12 @@ export function OrgCustomFieldsPage(): React.ReactElement {
         />
     );
 }
+
+export function ProblemCustomFieldsPage(): React.ReactElement {
+    return (
+        <ConfigurationEditor
+            apiRoot={`${BASE_URL_BACKEND}/problemCustomFields`}
+            editorType={EditorLanguage.CSV}
+        />
+    );
+}

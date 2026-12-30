@@ -80,6 +80,12 @@ public open class CdsCommandLineOptions : OptionGroup("CDS options") {
         defaultName = "org-custom-fields.csv"
     )
 
+    public val problemCustomFieldsCsvPath: Path by configFileWithDefault(
+        optionName = "--problem-custom-fields-csv",
+        help = "Path to file with custom fields for problems",
+        defaultName = "problem-custom-fields.csv"
+    )
+
     public val personsJsonPath: Path by configFileWithDefault(
         optionName = "--persons-json",
         help = "Path to file with persons",
@@ -190,12 +196,16 @@ public open class CdsCommandLineOptions : OptionGroup("CDS options") {
             val parsed = parseCsv(orgCustomFieldsCsvPath, it, setOf("id", "orgId", "organizationId"))
             listOf(TuningRule.fromOrganizationFields(parsed))
         }
+        val problemCustomFields = fileContentFlow(problemCustomFieldsCsvPath, noData = emptyList()) {
+            val parsed = parseCsv(problemCustomFieldsCsvPath, it, setOf("id", "problemId"))
+            listOf(TuningRule.fromProblemFields(parsed))
+        }
         val persons = fileJsonContentFlow<List<PersonInfo>>(personsJsonPath, noData = emptyList())
             .map { listOf(AddPersons(it) as TuningRule) }
         val accounts = fileJsonContentFlow<List<AccountInfo>>(accountsJsonPath, noData = emptyList())
             .map { listOf(AddAccounts(it) as TuningRule) }
 
-        val combinedTuningFlow = combine(customFields, orgCustomFields, persons, accounts, advancedProperties) {
+        val combinedTuningFlow = combine(customFields, orgCustomFields, problemCustomFields, persons, accounts, advancedProperties) {
             it.reduce(List<TuningRule>::plus)
         }
         log.info { "Using config directory ${this.configDirectory}" }

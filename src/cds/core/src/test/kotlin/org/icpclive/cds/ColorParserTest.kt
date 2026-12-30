@@ -1,8 +1,12 @@
 package org.icpclive.cds
 
+import kotlinx.serialization.json.Json
 import org.icpclive.cds.api.Color
+import org.icpclive.cds.api.ProblemInfo
+import org.icpclive.cds.tunning.TuningRule
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 class ColorParserTest {
     private fun doTest(data: Map<String, String?>) {
@@ -93,5 +97,32 @@ class ColorParserTest {
                 "#GGG" to null,
             )
         )
+    }
+
+    @Test
+    fun testInvalidColorsInJsonAreNoValue() {
+        fun parse(color: String) = Json.decodeFromString<ProblemInfo>(
+            """{"id": "A", "letter": "A", "name": "A", "ordinal": 1, "minScore": null, "maxScore": null, "color": $color,
+                "scoreMergeMode": null, "isHidden": false, "weight": 1, "ftsMode": {"type": "auto"}, "customFields": {}}"""
+        )
+        for (invalid in listOf("null", "\"\"", "\"xyz\"", "\"#fffff\"")) {
+            val problem = parse(invalid)
+            assertNull(problem.color, "Parsing $invalid should result in no color")
+            assertEquals(problem, Json.decodeFromString(Json.encodeToString(problem)))
+        }
+        val problem = parse("\"#F00\"")
+        assertEquals("#ff0000", problem.color?.value)
+        assertEquals(problem, Json.decodeFromString(Json.encodeToString(problem)))
+    }
+
+    @Test
+    fun testInvalidColorInAdvancedJsonIsNotOverridden() {
+        fun process(color: String) = TuningRule.listFromString(
+            """[{"type": "overrideProblems", "rules": {"A": {"color": "$color", "displayName": "X"}}}]"""
+        ).single()
+        val red = process("#ff0000").process(TestData.info)
+        val problem = process("xyz").process(red).problems.getValue(TestData.problemIdA)
+        assertEquals("#ff0000", problem.color?.value)
+        assertEquals("X", problem.displayName)
     }
 }

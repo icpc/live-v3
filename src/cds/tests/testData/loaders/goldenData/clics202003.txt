@@ -25,7 +25,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 2.0,
+                "testDataCount": 21
             },
             {
                 "id": "domes",
@@ -40,7 +43,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 2.0,
+                "testDataCount": 133
             },
             {
                 "id": "genefolding",
@@ -55,7 +61,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 5.0,
+                "testDataCount": 81
             },
             {
                 "id": "landscape",
@@ -70,7 +79,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 4.0,
+                "testDataCount": 71
             },
             {
                 "id": "leylines",
@@ -85,7 +97,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 15.0,
+                "testDataCount": 35
             },
             {
                 "id": "opportunity",
@@ -100,7 +115,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 5.0,
+                "testDataCount": 39
             },
             {
                 "id": "planets",
@@ -115,7 +133,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 6.0,
+                "testDataCount": 70
             },
             {
                 "id": "qcqc",
@@ -130,7 +151,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 10.0,
+                "testDataCount": 63
             },
             {
                 "id": "quests",
@@ -145,7 +169,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 10.0,
+                "testDataCount": 18
             },
             {
                 "id": "snoproblem",
@@ -160,7 +187,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 3.0,
+                "testDataCount": 65
             },
             {
                 "id": "space",
@@ -175,7 +205,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 15.0,
+                "testDataCount": 44
             },
             {
                 "id": "speedlimit",
@@ -190,7 +223,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 8.0,
+                "testDataCount": 32
             },
             {
                 "id": "sweepstakes",
@@ -205,7 +241,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 20.0,
+                "testDataCount": 46
             },
             {
                 "id": "trailingdigits",
@@ -220,7 +259,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 1.0,
+                "testDataCount": 47
             },
             {
                 "id": "vector",
@@ -235,7 +277,10 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
-                }
+                },
+                "customFields": {},
+                "timeLimitSeconds": 6.0,
+                "testDataCount": 53
             }
         ],
         "teams": [
