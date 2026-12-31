@@ -88,9 +88,10 @@ internal class ClicsDataSource(val settings: ClicsSettings) : ContestDataSource 
             .merge()
             .onIdle<Event?>(1.seconds, afterFirst = true) { send(null) }
             .onEach { event ->
-                if (event == null) {
+                if (event == null || event.isFinalEvent) {
                     finishPreload()
-                } else if (event.token !in idSet) {
+                }
+                if (event != null && event.token !in idSet) {
                     model.processEvent(event)
                     event.token?.let { idSet.add(it) }
                 }
