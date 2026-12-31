@@ -56,6 +56,29 @@ private class IdEventProducer<T : ObjectWithId>(
 private typealias PendingEvent = (EventToken) -> EventProducer
 
 internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestStateWithScoreboard>) {
+    private val judgmentTypes = Verdict.all.associateWith {
+        it.toJudgmentType()
+    }
+
+    private val unknownLanguage = LanguageInfo(
+        id = "unknown".toLanguageId(),
+        name = "unknown",
+        extensions = emptyList()
+    )
+
+    private val groupsMap = mutableMapOf<String, Group>()
+    private val orgsMap = mutableMapOf<String, Organization>()
+    private val languagesMap = mutableMapOf<String, Language>()
+    private val problemsMap = mutableMapOf<String, Problem>()
+    private val teamsMap = mutableMapOf<String, Team>()
+    private val awardsMap = mutableMapOf<String, Award>()
+    private val personsMap = mutableMapOf<String, Person>()
+    private val accountsMap = mutableMapOf<String, Account>()
+    private val commentariesMap = mutableMapOf<String, Commentary>()
+    private val submissionsMap = mutableMapOf<String, Submission>()
+    private val judgementsMap = mutableMapOf<String, Judgement>()
+    private val currentState = MutableStateFlow<ContestStateWithScoreboard?>(null)
+
     private val eventProducers = generateEventProducers(updates)
         .shareIn(scope, SharingStarted.Eagerly, replay = Int.MAX_VALUE)
         .transformWhile {
@@ -222,7 +245,6 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         sourceId = sourceId?.sanitizedValue,
     )
 
-
     private fun MediaType.toClicsMedia(): File? {
         return when (this) {
             is MediaType.Object -> null
@@ -287,16 +309,6 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         Verdict.TimeLimitExceeded -> JudgementType("TLE", "time limit", solved = false, penalty = true)
         Verdict.WrongAnswer -> JudgementType("WA", "wrong answer", solved = false, penalty = true)
     }
-
-    private val judgmentTypes = Verdict.all.associateWith {
-        it.toJudgmentType()
-    }
-
-    private val unknownLanguage = LanguageInfo(
-        id = "unknown".toLanguageId(),
-        name = "unknown",
-        extensions = emptyList()
-    )
 
     private suspend fun <ID, T : ObjectWithId> FlowCollector<PendingEvent>.updateEvent(id: ID, data: T?, oldData: T?, block : (ID, EventToken, T?) -> Event) = emit { token ->
         IdEventProducer(data, oldData) { block(id, token, it) }
@@ -403,9 +415,6 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         )
     }
 
-    private val submissionsMap = mutableMapOf<String, Submission>()
-    private val judgementsMap = mutableMapOf<String, Judgement>()
-
     private suspend fun FlowCollector<PendingEvent>.processRun(info: ContestInfo, run: RunInfo) {
         val endContestTime = run.testedTime ?: run.time
         val submission = Submission(
@@ -471,16 +480,6 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         }
     }
 
-    private val groupsMap = mutableMapOf<String, Group>()
-    private val orgsMap = mutableMapOf<String, Organization>()
-    private val languagesMap = mutableMapOf<String, Language>()
-    private val problemsMap = mutableMapOf<String, Problem>()
-    private val teamsMap = mutableMapOf<String, Team>()
-    private val awardsMap = mutableMapOf<String, Award>()
-    private val personsMap = mutableMapOf<String, Person>()
-    private val accountsMap = mutableMapOf<String, Account>()
-    private val commentariesMap = mutableMapOf<String, Commentary>()
-
     @OptIn(InefficientContestInfoApi::class)
     private suspend fun FlowCollector<PendingEvent>.calculateDiff(oldInfo: ContestInfo?, newInfo: ContestInfo, awards: List<Award>) {
         diff(oldInfo, newInfo, ::getContest, ::ContestEvent)
@@ -530,8 +529,6 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         diffChange(awardsMap, newAwards, ::AwardEvent)
         diffRemove(awardsMap, newAwards, ::AwardEvent)
     }
-
-    private val currentState = MutableStateFlow<ContestStateWithScoreboard?>(null)
 
     private fun generateEventProducers(updates: Flow<ContestStateWithScoreboard>) : Flow<EventProducer> {
         var eventCounter = 1
