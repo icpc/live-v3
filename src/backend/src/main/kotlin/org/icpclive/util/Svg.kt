@@ -12,7 +12,7 @@ fun String.toBase64SVG() =
     "data: image/svg+xml; utf8; base64," + Base64.encode(this.toByteArray())
 
 fun Path.resolveInside(relativePath: String): Path? {
-    val root = normalize()
+    val root = toAbsolutePath().normalize()
     return root.resolve(relativePath)
         .normalize()
         .takeIf { it.startsWith(root) && it.isRegularFile() }

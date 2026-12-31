@@ -29,10 +29,9 @@ public inline fun <T> loopFlow(interval: Duration, crossinline onError: (Throwab
         }
     }.logAndRetryWithDelay(interval) { onError(it) }
 
-public fun <T> runCatchingIfNotCancellation(block: () -> T): Result<T> = runCatching { block() }.also {
-    val exception = it.exceptionOrNull()
-    if (exception is CancellationException) throw exception
-}
+public inline fun <T> runCatchingIfNotCancellation(block: () -> T): Result<T> =
+    runCatching { block() }
+        .onFailure { e -> if (e is CancellationException) throw e }
 
 @OptIn(ExperimentalCoroutinesApi::class)
 public fun <T> Flow<T>.onIdle(

@@ -1,12 +1,17 @@
 package org.icpclive.controllers
 
 import kotlinx.coroutines.*
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.*
 import org.icpclive.api.*
+import org.icpclive.cds.util.getLogger
+import org.icpclive.cds.util.runCatchingIfNotCancellation
 import org.icpclive.data.Manager
 import org.icpclive.data.Ordered
 import org.icpclive.server.ApiActionException
 import org.icpclive.util.childScope
+
+private val logger by getLogger()
 
 abstract class SingleWidgetController<SettingsType : ObjectSettings, DataType : TypeWithId>(
     private val defaultSettings: SettingsType,
@@ -49,7 +54,11 @@ abstract class SingleWidgetController<SettingsType : ObjectSettings, DataType : 
             }
             .flatMapLatest { (settings, showOrder) ->
                 if (showOrder != null) {
-                    constructWidgetFlow(settings).map { Ordered(it, showOrder) }
+                    runCatchingIfNotCancellation {
+                        constructWidgetFlow(settings)
+                    }.onFailure { e -> logger.error(e) { "Failed to construct widget, it will not be shown" } }
+                        .getOrNull()
+                        ?.map { Ordered(it, showOrder) } ?: flowOf(null)
                 } else {
                     flowOf(null)
                 }
