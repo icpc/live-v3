@@ -1,17 +1,13 @@
 package org.icpclive.converter.commands
 
 import com.github.ajalt.clikt.parameters.options.default
-import com.github.ajalt.clikt.parameters.options.defaultLazy
 import com.github.ajalt.clikt.parameters.options.option
-import com.github.ajalt.clikt.parameters.types.choice
 import com.github.ajalt.clikt.parameters.types.enum
-import com.github.ajalt.clikt.parameters.types.path
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.runBlocking
 import org.icpclive.cds.ContestUpdate
 import org.icpclive.cds.api.OptimismLevel
 import org.icpclive.cds.scoreboard.calculateScoreboard
-import org.icpclive.cds.settings.CDSSettings
 import org.icpclive.clics.FeedVersion
 import org.icpclive.converter.export.clics.ClicsExporter
 import org.icpclive.converter.export.clics.ClicsFeedGenerator
@@ -42,7 +38,7 @@ object ClicsArchiveCommand : DumpFileCommand(
                     scope = this,
                     updates = flow.calculateScoreboard(OptimismLevel.NORMAL),
                 )
-                ClicsExporter(mediaDirectory).formatArchive(it, feed, feedVersion)
+                ClicsExporter(mediaDirectory).formatArchive(it, feed.withAccessPolicy { true }, feedVersion)
             }
         }
     }

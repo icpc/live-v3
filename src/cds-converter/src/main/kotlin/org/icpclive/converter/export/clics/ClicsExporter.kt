@@ -10,7 +10,6 @@ import io.ktor.server.routing.*
 import io.ktor.utils.io.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.*
-import kotlinx.html.*
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.elementNames
@@ -21,7 +20,6 @@ import org.icpclive.cds.scoreboard.ContestStateWithScoreboard
 import org.icpclive.cds.util.onIdle
 import org.icpclive.clics.FeedVersion
 import org.icpclive.clics.clicsEventsSerializersModule
-import org.icpclive.clics.events.*
 import org.icpclive.clics.objects.*
 import org.icpclive.converter.ConverterAdminPrincipal
 import org.icpclive.converter.export.Exporter
@@ -63,11 +61,11 @@ internal class ClicsExporter(private val mediaDirectory: Path) : Exporter {
         endpoint[prefix] = module.getContextual(T::class)?.descriptor ?: return
         route("/$prefix") {
             get {
-                call.respond(call.flow().first().entries.sortedBy { it.key }.map { it.value }.filter { call.hasAccess(it) })
+                call.respond(call.flow().first().entries.sortedBy { it.key }.map { it.value })
             }
             get("/{id}") {
                 val id = call.parameters["id"]
-                val element = call.flow().first()[id]?.takeIf { call.hasAccess(it) }
+                val element = call.flow().first()[id]
                 if (element != null) {
                     call.respond(element)
                 } else {
@@ -107,7 +105,7 @@ internal class ClicsExporter(private val mediaDirectory: Path) : Exporter {
         file(name) { writeJson(value) }
     }
 
-    suspend fun formatArchive(stream: OutputStream, feed: ClicsFeedGenerator, feedVersion: FeedVersion) {
+    suspend fun formatArchive(stream: OutputStream, feed: ClicsFeed, feedVersion: FeedVersion) {
         val localFiles = mutableMapOf<Path, String>()
         val with = Json {
             serializersModule = clicsEventsSerializersModule(
@@ -150,7 +148,7 @@ internal class ClicsExporter(private val mediaDirectory: Path) : Exporter {
                     jsonFile("scoreboard.json", feed.getScoreboard(null))
                     file("event-feed.ndjson") {
                         feed.eventFeed.collect {
-                            writeJson(it.event)
+                            writeJson(it)
                             write('\n'.code)
                         }
                     }
@@ -168,7 +166,10 @@ internal class ClicsExporter(private val mediaDirectory: Path) : Exporter {
     ): Router {
         val userClics = ClicsFeedGenerator(this, contestUpdates)
         val adminClics = ClicsFeedGenerator(this, adminContestUpdates)
-        fun ApplicationCall.feed() = if (principal<AdminPrincipal>()?.confirmed == true) adminClics else userClics
+        fun ApplicationCall.feed(): ClicsFeed {
+            val generator = if (principal<AdminPrincipal>()?.confirmed == true) adminClics else userClics
+            return generator.withAccessPolicy { hasAccess(it) }
+        }
 
         // Rejects requests for a contest id other than the one being exported, so that
         // /contests/<something-else>/teams is a 404 instead of this contest's teams.
@@ -241,15 +242,8 @@ internal class ClicsExporter(private val mediaDirectory: Path) : Exporter {
                         get("/event-feed") {
                             call.respondBytesWriter(contentType = ContentType("application", "x-ndjson")) {
                                 call.feed().eventFeed
-                                    .filter { clicsEventsSerializersModule.getContextual(it.event::class) != null }
-                                    .filter {
-                                        when (it.event) {
-                                            is IdEvent<*> -> call.hasAccess(it.event.data ?: (it.oldValue as ObjectWithId))
-                                            is BatchEvent<*> -> error("Not expected here")
-                                            is GlobalEvent<*> -> true
-                                        }
-                                    }
-                                    .map { json.encodeToString(it.event) }
+                                    .filter { clicsEventsSerializersModule.getContextual(it::class) != null }
+                                    .map { json.encodeToString(it) }
                                     .onIdle(1.minutes) { channel.send("") }
                                     .collect {
                                         writeFully(ByteBuffer.wrap("$it\n".toByteArray()))

@@ -20,37 +20,97 @@ import kotlin.collections.map
 import org.icpclive.cds.api.Location as ApiLocation
 import org.icpclive.cds.api.TeamLocation as ApiTeamLocation
 
-data class EventWithOldValue(val event: Event, val oldValue: Any?)
+/**
+ * An event, which is not created until it's known who would receive it.
+ */
+private sealed interface EventProducer {
+    /**
+     * Creates the event for a client, who can see only objects satisfying [hasAccess].
+     *
+     * @return null if nothing changes for this client.
+     */
+    fun createEvent(hasAccess: (ObjectWithId) -> Boolean): Event?
+}
 
-typealias EventProducer = (EventToken) -> EventWithOldValue
+private class GlobalEventProducer(val event: GlobalEvent<*>) : EventProducer {
+    override fun createEvent(hasAccess: (ObjectWithId) -> Boolean) = event
+}
+
+/**
+ * @param new the value of the object after the event, null if it's deleted.
+ * @param old the value of the object before the event, null if there was no such object.
+ */
+private class IdEventProducer<T : ObjectWithId>(
+    private val new: T?,
+    private val old: T?,
+    private val create: (T?) -> Event,
+) : EventProducer {
+    override fun createEvent(hasAccess: (ObjectWithId) -> Boolean): Event? {
+        val visibleNew = new?.takeIf(hasAccess)
+        val visibleOld = old?.takeIf(hasAccess)
+        // if the client could see the old value, but can't see the new one, it looks like a deletion
+        return if (visibleNew == null && visibleOld == null) null else create(visibleNew)
+    }
+}
+
+private typealias PendingEvent = (EventToken) -> EventProducer
 
 internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestStateWithScoreboard>) {
-    val eventFeed = generateEventFeed(updates)
+    private val eventProducers = generateEventProducers(updates)
         .shareIn(scope, SharingStarted.Eagerly, replay = Int.MAX_VALUE)
         .transformWhile {
             emit(it)
-            it.event !is StateEvent || it.event.data.endOfUpdates == null
+            val event = (it as? GlobalEventProducer)?.event
+            event !is StateEvent || event.data.endOfUpdates == null
         }
-    val contestFlow = eventFeed.filterGlobalEvent<_, ContestEvent>(scope)
-    val stateFlow = eventFeed.filterGlobalEvent<_, StateEvent>(scope)
+    private fun eventFeed(hasAccess: (ObjectWithId) -> Boolean) = eventProducers.mapNotNull { it.createEvent(hasAccess) }
 
-    val judgementTypesFlow = eventFeed.filterIdEvent<_, JudgementTypeEvent>(scope)
-    val languagesFlow = eventFeed.filterIdEvent<_, LanguageEvent>(scope)
-    val problemsFlow = eventFeed.filterIdEvent<_, ProblemEvent>(scope)
-    val groupsFlow = eventFeed.filterIdEvent<_, GroupEvent>(scope)
-    val organizationsFlow = eventFeed.filterIdEvent<_, OrganizationEvent>(scope)
-    val teamsFlow = eventFeed.filterIdEvent<_, TeamEvent>(scope)
-    val submissionsFlow = eventFeed.filterIdEvent<_, SubmissionEvent>(scope)
-    val judgementsFlow = eventFeed.filterIdEvent<_, JudgementEvent>(scope)
-    //val runsFlow = eventFeed.filterIdEvent<_, RunsEvent>(scope)
-    val commentaryFlow = eventFeed.filterIdEvent<_, CommentaryEvent>(scope)
-    val personsFlow = eventFeed.filterIdEvent<_, PersonEvent>(scope)
-    val accountsFlow = eventFeed.filterIdEvent<_, AccountEvent>(scope)
-    //val clarificationsFlow = eventFeed.filterIdEvent<_, ClarificationEvent>(scope)
-    val awardsFlow = eventFeed.filterIdEvent<_, AwardEvent>(scope)
-    suspend fun getScoreboard(groupId: String?) = currentState.filterNotNull().first().toClicsScoreboard(groupId)
+    private val fullEventFeed = eventFeed { true }
+    private val contestFlow = fullEventFeed.filterGlobalEvent<_, ContestEvent>(scope)
+    private val stateFlow = fullEventFeed.filterGlobalEvent<_, StateEvent>(scope)
 
+    private val judgementTypesFlow = fullEventFeed.filterIdEvent<_, JudgementTypeEvent>(scope)
+    private val languagesFlow = fullEventFeed.filterIdEvent<_, LanguageEvent>(scope)
+    private val problemsFlow = fullEventFeed.filterIdEvent<_, ProblemEvent>(scope)
+    private val groupsFlow = fullEventFeed.filterIdEvent<_, GroupEvent>(scope)
+    private val organizationsFlow = fullEventFeed.filterIdEvent<_, OrganizationEvent>(scope)
+    private val teamsFlow = fullEventFeed.filterIdEvent<_, TeamEvent>(scope)
+    private val submissionsFlow = fullEventFeed.filterIdEvent<_, SubmissionEvent>(scope)
+    private val judgementsFlow = fullEventFeed.filterIdEvent<_, JudgementEvent>(scope)
+    //val runsFlow = fullEventFeed.filterIdEvent<_, RunsEvent>(scope)
+    private val commentaryFlow = fullEventFeed.filterIdEvent<_, CommentaryEvent>(scope)
+    private val personsFlow = fullEventFeed.filterIdEvent<_, PersonEvent>(scope)
+    private val accountsFlow = fullEventFeed.filterIdEvent<_, AccountEvent>(scope)
+    //val clarificationsFlow = fullEventFeed.filterIdEvent<_, ClarificationEvent>(scope)
+    private val awardsFlow = fullEventFeed.filterIdEvent<_, AwardEvent>(scope)
 
+    /**
+     * Returns the feed as it's seen by a client, who has access only to objects satisfying [hasAccess].
+     *
+     * It's the only way to read the feed, so nothing can be sent without checking access to it.
+     */
+    fun withAccessPolicy(hasAccess: (ObjectWithId) -> Boolean): ClicsFeed = object : ClicsFeed {
+        private fun <T : ObjectWithId> Flow<Map<String, T>>.onlyVisible() = map { it.filterValues(hasAccess) }
+
+        override val eventFeed = eventFeed(hasAccess)
+        override val contestFlow = this@ClicsFeedGenerator.contestFlow
+        override val stateFlow = this@ClicsFeedGenerator.stateFlow
+
+        override val judgementTypesFlow = this@ClicsFeedGenerator.judgementTypesFlow.onlyVisible()
+        override val languagesFlow = this@ClicsFeedGenerator.languagesFlow.onlyVisible()
+        override val problemsFlow = this@ClicsFeedGenerator.problemsFlow.onlyVisible()
+        override val groupsFlow = this@ClicsFeedGenerator.groupsFlow.onlyVisible()
+        override val organizationsFlow = this@ClicsFeedGenerator.organizationsFlow.onlyVisible()
+        override val teamsFlow = this@ClicsFeedGenerator.teamsFlow.onlyVisible()
+        override val submissionsFlow = this@ClicsFeedGenerator.submissionsFlow.onlyVisible()
+        override val judgementsFlow = this@ClicsFeedGenerator.judgementsFlow.onlyVisible()
+        override val commentaryFlow = this@ClicsFeedGenerator.commentaryFlow.onlyVisible()
+        override val personsFlow = this@ClicsFeedGenerator.personsFlow.onlyVisible()
+        override val accountsFlow = this@ClicsFeedGenerator.accountsFlow.onlyVisible()
+        override val awardsFlow = this@ClicsFeedGenerator.awardsFlow.onlyVisible()
+
+        override suspend fun getScoreboard(groupId: String?) = currentState.filterNotNull().first().toClicsScoreboard(groupId)
+    }
 
     private fun sanitize(s: String) = s.replace(Regex("[^a-zA-Z0-9_\\-]"), "_")
     private val TeamId.sanitizedValue get() = sanitize(value)
@@ -238,12 +298,12 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         extensions = emptyList()
     )
 
-    private suspend fun <ID, T> FlowCollector<EventProducer>.updateEvent(id: ID, data: T?, oldData: T?, block : (ID, EventToken, T?) -> Event) = emit {
-        EventWithOldValue(block(id, it, data), oldData)
+    private suspend fun <ID, T : ObjectWithId> FlowCollector<PendingEvent>.updateEvent(id: ID, data: T?, oldData: T?, block : (ID, EventToken, T?) -> Event) = emit { token ->
+        IdEventProducer(data, oldData) { block(id, token, it) }
     }
 
-    private suspend fun <T> FlowCollector<EventProducer>.updateEvent(data: T, oldData: T?, block : (EventToken, T) -> Event) = emit {
-        EventWithOldValue(block(it, data), oldData)
+    private suspend fun <T> FlowCollector<PendingEvent>.updateEvent(data: T, block : (EventToken, T) -> GlobalEvent<T>) = emit { token ->
+        GlobalEventProducer(block(token, data))
     }
 
     private fun getContest(info: ContestInfo) = Contest(
@@ -267,7 +327,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         location = info.location?.toClicsLocation(),
     )
 
-    private suspend fun <T: ObjectWithId> FlowCollector<EventProducer>.diffAt(
+    private suspend fun <T: ObjectWithId> FlowCollector<PendingEvent>.diffAt(
         old: MutableMap<String, T>,
         key: String,
         new: T?,
@@ -283,7 +343,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         }
     }
 
-    private suspend fun <T: ObjectWithId> FlowCollector<EventProducer>.diffChange(
+    private suspend fun <T: ObjectWithId> FlowCollector<PendingEvent>.diffChange(
         old: MutableMap<String, T>,
         new: List<T>,
         toFinalEvent: (String, EventToken, T?) -> Event
@@ -293,7 +353,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         }
     }
 
-    private suspend fun <T : ObjectWithId> FlowCollector<EventProducer>.diffRemove(
+    private suspend fun <T : ObjectWithId> FlowCollector<PendingEvent>.diffRemove(
         old: MutableMap<String, T>,
         new: List<T>,
         toFinalEvent: (String, EventToken, T?) -> Event
@@ -346,7 +406,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
     private val submissionsMap = mutableMapOf<String, Submission>()
     private val judgementsMap = mutableMapOf<String, Judgement>()
 
-    private suspend fun FlowCollector<EventProducer>.processRun(info: ContestInfo, run: RunInfo) {
+    private suspend fun FlowCollector<PendingEvent>.processRun(info: ContestInfo, run: RunInfo) {
         val endContestTime = run.testedTime ?: run.time
         val submission = Submission(
             id = run.id.sanitizedValue,
@@ -403,11 +463,11 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         }
     }
 
-    private suspend fun <T> FlowCollector<EventProducer>.diff(oldInfo: ContestInfo?, newInfo: ContestInfo, getter: ContestInfo.() -> T, event : (EventToken, T) -> Event) {
+    private suspend fun <T> FlowCollector<PendingEvent>.diff(oldInfo: ContestInfo?, newInfo: ContestInfo, getter: ContestInfo.() -> T, event : (EventToken, T) -> GlobalEvent<T>) {
         val old = oldInfo?.getter()
         val new = newInfo.getter()
         if (old != new) {
-            updateEvent(new, old, event)
+            updateEvent(new, event)
         }
     }
 
@@ -422,7 +482,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
     private val commentariesMap = mutableMapOf<String, Commentary>()
 
     @OptIn(InefficientContestInfoApi::class)
-    private suspend fun FlowCollector<EventProducer>.calculateDiff(oldInfo: ContestInfo?, newInfo: ContestInfo, awards: List<Award>) {
+    private suspend fun FlowCollector<PendingEvent>.calculateDiff(oldInfo: ContestInfo?, newInfo: ContestInfo, awards: List<Award>) {
         diff(oldInfo, newInfo, ::getContest, ::ContestEvent)
         diff(oldInfo, newInfo, ::getState, ::StateEvent)
         if (oldInfo == null) {
@@ -458,7 +518,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         diffRemove(problemsMap, clicsProblems, ::ProblemEvent)
     }
 
-    private suspend fun FlowCollector<EventProducer>.processCommentaryMessage(event: CommentaryMessage) {
+    private suspend fun FlowCollector<PendingEvent>.processCommentaryMessage(event: CommentaryMessage) {
         diffChange(
             commentariesMap,
             listOf(event.toClicsCommentary()),
@@ -466,14 +526,14 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         )
     }
 
-    private suspend fun FlowCollector<EventProducer>.diffAwards(newAwards: List<Award>) {
+    private suspend fun FlowCollector<PendingEvent>.diffAwards(newAwards: List<Award>) {
         diffChange(awardsMap, newAwards, ::AwardEvent)
         diffRemove(awardsMap, newAwards, ::AwardEvent)
     }
 
     private val currentState = MutableStateFlow<ContestStateWithScoreboard?>(null)
 
-    private fun generateEventFeed(updates: Flow<ContestStateWithScoreboard>) : Flow<EventWithOldValue> {
+    private fun generateEventProducers(updates: Flow<ContestStateWithScoreboard>) : Flow<EventProducer> {
         var eventCounter = 1
         return updates.transform { state ->
             currentState.value = state
@@ -581,13 +641,11 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
             ))
         }
     }
-    private inline fun <X: Any, reified T: GlobalEvent<X>> Flow<EventWithOldValue>.filterGlobalEvent(scope: CoroutineScope) = map { it.event }
-        .filterIsInstance<T>()
+    private inline fun <X: Any, reified T: GlobalEvent<X>> Flow<Event>.filterGlobalEvent(scope: CoroutineScope) = filterIsInstance<T>()
         .map { it.data }
         .stateInCompletable(scope)
 
-    private inline fun <X: ObjectWithId, reified T: IdEvent<X>> Flow<EventWithOldValue>.filterIdEvent(scope: CoroutineScope) = map { it.event }
-        .filterIsInstance<T>()
+    private inline fun <X: ObjectWithId, reified T: IdEvent<X>> Flow<Event>.filterIdEvent(scope: CoroutineScope) = filterIsInstance<T>()
         .runningFold(persistentMapOf<String, X>()) { accumulator, value ->
             val data = value.data
             if (data == null) {
