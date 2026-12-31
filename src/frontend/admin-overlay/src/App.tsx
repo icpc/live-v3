@@ -19,7 +19,7 @@ import {
     useAdminBranding,
 } from "admin-home-page";
 import {
-    adminOverlayPages,
+    getVisibleAdminOverlayPages,
     getAdminOverlaySectionMenuItems,
 } from "./navigation";
 import {
@@ -54,7 +54,7 @@ export function AdminApp() {
     const location = useLocation();
 
     const menuItems = [
-        ...getAdminOverlaySectionMenuItems(hiddenPageNames),
+        ...getAdminOverlaySectionMenuItems(hiddenPageNames, isAdmin),
         ...(getAdminConfigurationMenuItems(hiddenPageNames, isAdmin).length > 0
             ? [{ name: "Configuration", path: "/contestInfo" }]
             : []),
@@ -89,18 +89,21 @@ export function AdminApp() {
                                     }
                                     onDrawerToggle={handleDrawerToggle}
                                     hiddenPageNames={hiddenPageNames}
+                                    isAdmin={isAdmin}
                                 />
                             )}
                         </ThemeProvider>
                         <Routes>
                             <Route path="/" element={<AdminHomePage />} />
-                            {adminOverlayPages.map((page) => (
-                                <Route
-                                    key={page.path}
-                                    path={page.path}
-                                    element={page.element}
-                                />
-                            ))}
+                            {getVisibleAdminOverlayPages(isAdmin).map(
+                                (page) => (
+                                    <Route
+                                        key={page.path}
+                                        path={page.path}
+                                        element={page.element}
+                                    />
+                                ),
+                            )}
                             {getVisibleAdminConfigurationPages(isAdmin).map(
                                 (page) => (
                                     <Route

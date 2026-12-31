@@ -17,6 +17,7 @@ export interface AdminOverlayPage {
     name: string;
     path: string;
     element: React.ReactNode;
+    adminOnly?: boolean;
 }
 
 const titleElements = {
@@ -76,23 +77,32 @@ export const adminOverlayPages: AdminOverlayPage[] = [
         name: "Backend Log",
         path: "/log",
         element: <BackendLog />,
+        adminOnly: true,
     },
 ];
 
+export function getVisibleAdminOverlayPages(
+    isAdmin = false,
+): AdminOverlayPage[] {
+    return adminOverlayPages.filter((page) => isAdmin || !page.adminOnly);
+}
+
 export function getAdminOverlayMenuItems(
     hiddenPageNames: string[] = [],
+    isAdmin = false,
 ): MenuItem[] {
-    return adminOverlayPages
+    return getVisibleAdminOverlayPages(isAdmin)
         .filter((page) => !hiddenPageNames.includes(page.name))
         .map(({ name, path }) => ({ name, path }));
 }
 
 export function getAdminOverlaySectionMenuItems(
     hiddenPageNames: string[] = [],
+    isAdmin = false,
 ): MenuItem[] {
     const items: MenuItem[] = [{ name: "Home", path: "/" }];
 
-    if (getAdminOverlayMenuItems(hiddenPageNames).length > 0) {
+    if (getAdminOverlayMenuItems(hiddenPageNames, isAdmin).length > 0) {
         items.push({ name: "Overlay", path: "/controls" });
     }
 

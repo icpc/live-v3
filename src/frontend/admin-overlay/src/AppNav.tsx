@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import {
     AppBar,
@@ -21,16 +21,18 @@ interface ResponsiveAppBarProps {
     showOrHideOverlayPreview: () => void;
     onDrawerToggle: () => void;
     hiddenPageNames: string[];
+    isAdmin?: boolean;
 }
 
 function ResponsiveAppBar({
     showOrHideOverlayPreview,
     onDrawerToggle,
     hiddenPageNames,
+    isAdmin = false,
 }: ResponsiveAppBarProps): React.ReactElement {
     const navigate = useNavigate();
     const [anchorElNav, setAnchorElNav] = useState<HTMLElement | null>(null);
-    const [pages, setPages] = useState<AdminMenuItem[]>([]);
+    const pages = getAdminOverlayMenuItems(hiddenPageNames, isAdmin);
 
     const handleOpenNavMenu = useCallback(
         (event: React.MouseEvent<HTMLElement>) => {
@@ -54,14 +56,6 @@ function ResponsiveAppBar({
     const handleHomeNavigate = useCallback(() => {
         navigate("/");
     }, [navigate]);
-
-    const applyVisiblePages = useCallback((hiddenPages: string[]) => {
-        setPages(getAdminOverlayMenuItems(hiddenPages));
-    }, []);
-
-    useEffect(() => {
-        applyVisiblePages(hiddenPageNames);
-    }, [applyVisiblePages, hiddenPageNames]);
 
     const renderPageButton = (page: AdminMenuItem) => (
         <Button

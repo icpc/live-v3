@@ -182,6 +182,9 @@ public fun Route.configureDefaultConfigRouting(
     }
     configureWhoAmIRouting(authEnabled)
     flowEndpoint("/contestInfo", contestInfoFlowProvider)
-    webSocket("/backendLog") { sendFlow(AdminDataBus.loggerFlow) }
+    route("/backendLog") {
+        requireConfirmedAdmin()
+        webSocket { sendFlow(AdminDataBus.loggerFlow) }
+    }
     webSocket("/adminActions") { sendFlow(AdminDataBus.adminActionsFlow) }
 }
