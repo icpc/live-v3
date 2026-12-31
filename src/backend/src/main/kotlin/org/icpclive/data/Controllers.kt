@@ -5,7 +5,9 @@ import org.icpclive.Config
 import org.icpclive.admin.createUsersController
 import org.icpclive.api.*
 import org.icpclive.controllers.*
+import org.icpclive.server.ApiActionException
 import org.icpclive.util.loadSVG
+import org.icpclive.util.resolveInside
 import org.icpclive.util.toBase64SVG
 
 class Controllers(
@@ -32,9 +34,9 @@ class Controllers(
     val advertisement = PresetsController<_, AdvertisementWidget>(WidgetManager, scope, showOrderCounter, ::AdvertisementWidget)
     val picture = PresetsController<_, PictureWidget>(WidgetManager, scope, showOrderCounter, ::PictureWidget)
     val title = PresetsController<_, SvgWidget>(WidgetManager, scope, showOrderCounter) { titleSettings: TitleSettings ->
-        SvgWidget(
-            loadSVG(Config.mediaDirectory.resolve(titleSettings.preset), titleSettings.data, null).toBase64SVG()
-        )
+        val path = Config.mediaDirectory.resolveInside(titleSettings.preset)
+            ?: throw ApiActionException("No file ${titleSettings.preset} in media directory")
+        SvgWidget(loadSVG(path, titleSettings.data, null).toBase64SVG())
     }
     val tickerMessage = PresetsController(TickerManager, scope, showOrderCounter, TickerMessageSettings::toMessage)
     val userController = Config.createUsersController()
