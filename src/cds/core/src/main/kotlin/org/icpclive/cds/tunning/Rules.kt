@@ -315,6 +315,7 @@ public fun ContestInfo.toRulesList(): List<TuningRule> {
                     isHidden = it.isHidden,
                     weight = it.weight,
                     ftsMode = it.ftsMode,
+                    colorPolicy = it.colorPolicy,
                     customFields = it.customFields,
                     uuid = it.uuid,
                     timeLimit = it.timeLimit,
@@ -365,7 +366,6 @@ public fun ContestInfo.toRulesList(): List<TuningRule> {
         OverrideScoreboardSettings(
             penaltyPerWrongAttempt = penaltyPerWrongAttempt,
             penaltyRoundingMode = penaltyRoundingMode,
-            problemColorPolicy = problemColorPolicy,
             showTeamsWithoutSubmissions = showTeamsWithoutSubmissions,
         ),
         *awardsSettings.map {  AddAwardChain(

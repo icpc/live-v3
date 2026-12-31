@@ -8,8 +8,8 @@
         "maxQueueSize": 15
     },
     {
-        "type": "overrideScoreboardSettings",
-        "problemColorPolicy": {
+        "type": "overrideProblemTemplate",
+        "colorPolicy": {
             "type": "whenSolved",
             "colorBeforeSolved": "#808080ff"
         }

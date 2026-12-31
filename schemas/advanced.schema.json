@@ -1553,6 +1553,127 @@
                 }
             ]
         },
+        "afterStart": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "const": "afterStart",
+                    "default": "afterStart"
+                },
+                "colorBeforeStart": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "type"
+            ]
+        },
+        "always": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "const": "always",
+                    "default": "always"
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "type"
+            ]
+        },
+        "beforeSolved": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "const": "beforeSolved",
+                    "default": "beforeSolved"
+                },
+                "colorWhenSolved": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "type"
+            ]
+        },
+        "beforeStart": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "const": "beforeStart",
+                    "default": "beforeStart"
+                },
+                "colorAfterStart": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "type"
+            ]
+        },
+        "whenSolved": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "const": "whenSolved",
+                    "default": "whenSolved"
+                },
+                "colorBeforeSolved": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "type"
+            ]
+        },
+        "org.icpclive.cds.api.ProblemColorPolicy": {
+            "oneOf": [
+                {
+                    "$ref": "#/$defs/afterStart"
+                },
+                {
+                    "$ref": "#/$defs/always"
+                },
+                {
+                    "$ref": "#/$defs/beforeSolved"
+                },
+                {
+                    "$ref": "#/$defs/beforeStart"
+                },
+                {
+                    "$ref": "#/$defs/whenSolved"
+                }
+            ]
+        },
+        "TemplateOrValue?(kotlin.String,org.icpclive.cds.api.ProblemColorPolicy)": {
+            "oneOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "#/$defs/org.icpclive.cds.api.ProblemColorPolicy"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
         "overrideProblemTemplate": {
             "type": "object",
             "properties": {
@@ -1604,6 +1725,9 @@
                 },
                 "ftsMode": {
                     "$ref": "#/$defs/TemplateOrValue?(kotlin.String,org.icpclive.cds.api.FtsMode)"
+                },
+                "colorPolicy": {
+                    "$ref": "#/$defs/TemplateOrValue?(kotlin.String,org.icpclive.cds.api.ProblemColorPolicy)"
                 },
                 "customFields": {
                     "$ref": "#/$defs/kotlin.collections.LinkedHashMap?(kotlin.String,kotlin.String)"
@@ -1667,6 +1791,28 @@
                 }
             ]
         },
+        "org.icpclive.cds.api.ProblemColorPolicy?": {
+            "oneOf": [
+                {
+                    "$ref": "#/$defs/afterStart"
+                },
+                {
+                    "$ref": "#/$defs/always"
+                },
+                {
+                    "$ref": "#/$defs/beforeSolved"
+                },
+                {
+                    "$ref": "#/$defs/beforeStart"
+                },
+                {
+                    "$ref": "#/$defs/whenSolved"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
         "org.icpclive.cds.tunning.OverrideProblems.Override": {
             "type": "object",
             "properties": {
@@ -1723,6 +1869,9 @@
                 },
                 "ftsMode": {
                     "$ref": "#/$defs/org.icpclive.cds.api.FtsMode?"
+                },
+                "colorPolicy": {
+                    "$ref": "#/$defs/org.icpclive.cds.api.ProblemColorPolicy?"
                 },
                 "customFields": {
                     "$ref": "#/$defs/kotlin.collections.LinkedHashMap?(kotlin.String,kotlin.String)"
@@ -1856,73 +2005,6 @@
                 }
             ]
         },
-        "afterStart": {
-            "type": "object",
-            "properties": {
-                "type": {
-                    "const": "afterStart",
-                    "default": "afterStart"
-                },
-                "colorBeforeStart": {
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                }
-            },
-            "additionalProperties": false,
-            "required": [
-                "type"
-            ]
-        },
-        "always": {
-            "type": "object",
-            "properties": {
-                "type": {
-                    "const": "always",
-                    "default": "always"
-                }
-            },
-            "additionalProperties": false,
-            "required": [
-                "type"
-            ]
-        },
-        "whenSolved": {
-            "type": "object",
-            "properties": {
-                "type": {
-                    "const": "whenSolved",
-                    "default": "whenSolved"
-                },
-                "colorBeforeSolved": {
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                }
-            },
-            "additionalProperties": false,
-            "required": [
-                "type"
-            ]
-        },
-        "org.icpclive.cds.api.ProblemColorPolicy?": {
-            "oneOf": [
-                {
-                    "$ref": "#/$defs/afterStart"
-                },
-                {
-                    "$ref": "#/$defs/always"
-                },
-                {
-                    "$ref": "#/$defs/whenSolved"
-                },
-                {
-                    "type": "null"
-                }
-            ]
-        },
         "overrideScoreboardSettings": {
             "type": "object",
             "properties": {
@@ -1944,9 +2026,6 @@
                 },
                 "penaltyRoundingMode": {
                     "$ref": "#/$defs/org.icpclive.cds.api.PenaltyRoundingMode?"
-                },
-                "problemColorPolicy": {
-                    "$ref": "#/$defs/org.icpclive.cds.api.ProblemColorPolicy?"
                 }
             },
             "additionalProperties": false,

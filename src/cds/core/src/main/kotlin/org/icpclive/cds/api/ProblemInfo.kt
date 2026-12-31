@@ -59,6 +59,53 @@ public sealed class FtsMode {
     public data class Custom(val runId: RunId) : FtsMode()
 }
 
+/**
+ * Defines when the real color of a problem is shown.
+ *
+ * In [Always], [AfterStart] and [WhenSolved], [ProblemInfo.color] is the real color of the problem.
+ * In [BeforeStart] and [BeforeSolved], [ProblemInfo.color] is a temporary replacement, and the real color is stored in the policy.
+ *
+ * When the color is replaced, [AfterStart] becomes [BeforeStart], and [WhenSolved] becomes [BeforeSolved].
+ * When the real color is revealed, the opposite happens. So neither of the colors is ever lost.
+ */
+@Serializable
+public sealed class ProblemColorPolicy {
+    /**
+     * Always show the problem color
+     */
+    @Serializable
+    @SerialName("always")
+    public data object Always : ProblemColorPolicy()
+
+    /**
+     * Replace the problem color with [colorBeforeStart] until contest start
+     */
+    @Serializable
+    @SerialName("afterStart")
+    public data class AfterStart(@Serializable(with = ColorSerializer::class) val colorBeforeStart: Color? = null) : ProblemColorPolicy()
+
+    /**
+     * Replace the problem color with [colorBeforeSolved] until the problem is solved
+     */
+    @Serializable
+    @SerialName("whenSolved")
+    public data class WhenSolved(@Serializable(with = ColorSerializer::class) val colorBeforeSolved: Color? = null) : ProblemColorPolicy()
+
+    /**
+     * The problem color is shown only before contest start, and is replaced with [colorAfterStart] after it
+     */
+    @Serializable
+    @SerialName("beforeStart")
+    public data class BeforeStart(@Serializable(with = ColorSerializer::class) val colorAfterStart: Color? = null) : ProblemColorPolicy()
+
+    /**
+     * The problem color is shown only until the problem is solved, and is replaced with [colorWhenSolved] after it
+     */
+    @Serializable
+    @SerialName("beforeSolved")
+    public data class BeforeSolved(@Serializable(with = ColorSerializer::class) val colorWhenSolved: Color? = null) : ProblemColorPolicy()
+}
+
 @Serializable
 public data class ProblemInfo(
     val id: ProblemId,
@@ -72,6 +119,7 @@ public data class ProblemInfo(
     @Required val isHidden: Boolean = false,
     @Required val weight: Int = 1,
     @Required val ftsMode: FtsMode = FtsMode.Auto,
+    @Required val colorPolicy: ProblemColorPolicy = ProblemColorPolicy.Always,
     @Required val customFields: Map<String, String> = emptyMap(),
     val uuid: String? = null,
     @SerialName("timeLimitSeconds") val timeLimit: Double? = null,

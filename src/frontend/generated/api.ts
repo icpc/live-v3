@@ -15,7 +15,6 @@ export interface ContestInfo {
   penaltyPerWrongAttemptSeconds: number;
   queueSettings: QueueSettings;
   showTeamsWithoutSubmissions: boolean;
-  problemColorPolicy: ProblemColorPolicy;
   customFields: { [key: string]: string };
   persons: PersonInfo[];
   accounts: AccountInfo[];
@@ -94,33 +93,6 @@ export interface QueueSettings {
   maxUntestedRun?: number;
 }
 
-export type ProblemColorPolicy =
-  | ProblemColorPolicy.afterStart
-  | ProblemColorPolicy.always
-  | ProblemColorPolicy.whenSolved;
-
-export namespace ProblemColorPolicy {
-  export enum Type {
-    afterStart = "afterStart",
-    always = "always",
-    whenSolved = "whenSolved",
-  }
-  
-  export interface afterStart {
-    type: ProblemColorPolicy.Type.afterStart;
-    colorBeforeStart?: string | null;
-  }
-  
-  export interface always {
-    type: ProblemColorPolicy.Type.always;
-  }
-  
-  export interface whenSolved {
-    type: ProblemColorPolicy.Type.whenSolved;
-    colorBeforeSolved?: string | null;
-  }
-}
-
 export type GroupId = string;
 
 export interface Location {
@@ -140,6 +112,7 @@ export interface ProblemInfo {
   isHidden: boolean;
   weight: number;
   ftsMode: FtsMode;
+  colorPolicy: ProblemColorPolicy;
   customFields: { [key: string]: string };
   uuid?: string | null;
   timeLimitSeconds?: number | null;
@@ -391,6 +364,47 @@ export namespace FtsMode {
   
   export interface hidden {
     type: FtsMode.Type.hidden;
+  }
+}
+
+export type ProblemColorPolicy =
+  | ProblemColorPolicy.afterStart
+  | ProblemColorPolicy.always
+  | ProblemColorPolicy.beforeSolved
+  | ProblemColorPolicy.beforeStart
+  | ProblemColorPolicy.whenSolved;
+
+export namespace ProblemColorPolicy {
+  export enum Type {
+    afterStart = "afterStart",
+    always = "always",
+    beforeSolved = "beforeSolved",
+    beforeStart = "beforeStart",
+    whenSolved = "whenSolved",
+  }
+  
+  export interface afterStart {
+    type: ProblemColorPolicy.Type.afterStart;
+    colorBeforeStart?: string | null;
+  }
+  
+  export interface always {
+    type: ProblemColorPolicy.Type.always;
+  }
+  
+  export interface beforeSolved {
+    type: ProblemColorPolicy.Type.beforeSolved;
+    colorWhenSolved?: string | null;
+  }
+  
+  export interface beforeStart {
+    type: ProblemColorPolicy.Type.beforeStart;
+    colorAfterStart?: string | null;
+  }
+  
+  export interface whenSolved {
+    type: ProblemColorPolicy.Type.whenSolved;
+    colorBeforeSolved?: string | null;
   }
 }
 

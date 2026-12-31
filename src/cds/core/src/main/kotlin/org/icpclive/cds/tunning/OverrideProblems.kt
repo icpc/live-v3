@@ -35,6 +35,7 @@ public data class OverrideProblems(public val rules: Map<ProblemId, Override>): 
                     isHidden = override.isHidden ?: problem.isHidden,
                     weight = override.weight ?: problem.weight,
                     ftsMode = override.ftsMode ?: problem.ftsMode,
+                    colorPolicy = override.colorPolicy ?: problem.colorPolicy,
                     customFields = mergeMaps(problem.customFields, override.customFields),
                     uuid = override.uuid ?: problem.uuid,
                     timeLimit = override.timeLimit ?: problem.timeLimit,
@@ -62,6 +63,7 @@ public data class OverrideProblems(public val rules: Map<ProblemId, Override>): 
      * @param isHidden If true, ignore all runs on that problem and remove it from the scoreboard, and hide the corresponding column.
      * @param weight in icpc mode count as this number of problems
      * @param ftsMode Defines how the first to solve is determined and displayed for the problem.
+     * @param colorPolicy Defines when the problem color is shown, and what is shown instead of it at other times.
      * @param customFields Map of custom values. They can be used in substitutions in templates.
      * @param uuid Globally unique identifier of the problem
      * @param timeLimit Time limit in seconds
@@ -82,6 +84,7 @@ public data class OverrideProblems(public val rules: Map<ProblemId, Override>): 
         public val isHidden: Boolean? = null,
         public val weight: Int? = null,
         public val ftsMode: FtsMode? = null,
+        public val colorPolicy: ProblemColorPolicy? = null,
         public val customFields: Map<String, String>? = null,
         public val uuid: String? = null,
         @SerialName("timeLimitSeconds") public val timeLimit: Double? = null,

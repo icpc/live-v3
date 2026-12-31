@@ -128,6 +128,14 @@ public fun <T: Any> Flow<T>.stateInCompletable(scope: CoroutineScope) : Flow<T> 
         .filterNotNull()
 }
 
+public inline fun <T, R> Flow<T>.zipWithPrevious(crossinline process: suspend FlowCollector<R>.(T, T?) -> Unit): Flow<R> = flow {
+    var prev: T? = null
+    collect {
+        process(it, prev)
+        prev = it
+    }
+}
+
 @OptIn(ExperimentalCoroutinesApi::class)
 public class DeferredFlow<T> : AbstractFlow<T>() {
     private val deferred : CompletableDeferred<Flow<T>> = CompletableDeferred()

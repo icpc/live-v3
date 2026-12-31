@@ -41,7 +41,6 @@ object ClicsArchiveCommand : DumpFileCommand(
                 val feed = ClicsFeedGenerator(
                     scope = this,
                     updates = flow.calculateScoreboard(OptimismLevel.NORMAL),
-                    isAdmin = true
                 )
                 ClicsExporter(mediaDirectory).formatArchive(it, feed, feedVersion)
             }

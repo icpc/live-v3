@@ -148,7 +148,9 @@ fun Application.module() {
                     submissionResultsAfterFreeze = false
                     submissionsAfterEnd = false
                     autoFinalize = ServerCommand.cdsOptions.autoFinalize
-                }.calculateScoreboard(OptimismLevel.NORMAL)
+                }
+                .dropAdminOnlyData()
+                .calculateScoreboard(OptimismLevel.NORMAL)
             val adminFlow = rootFlow.addComputedData {
                 submissionResultsAfterFreeze = !ServerCommand.cdsOptions.freeze
                 submissionsAfterEnd = ServerCommand.cdsOptions.upsolving

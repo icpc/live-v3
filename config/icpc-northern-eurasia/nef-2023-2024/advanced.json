@@ -8,8 +8,11 @@
     },
     {
         "type": "overrideScoreboardSettings",
-        "showTeamsWithoutSubmissions": true,
-        "problemColorPolicy": {
+        "showTeamsWithoutSubmissions": true
+    },
+    {
+        "type": "overrideProblemTemplate",
+        "colorPolicy": {
             "type": "whenSolved",
             "colorBeforeSolved": "#808080ff"
         }

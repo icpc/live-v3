@@ -103,8 +103,8 @@
         ]
     },
     {
-        "type": "overrideScoreboardSettings",
-        "problemColorPolicy": {
+        "type": "overrideProblemTemplate",
+        "colorPolicy": {
             "type": "whenSolved",
             "colorBeforeSolved": "#808080"
         }

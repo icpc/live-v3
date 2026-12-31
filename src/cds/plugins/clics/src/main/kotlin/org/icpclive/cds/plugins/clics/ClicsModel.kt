@@ -231,7 +231,8 @@ internal class ClicsModel {
         weight = customFields["weight"]?.toIntOrNull() ?: 1,
         scoreMergeMode = customFields["scoreMergeMode"]?.let { mode -> ScoreMergeMode.entries.firstOrNull { it.name == mode } },
         ftsMode = customFields["ftsMode"]?.toFtsMode() ?: FtsMode.Auto,
-        customFields = customFields - setOf("minScore", "weight", "scoreMergeMode", "ftsMode"),
+        colorPolicy = customFields["colorPolicy"]?.toColorPolicy() ?: ProblemColorPolicy.Always,
+        customFields = customFields - setOf("minScore", "weight", "scoreMergeMode", "ftsMode", "colorPolicy"),
         uuid = uuid,
         timeLimit = timeLimit,
         memoryLimit = memoryLimit,
@@ -243,6 +244,8 @@ internal class ClicsModel {
     private fun String.toColor(): Color? = takeIf { it.isNotBlank() }?.let { Color.normalize(it) }
 
     private fun String.toFtsMode(): FtsMode? = decodeCustomField("ftsMode", FtsMode.serializer())
+
+    private fun String.toColorPolicy(): ProblemColorPolicy? = decodeCustomField("colorPolicy", ProblemColorPolicy.serializer())
 
     private fun String.toScoreList(): List<Double>? = decodeCustomField("score", ListSerializer(Double.serializer()))
 

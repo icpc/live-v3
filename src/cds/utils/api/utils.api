@@ -37,6 +37,7 @@ public final class org/icpclive/cds/util/FlowUtilsKt {
 	public static final fun shareWith (Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;)V
 	public static final fun stateInCompletable (Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/CoroutineScope;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun stateInCompletable (Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/CoroutineScope;Ljava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun zipWithPrevious (Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function4;)Lkotlinx/coroutines/flow/Flow;
 }
 
 public final class org/icpclive/cds/util/ListOrSingleElementSerializer : kotlinx/serialization/json/JsonTransformingSerializer {

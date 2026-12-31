@@ -239,19 +239,6 @@ const InfoRowContainer = ({
     );
 };
 
-const problemPolicyStr = (policy?: ProblemColorPolicy) => {
-    switch (policy?.type) {
-        case null:
-            return "??";
-        case ProblemColorPolicy.Type.afterStart:
-            return `Replace with ${policy.colorBeforeStart || "null"} before start`;
-        case ProblemColorPolicy.Type.whenSolved:
-            return `Replace with ${policy.colorBeforeSolved || "null"} before problem is solved`;
-        case ProblemColorPolicy.Type.always:
-            return `Always show problem color`;
-    }
-};
-
 const ContestInfoContainer = ({
     contestInfo,
     openMedias,
@@ -297,10 +284,6 @@ const ContestInfoContainer = ({
             <InfoRowContainer
                 name="Show team without submissions"
                 value={contestInfo?.showTeamsWithoutSubmissions ? "Yes" : "No"}
-            />
-            <InfoRowContainer
-                name="Problem color policy"
-                value={problemPolicyStr(contestInfo?.problemColorPolicy)}
             />
             <InfoRowContainer
                 name="Main scoreboard group"
@@ -578,6 +561,21 @@ function SimpleDialog({ onClose, open, medias }: SimpleDialogProps) {
     );
 }
 
+const colorPolicyStr = (policy: ProblemColorPolicy) => {
+    switch (policy.type) {
+        case ProblemColorPolicy.Type.always:
+            return "always";
+        case ProblemColorPolicy.Type.afterStart:
+            return `${policy.colorBeforeStart ?? "none"} before start`;
+        case ProblemColorPolicy.Type.whenSolved:
+            return `${policy.colorBeforeSolved ?? "none"} before solved`;
+        case ProblemColorPolicy.Type.beforeStart:
+            return `${policy.colorAfterStart ?? "none"} after start`;
+        case ProblemColorPolicy.Type.beforeSolved:
+            return `${policy.colorWhenSolved ?? "none"} when solved`;
+    }
+};
+
 const ProblemTableColumns: GridColDef<ProblemInfo>[] = [
     {
         field: "ordinal",
@@ -606,6 +604,11 @@ const ProblemTableColumns: GridColDef<ProblemInfo>[] = [
                     {value}
                 </>
             ),
+    },
+    {
+        field: "colorPolicy",
+        headerName: "Color policy",
+        valueGetter: colorPolicyStr,
     },
     {
         field: "isHidden",

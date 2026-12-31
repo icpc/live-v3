@@ -103,7 +103,7 @@ class ColorParserTest {
     fun testInvalidColorsInJsonAreNoValue() {
         fun parse(color: String) = Json.decodeFromString<ProblemInfo>(
             """{"id": "A", "letter": "A", "name": "A", "ordinal": 1, "minScore": null, "maxScore": null, "color": $color,
-                "scoreMergeMode": null, "isHidden": false, "weight": 1, "ftsMode": {"type": "auto"}, "customFields": {}}"""
+                "scoreMergeMode": null, "isHidden": false, "weight": 1, "ftsMode": {"type": "auto"}, "colorPolicy": {"type": "always"}, "customFields": {}}"""
         )
         for (invalid in listOf("null", "\"\"", "\"xyz\"", "\"#fffff\"")) {
             val problem = parse(invalid)

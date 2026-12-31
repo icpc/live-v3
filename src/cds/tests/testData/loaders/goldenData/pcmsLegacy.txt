@@ -26,6 +26,9 @@
                 "ftsMode": {
                     "type": "auto"
                 },
+                "colorPolicy": {
+                    "type": "always"
+                },
                 "customFields": {}
             },
             {
@@ -41,6 +44,9 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
+                },
+                "colorPolicy": {
+                    "type": "always"
                 },
                 "customFields": {}
             },
@@ -58,6 +64,9 @@
                 "ftsMode": {
                     "type": "auto"
                 },
+                "colorPolicy": {
+                    "type": "always"
+                },
                 "customFields": {}
             },
             {
@@ -73,6 +82,9 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
+                },
+                "colorPolicy": {
+                    "type": "always"
                 },
                 "customFields": {}
             },
@@ -90,6 +102,9 @@
                 "ftsMode": {
                     "type": "auto"
                 },
+                "colorPolicy": {
+                    "type": "always"
+                },
                 "customFields": {}
             },
             {
@@ -105,6 +120,9 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
+                },
+                "colorPolicy": {
+                    "type": "always"
                 },
                 "customFields": {}
             },
@@ -122,6 +140,9 @@
                 "ftsMode": {
                     "type": "auto"
                 },
+                "colorPolicy": {
+                    "type": "always"
+                },
                 "customFields": {}
             },
             {
@@ -137,6 +158,9 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
+                },
+                "colorPolicy": {
+                    "type": "always"
                 },
                 "customFields": {}
             },
@@ -154,6 +178,9 @@
                 "ftsMode": {
                     "type": "auto"
                 },
+                "colorPolicy": {
+                    "type": "always"
+                },
                 "customFields": {}
             },
             {
@@ -169,6 +196,9 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
+                },
+                "colorPolicy": {
+                    "type": "always"
                 },
                 "customFields": {}
             },
@@ -186,6 +216,9 @@
                 "ftsMode": {
                     "type": "auto"
                 },
+                "colorPolicy": {
+                    "type": "always"
+                },
                 "customFields": {}
             },
             {
@@ -201,6 +234,9 @@
                 "weight": 1,
                 "ftsMode": {
                     "type": "auto"
+                },
+                "colorPolicy": {
+                    "type": "always"
                 },
                 "customFields": {}
             }
@@ -1504,9 +1540,6 @@
         "penaltyPerWrongAttemptSeconds": 1200,
         "queueSettings": {},
         "showTeamsWithoutSubmissions": true,
-        "problemColorPolicy": {
-            "type": "always"
-        },
         "customFields": {},
         "persons": [],
         "accounts": [],

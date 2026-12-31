@@ -24,7 +24,7 @@ data class EventWithOldValue(val event: Event, val oldValue: Any?)
 
 typealias EventProducer = (EventToken) -> EventWithOldValue
 
-internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestStateWithScoreboard>, private val isAdmin: Boolean) {
+internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestStateWithScoreboard>) {
     val eventFeed = generateEventFeed(updates)
         .shareIn(scope, SharingStarted.Eagerly, replay = Int.MAX_VALUE)
         .transformWhile {
@@ -89,7 +89,8 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
                 is FtsMode.Auto -> null
                 is FtsMode.Hidden -> mode
                 is FtsMode.Custom -> FtsMode.Custom(mode.runId.sanitizedValue.toRunId())
-            }?.let { put("ftsMode", Json.encodeToString(FtsMode.serializer(), it)) }
+            }?.let { put("ftsMode", Json.encodeToString(it)) }
+            if (colorPolicy != ProblemColorPolicy.Always) put("colorPolicy", Json.encodeToString(colorPolicy))
         },
     )
 
@@ -143,7 +144,7 @@ internal class ClicsFeedGenerator(scope: CoroutineScope, updates: Flow<ContestSt
         id = id.sanitizedValue,
         username = username,
         name = name,
-        password = password?.value?.takeIf { isAdmin },
+        password = password?.value,
         type = type,
         teamId = teamId?.sanitizedValue,
         personId = personId?.sanitizedValue,

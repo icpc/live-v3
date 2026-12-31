@@ -166,8 +166,8 @@ internal class ClicsExporter(private val mediaDirectory: Path) : Exporter {
         contestUpdates: Flow<ContestStateWithScoreboard>,
         adminContestUpdates: Flow<ContestStateWithScoreboard>,
     ): Router {
-        val userClics = ClicsFeedGenerator(this, contestUpdates, isAdmin = false)
-        val adminClics = ClicsFeedGenerator(this, adminContestUpdates, isAdmin = true)
+        val userClics = ClicsFeedGenerator(this, contestUpdates)
+        val adminClics = ClicsFeedGenerator(this, adminContestUpdates)
         fun ApplicationCall.feed() = if (principal<AdminPrincipal>()?.confirmed == true) adminClics else userClics
 
         // Rejects requests for a contest id other than the one being exported, so that
