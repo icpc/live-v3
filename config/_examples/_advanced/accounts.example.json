@@ -1,0 +1,11 @@
+// add accounts admin admin and live live to accounts
+[
+  {
+    "type": "addAccounts",
+    "accounts": [
+      {"id": "live", "username": "live", "type": "live", "password": "live"},
+      {"id": "admin", "username": "admin","type": "admin", "password": "admin"}
+    ]
+  }
+
+]
